@@ -26,8 +26,9 @@ function countDocs(dir) {
   return count;
 }
 
-const docsCount = countDocs(path.join(__dirname, 'docs'));
-const blogCount = countDocs(path.join(__dirname, 'blog'));
+const docsCount = countDocs(path.join(__dirname, 'content/docs'));
+const blogCount = countDocs(path.join(__dirname, 'content/blog'));
+
 const totalCount = docsCount + blogCount;
 
 /** @type {import('@docusaurus/types').Config} */
@@ -64,13 +65,12 @@ const config = {
       /** @type {import('@docusaurus/preset-classic').Options} */
       ({
         docs: {
+          path: 'content/docs',
           sidebarPath: './sidebars.js',
           routeBasePath: 'docs',
-          editUrl:
-            'https://github.com/eeheueklf/eeheueklf.github.io/tree/main/',
         },
         blog: {
-          path: 'blog',
+          path: 'content/blog',
           routeBasePath: 'blog',
           postsPerPage: 'ALL',
           blogSidebarCount: 'ALL',

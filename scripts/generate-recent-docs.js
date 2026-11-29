@@ -2,8 +2,9 @@ const fs = require('fs');
 const path = require('path');
 const matter = require('gray-matter');
 
-const DOCS_DIR = path.join(__dirname, '../docs');
-const BLOG_DIR = path.join(__dirname, '../blog');
+const DOCS_DIR = path.join(__dirname, '../content/docs');
+const BLOG_DIR = path.join(__dirname, '../content/blog');
+
 const DATA_DIR = path.join(__dirname, '../src/data');
 
 function getItems(dir, baseRoute) {

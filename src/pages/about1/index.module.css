@@ -1,0 +1,436 @@
+/* /about1 — lery.day의 미니멀 1단 + junghyeonsu의 결과물 레일 */
+
+.root {
+  --bg: #ffffff;
+  --text: #111111;
+  --text-2: #333333;
+  --muted: #6b7280;
+  --faint: #9ca3af;
+  --line: #e5e7eb;
+  --surface: #f4f5f7;
+  --surface-hover: #eceef1;
+  --code-bg: #f1f3f5;
+  --cal-0: #ebedf0;
+  --measure: 640px;
+  --gutter: 20px;
+
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Pretendard', 'Malgun Gothic', sans-serif;
+  line-height: 1.7;
+  word-break: keep-all;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+:global(html[data-theme='dark']) .root {
+  --bg: #1b1b1d;
+  --text: #ececec;
+  --text-2: #c9c9cc;
+  --muted: #a1a1aa;
+  --faint: #71717a;
+  --line: #2e2e32;
+  --surface: #242427;
+  --surface-hover: #2c2c30;
+  --code-bg: #2a2a2e;
+  --cal-0: #2d333b;
+}
+
+.root h1,
+.root h2,
+.root h3,
+.root h4 {
+  font-family: inherit;
+  color: var(--text);
+}
+
+.container {
+  max-width: calc(var(--measure) + var(--gutter) * 2);
+  margin: 0 auto;
+  padding: 80px var(--gutter) 96px;
+}
+
+.container a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--faint);
+}
+.container a:hover {
+  color: var(--muted);
+}
+
+/* Hero */
+.hero {
+  margin-bottom: 40px;
+}
+.name {
+  font-size: 44px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  line-height: 1.15;
+  margin: 0 0 20px;
+}
+.identity {
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.6;
+  margin: 0 0 8px;
+}
+.intro {
+  font-size: 16px;
+  color: var(--muted);
+  margin: 0 0 20px;
+}
+.contact {
+  display: flex;
+  gap: 16px;
+  font-size: 15px;
+  margin: 0;
+}
+
+/* Status */
+.statusRow {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+}
+.statusCard {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 13px;
+  min-width: 0;
+}
+.statusTitle {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--faint);
+}
+.statusEmpty,
+.statusFoot {
+  color: var(--faint);
+}
+.updateItem {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  min-width: 0;
+}
+.updateMeta {
+  flex-shrink: 0;
+  color: var(--faint);
+  font-size: 12px;
+}
+.updateTitle {
+  color: var(--text-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gridCal {
+  display: grid;
+  grid-template-columns: repeat(7, 14px);
+  gap: 4px;
+}
+.gridCell {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+}
+
+/* Section */
+.section {
+  margin-top: 72px;
+}
+.sectionTitle {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+  margin: 0 0 28px;
+}
+
+/* Lists (방식·프로젝트 공통) */
+.block + .block {
+  margin-top: 24px;
+}
+.valueHeading,
+.blockHeading {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  margin: 0 0 8px;
+}
+.blockHeading {
+  font-size: 16px;
+}
+.list {
+  margin: 0;
+  padding-left: 20px;
+}
+.list li {
+  list-style: square;
+  font-size: 15px;
+  color: var(--text-2);
+  margin: 6px 0;
+  line-height: 1.65;
+}
+.list li::marker {
+  color: var(--faint);
+}
+.list li b {
+  font-weight: 700;
+  color: var(--text);
+}
+.list li code {
+  background: var(--code-bg);
+  border: none;
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 13px;
+}
+
+/* Project */
+.project {
+  scroll-margin-top: 80px;
+}
+.project + .project {
+  margin-top: 56px;
+  padding-top: 56px;
+  border-top: 1px solid var(--line);
+}
+.projectHead {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.projectLogo {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  object-fit: cover;
+}
+.projectTitle {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+  line-height: 1.3;
+  margin: 0;
+}
+.projectSub {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 2px 0 0;
+}
+.projectDesc {
+  font-size: 15px;
+  color: var(--text-2);
+  margin: 0 0 6px;
+}
+.stack {
+  font-size: 13px;
+  color: var(--faint);
+  margin: 0;
+}
+.links {
+  display: flex;
+  gap: 16px;
+  margin: 24px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Evidence rail — 본문 폭을 벗어나 화면 너비로 펼치고, 첫 카드는 본문 왼쪽 선에 맞춘다 */
+.rail {
+  --rail-pad: max(var(--gutter), calc((100vw - var(--measure)) / 2));
+  position: relative;
+  left: 50%;
+  width: 100vw;
+  margin: 24px 0 32px;
+  transform: translateX(-50%);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--rail-pad);
+  scrollbar-width: none;
+  cursor: grab;
+  outline: none;
+}
+.rail::-webkit-scrollbar {
+  display: none;
+}
+.rail:active {
+  cursor: grabbing;
+}
+.rail:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--faint);
+}
+.railTrack {
+  display: flex;
+  gap: 12px;
+  width: max-content;
+  padding: 0 var(--rail-pad);
+}
+.railItem {
+  position: relative;
+  flex-shrink: 0;
+  width: 240px;
+  height: 150px;
+  border-radius: 10px;
+  overflow: hidden;
+  scroll-snap-align: start;
+  background: var(--surface);
+  user-select: none;
+}
+
+.railShot {
+  padding: 0;
+  border: 1px solid var(--line);
+  cursor: zoom-in;
+}
+.railShot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+  pointer-events: none;
+}
+.railOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: 12px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent 60%);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.railShot:hover .railOverlay,
+.railShot:focus-visible .railOverlay {
+  opacity: 1;
+}
+
+.container a.railPost {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  color: var(--text);
+  text-decoration: none;
+  transition: background 0.15s;
+}
+.container a.railPost:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+.railKind {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--faint);
+}
+.railPostTitle {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.railDate {
+  margin-top: auto;
+  font-size: 12px;
+  color: var(--faint);
+}
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.8);
+  cursor: zoom-out;
+}
+.lightbox img {
+  max-width: min(1200px, 100%);
+  max-height: 100%;
+  border-radius: 8px;
+}
+.lightboxClose {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* 활동·배움 */
+.item + .item {
+  margin-top: 20px;
+}
+.itemTitle {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0;
+}
+.itemMeta {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 2px 0 0;
+}
+.itemDesc {
+  font-size: 15px;
+  color: var(--text-2);
+  margin: 4px 0 0;
+}
+
+.footer {
+  margin-top: 96px;
+  font-size: 13px;
+  color: var(--faint);
+}
+
+@media (max-width: 640px) {
+  .root {
+    --gutter: 16px;
+  }
+  .container {
+    padding-top: 56px;
+  }
+  .name {
+    font-size: 36px;
+  }
+  .identity {
+    font-size: 17px;
+  }
+  .sectionTitle {
+    font-size: 26px;
+  }
+  .statusRow {
+    grid-template-columns: 1fr;
+  }
+  .railItem {
+    width: 200px;
+    height: 125px;
+  }
+}

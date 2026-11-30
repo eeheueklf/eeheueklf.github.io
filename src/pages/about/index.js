@@ -63,18 +63,18 @@ function GitHubMiniCalendar() {
 
 const VALUES = [
   {
-    heading: '더 나은 유저 경험을 위해 노력합니다.',
+    heading: '유저가 자주 쓰는 곳부터 고칩니다.',
     items: [
-      '좋은 경험은 큰 기능보다 매일 지나가는 동선에서 결정된다고 생각합니다. 자주 쓰는 페이지로 바로 가는 Quick Access 패널을 만들었고, 로그인 유저의 약 40%가 쓰고 있습니다.',
-      '"빠른 것 같다"는 느낌을 믿지 않습니다. Lighthouse와 Vercel Observability로 수치를 먼저 확인한 뒤에 코드를 고치고, 고친 뒤에도 같은 지표로 다시 재서 확인합니다.',
-      '유저 피드백은 다음에 무엇을 만들지 알려 주는 신호라고 생각합니다. 혼자 운영하면서 피드백 35건 이상을 받아 서비스에 반영했습니다.',
+      '메뉴를 세 번씩 거쳐 같은 페이지로 가는 유저가 있었고, 직업마다 주로 가는 페이지도 달랐습니다. 그래서 주요 기능인 계산기를 첫 칸에 고정하고, 즐겨찾기 → 최근 방문 → 직업별 기본값 순으로 채우는 Quick Access 패널을 만들었습니다. 지금은 로그인 유저의 약 40%가 쓰고 있습니다.',
+      '성능은 Lighthouse와 Vercel Observability로 먼저 재고 고치고, 고친 뒤 같은 지표로 다시 잽니다.',
+      '혼자 운영하면서 받은 피드백 35건 이상을 서비스에 반영했습니다.',
     ],
   },
   {
-    heading: '사람이 챙기던 일은 구조로 덜어냅니다.',
+    heading: '반복되거나 틀리는 일은 방식을 바꿉니다.',
     items: [
-      '사람이 매번 확인해야 하는 일은 결국 놓친다고 생각합니다. 명예의 전당 인증 신청이 등록되면 바로 Discord로 알림이 오게 해, 어드민 페이지를 계속 열어 두지 않아도 신청을 놓치지 않게 했습니다.',
-      "쉬운 해법으로 버티면 결국 유저가 그 비용을 치른다고 생각합니다. 곱셈 계산기였던 연금 도구가 자원 제약 최적화 문제로 커지자, 휴리스틱과 Cramer's Rule을 거쳐 ILP로 다시 설계했고 brute force 참조 구현과 1,000개 케이스로 결과를 검증했습니다.",
+      '인증 신청은 시간과 상관없이 들어오기 때문에, 명예의 전당 인증 신청이 등록되면 바로 Discord로 알림이 오게 해 어드민 페이지를 계속 열어 두지 않아도 되게 했습니다.',
+      "3티어 재고가 많을 때 계산이 틀린다는 제보가 여러 번 들어와, 휴리스틱과 Cramer's Rule을 거쳐 ILP로 다시 설계했고 brute force 참조 구현과 1,000개 케이스로 결과를 확인했습니다.",
     ],
   },
 ];
@@ -95,7 +95,7 @@ const PROJECTS = [
         ],
       },
       {
-        heading: '운영 데이터로 숨은 비용을 찾아 끊어냈습니다.',
+        heading: 'Edge Request가 한도를 넘긴 원인을 찾아 고쳤습니다.',
         items: [
           'Edge Request가 월 300만 건으로 Vercel 무료 한도(100만 건)의 3배를 넘겨 서비스가 일시 정지됨. 한 달은 Pro 플랜으로 버텼지만, 유저가 늘수록 같은 일이 반복될 거라 보고 원인을 고치기로 함',
           'Vercel Observability로 요청을 추적해 겹치던 robots.txt를 지우고, 링크 대부분(44개 중 42개)의 prefetch를 끔',
@@ -106,7 +106,7 @@ const PROJECTS = [
         heading: '로그인 정보를 한 곳에서 관리해 앱 전체가 함께 쓰게 했습니다.',
         items: [
           <><code>useUser</code> 훅 하나로 세션 조회와 프로필 수정 5종(마크 ID·한글 닉네임·마을 이름·공개 여부·주력 직업)을 묶고, React Query(<code>staleTime</code> 30분)로 26곳이 같은 캐시를 공유</>,
-          '프로필을 고치면 캐시를 다시 불러오고, 로그아웃하면 바로 비움',
+          '프로필을 고치거나 로그아웃하면 캐시를 바로 갱신',
           <>로그인 정보를 불러올 때 <code>auth.getUser</code>와 <code>profiles upsert</code>를 한 흐름으로 묶어 프로필이 없는 유저가 생기지 않게 함</>,
         ],
       },
@@ -114,7 +114,7 @@ const PROJECTS = [
         heading: '유저가 매번 반복하던 수고를 덜어냈습니다.',
         items: [
           '스킬트리 설정은 항상 기기에 저장하고, 로그인하면 DB와 동기화해 다른 기기에서도 이어 쓰게 함 (값이 다르면 DB 우선)',
-          '스킬을 연달아 골라도 저장 요청은 1500ms Debounce로 한 번만 보내고, 페이지를 떠날 때(pagehide·탭 전환·언마운트) 대기 중인 저장을 keepalive 요청으로 바로 보내 마지막 변경까지 보존',
+          '스킬을 연달아 골라도 저장 요청은 1500ms Debounce로 한 번만 보내고, 그사이 페이지를 떠나면(pagehide·탭 전환·언마운트) keepalive 요청으로 마저 저장',
           <>메뉴를 거치지 않고 자주 쓰는 페이지로 바로 가도록 즐겨찾기 → 최근 방문 → 직업별 기본값 순으로 슬롯을 채우는 Quick Access 패널 구현, <b>로그인 유저의 약 40%가 사용</b> (Amplitude)</>,
         ],
       },
@@ -122,7 +122,7 @@ const PROJECTS = [
         heading: '혼자서도 신청을 놓치지 않게 알림과 승인 흐름을 만들었습니다.',
         items: [
           <>유저가 도구 강화 정보를 등록하면 등록 직후 Discord Webhook으로 알림이 와서, 사이트를 계속 지켜보지 않고도 <b>누적 357건 처리</b></>,
-          '승인은 버튼과 확인 한 번, 반려는 사유 3개 중 하나를 고르거나 직접 입력하게 하고, 유저는 반려 사유를 보고 고쳐서 다시 신청할 수 있게 함',
+          '반려할 때는 사유 3개 중 하나를 고르거나 직접 입력하게 해, 유저가 사유를 보고 고쳐 다시 신청할 수 있게 함',
         ],
       },
     ],
@@ -144,7 +144,7 @@ const PROJECTS = [
         ],
       },
       {
-        heading: '화면에 필요한 조회는 서버에서, 사용자 동작은 브라우저에서 처리했습니다.',
+        heading: '첫 화면 데이터를 서버 컴포넌트에서 불러오게 했습니다.',
         items: [
           '템플릿 목록·카테고리 조회는 서버 컴포넌트에서 처리해 첫 HTML에 데이터를 담아 보냄',
           '좋아요·업로드·프로필 수정처럼 사용자가 직접 하는 동작은 브라우저 Supabase 클라이언트로 처리',
@@ -152,10 +152,10 @@ const PROJECTS = [
         ],
       },
       {
-        heading: '주소창을 상태 저장소로 삼아 탐색 UX를 개선했습니다.',
+        heading: '카테고리·정렬 상태를 URL에 담아 새로고침해도 같은 화면이 나오게 했습니다.',
         items: [
           '카테고리가 깊어져도 현재 위치를 잃지 않고, 새로고침·링크 공유 후에도 같은 화면이 나오도록 상태를 URL에 둠',
-          <>처음엔 <code>?category=</code> 쿼리스트링이던 카테고리를 경로 세그먼트(<code>/templates/[[...category]]</code>)로 바꾸고, 정렬은 <code>?sort=</code>에 담음. 거쳐 온 단계는 Breadcrumb으로 표시</>,
+          <>카테고리는 <code>?category=</code> 쿼리스트링에서 경로 세그먼트(<code>/templates/[[...category]]</code>)로 옮기고, 정렬만 <code>?sort=</code>에 남김. 거쳐 온 단계는 Breadcrumb으로 표시</>,
           '카테고리·필터 상태는 전역 상태 저장소 없이 URL만으로 공유 가능',
         ],
       },
@@ -307,7 +307,7 @@ export default function Resume2() {
         <div className={styles.container}>
           <header className={styles.hero}>
             <Heading as="h1" className={styles.heroTitle}>하유경</Heading>
-            <p className={styles.tagline}>유저를 가장 가까이에서 보고, 숫자로 문제를 정의하는 프론트엔드 개발자</p>
+            <p className={styles.tagline}>게임 유틸리티 사이트를 혼자 만들고 운영하는 프론트엔드 개발자</p>
             <div className={styles.meta}>
               <span>eeheueklf@gmail.com</span>
               <span>
@@ -323,7 +323,7 @@ export default function Resume2() {
             </div>
           </div>
 
-          <Section label="About" title="지향">
+          <Section label="About" title="일하는 방식">
             <div className={styles.value}>
               {VALUES.map((v, i) => (
                 <div key={i} className={styles.valueRow}>

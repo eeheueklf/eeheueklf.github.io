@@ -4,7 +4,6 @@ import Heading from '@theme/Heading';
 import { useEffect, useState } from 'react';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-import resumeStyles from './resume.module.css';
 import styles from './index.module.css';
 
 const CAL_COLORS = ['#ebedf0', '#9be9a8', '#40c463', '#30a14e', '#216e39'];
@@ -19,18 +18,18 @@ function ProjectUpdateCard() {
       .catch(() => {});
   }, []);
   return (
-    <div className={resumeStyles.infoCard}>
-      <span className={resumeStyles.infoCardTitle}>Project update</span>
+    <div className={styles.infoCard}>
+      <span className={styles.infoCardTitle}>Project update</span>
       {notices.length === 0 ? (
-        <span className={resumeStyles.updateLoading}>불러오는 중...</span>
+        <span className={styles.updateLoading}>불러오는 중...</span>
       ) : (
         notices.map(n => (
-          <div key={n.id} className={resumeStyles.updateItem}>
-            <div className={resumeStyles.updateMeta}>
-              <span className={resumeStyles.updateType}>{TYPE_LABEL[n.type] ?? n.type}</span>
-              <span className={resumeStyles.updateDate}>{n.date}</span>
+          <div key={n.id} className={styles.updateItem}>
+            <div className={styles.updateMeta}>
+              <span className={styles.updateType}>{TYPE_LABEL[n.type] ?? n.type}</span>
+              <span className={styles.updateDate}>{n.date}</span>
             </div>
-            <span className={resumeStyles.updateTitle}>{n.title}</span>
+            <span className={styles.updateTitle}>{n.title}</span>
           </div>
         ))
       )}
@@ -49,14 +48,14 @@ function GitHubMiniCalendar() {
   if (!data.length) return null;
   const total = data.reduce((sum, d) => sum + d.count, 0);
   return (
-    <div className={`${resumeStyles.infoCard} ${resumeStyles.infoCardDark}`}>
-      <span className={resumeStyles.infoCardTitle}>Making Lately</span>
-      <div className={resumeStyles.gridCal}>
+    <div className={styles.infoCard}>
+      <span className={styles.infoCardTitle}>Making Lately</span>
+      <div className={styles.gridCal}>
         {data.map((d, i) => (
-          <div key={i} title={`${d.date}: ${d.count}`} className={resumeStyles.gridCell} style={{ backgroundColor: CAL_COLORS[d.level] }} />
+          <div key={i} title={`${d.date}: ${d.count}`} className={styles.gridCell} style={{ backgroundColor: CAL_COLORS[d.level] }} />
         ))}
       </div>
-      <span className={resumeStyles.calFoot}>{total} contributions in the last 2 weeks</span>
+      <span className={styles.calFoot}>{total} contributions in the last 2 weeks</span>
     </div>
   );
 }
@@ -208,8 +207,10 @@ const ACTIVITIES = [
 function Section({ label, title, children }) {
   return (
     <section className={styles.section}>
-      <div className={styles.sectionLabel}>{label}</div>
-      <Heading as="h2" className={styles.sectionTitle}>{title}</Heading>
+      <div className={styles.sectionHead}>
+        <Heading as="h2" className={styles.sectionTitle}>{title}</Heading>
+        <span className={styles.sectionLabel}>{label}</span>
+      </div>
       {children}
     </section>
   );
@@ -260,12 +261,16 @@ function Project({ project }) {
 }
 
 function ItemList({ items }) {
-  return items.map((it, i) => (
-    <div key={i} className={styles.item}>
-      <span className={styles.itemContent}>{it.content}</span>
-      <span className={styles.itemDate}>{it.date}</span>
+  return (
+    <div className={styles.listCard}>
+      {items.map((it, i) => (
+        <div key={i} className={styles.item}>
+          <span className={styles.itemContent}>{it.content}</span>
+          <span className={styles.itemDate}>{it.date}</span>
+        </div>
+      ))}
     </div>
-  ));
+  );
 }
 
 export default function About() {
@@ -294,11 +299,9 @@ export default function About() {
             </div>
           </header>
 
-          <div className={resumeStyles.statusSection}>
-            <div className={resumeStyles.statusRow}>
-              <ProjectUpdateCard />
-              <GitHubMiniCalendar />
-            </div>
+          <div className={styles.statusRow}>
+            <ProjectUpdateCard />
+            <GitHubMiniCalendar />
           </div>
 
           <Section label="Project" title="프로젝트">

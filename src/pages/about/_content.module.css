@@ -1,0 +1,12 @@
+/* 항목 끝의 "관련 글" 링크. 어느 안에서나 본문보다 한 단계 옅게. */
+.ref {
+  color: #6b7280;
+}
+.ref .refLink {
+  color: #6b7280;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ref .refLink:hover {
+  color: #2a5d8f;
+}

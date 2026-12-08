@@ -1,0 +1,167 @@
+.page {
+  max-width: 712px; /* 본문 680px + 좌우 16px */
+  margin: 0 auto;
+  padding: 48px 16px 72px;
+}
+
+.hero {
+  margin-bottom: 24px;
+}
+.name {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+.name small {
+  margin-left: 6px;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--mu);
+}
+.tagline {
+  margin-top: 12px;
+  font-size: 16.5px;
+}
+.contacts,
+.projectLinks,
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  font-size: 14px;
+}
+.contacts {
+  margin-top: 12px;
+}
+
+.status {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px 32px;
+  padding: 14px 0;
+  border-top: 1px solid var(--bd);
+  border-bottom: 1px solid var(--bd);
+}
+
+.sectionTitle {
+  margin: 56px 0 0;
+  padding-bottom: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--mu);
+  border-bottom: 2px solid var(--tx);
+}
+
+.project {
+  padding: 28px 0 36px;
+}
+.project + .project {
+  border-top: 1px solid var(--bd);
+}
+.projectHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+.projectTitle {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+}
+.projectSub {
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--tx-2);
+}
+.stack {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--mu);
+}
+.projectLinks {
+  margin-top: 8px;
+  font-weight: 600;
+}
+.thumb {
+  flex: 0 0 220px;
+  width: 220px;
+  aspect-ratio: 1200 / 744;
+  border: 1px solid var(--bd);
+  border-radius: 6px;
+}
+.projectDesc {
+  margin-top: 18px;
+  font-size: 16px;
+}
+
+.block {
+  margin-top: 26px;
+}
+.blockHeading {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+}
+.block ul {
+  margin-top: 8px;
+  padding-left: 18px;
+  color: var(--tx-2);
+}
+.block li + li {
+  margin-top: 6px;
+}
+.block li::marker {
+  color: #9ca3af;
+}
+
+.rows {
+  list-style: none;
+  padding: 0;
+}
+.rows li {
+  display: grid;
+  grid-template-columns: 148px 1fr;
+  gap: 16px;
+  padding: 12px 0;
+  color: var(--tx-2);
+}
+.rows li + li {
+  border-top: 1px solid var(--bd);
+}
+.rowDate {
+  font-size: 14px;
+  color: var(--mu);
+  font-variant-numeric: tabular-nums;
+  padding-top: 1px;
+}
+
+.footer {
+  margin-top: 56px;
+  padding-top: 16px;
+  border-top: 1px solid var(--bd);
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding-top: 32px;
+  }
+  .status {
+    grid-template-columns: 1fr;
+  }
+  .projectHead {
+    flex-direction: column;
+    gap: 14px;
+  }
+  .thumb {
+    flex: none;
+    width: 55%;
+    min-width: 180px;
+  }
+  .rows li {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

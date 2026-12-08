@@ -289,18 +289,6 @@
   padding: 1px 5px;
 }
 
-.ref {
-  color: var(--mu);
-}
-.root .ref a {
-  color: var(--mu);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.root .ref a:hover {
-  color: var(--ac);
-}
-
 .links {
   display: flex;
   flex-wrap: wrap;

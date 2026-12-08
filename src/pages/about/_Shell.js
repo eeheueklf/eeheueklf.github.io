@@ -1,0 +1,47 @@
+import Layout from '@theme/Layout';
+import Head from '@docusaurus/Head';
+import Link from '@docusaurus/Link';
+
+import styles from './_shell.module.css';
+
+const VARIANTS = [
+  { key: 'A', to: '/about-a' },
+  { key: 'B', to: '/about-b' },
+  { key: 'C', to: '/about-c' },
+];
+
+export const CONTACTS = [
+  { label: 'github.com/eeheueklf', href: 'https://github.com/eeheueklf' },
+  { label: 'eeheueklf.github.io', href: 'https://eeheueklf.github.io/' },
+  { label: 'eeheueklf@gmail.com', href: 'mailto:eeheueklf@gmail.com' },
+];
+
+export function ExtLink({ href, children, ...rest }) {
+  const mail = href.startsWith('mailto:');
+  return (
+    <a href={href} {...(mail ? {} : { target: '_blank', rel: 'noopener noreferrer' })} {...rest}>
+      {children}
+    </a>
+  );
+}
+
+// A·B·C 미리보기 공용 틀
+export default function Shell({ variant, children }) {
+  return (
+    <Layout title="Portfolio" description="하유경 Portfolio">
+      <Head>
+        <meta name="robots" content="noindex" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+      </Head>
+      <div className={styles.root}>
+        <nav className={styles.switcher} aria-label="미리보기 안 전환">
+          <span>미리보기</span>
+          {VARIANTS.map(v => (
+            <Link key={v.key} to={v.to} aria-current={v.key === variant ? 'page' : undefined}>{v.key}</Link>
+          )).reduce((acc, el, i) => (i ? [...acc, <span key={`s${i}`}>·</span>, el] : [el]), [])}
+        </nav>
+        {children}
+      </div>
+    </Layout>
+  );
+}

@@ -1,130 +1,94 @@
-import Layout from '@theme/Layout';
-import Head from '@docusaurus/Head';
-import Heading from '@theme/Heading';
+// /about — 한 단 이력서형. 왼쪽에 프로젝트 정보, 오른쪽에 소개 인용구 → 스택 → 성과 제목 → 목록.
+// 글자 크기·줄 간격·굵기는 한 벌(16/24, 14/20, 12/16 · 400/600)만 쓴다.
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-import styles from './index.module.css';
+import Shell, { CONTACTS, ExtLink } from './_Shell';
 import { TAGLINE, PROJECTS, EDUCATION, ACTIVITIES } from './_content';
 import { ProjectUpdateCard, GitHubMiniCalendar } from './_widgets';
+import styles from './index.module.css';
 
-function Section({ label, title, children }) {
+function Section({ title, label, children }) {
   return (
     <section className={styles.section}>
-      <div className={styles.sectionHead}>
-        <Heading as="h2" className={styles.sectionTitle}>{title}</Heading>
-        <span className={styles.sectionLabel}>{label}</span>
-      </div>
+      <h2 className={styles.sectionTitle}>{title}.</h2>
+      <p className={styles.sectionLabel}>{label}</p>
       {children}
     </section>
-  );
-}
-
-function Block({ heading, items }) {
-  return (
-    <div className={styles.block}>
-      <h4 className={styles.blockHeading}>{heading}</h4>
-      <ul>
-        {items.map((it, i) => <li key={i}>{it}</li>)}
-      </ul>
-    </div>
   );
 }
 
 function Project({ project }) {
   const imageSrc = useBaseUrl(project.image.src);
   return (
-    <article className={styles.project}>
-      <div className={styles.projectHeader}>
-        <h3 className={styles.projectTitle}>{project.name}</h3>
-        <p className={styles.projectSub}>{project.sub}</p>
-        <div className={styles.stack}>
-          {project.stack.map(s => <span key={s} className={styles.stackChip}>{s}</span>)}
-        </div>
+    <article className={styles.entry}>
+      <header className={styles.entryHead}>
+        <h3 className={styles.entryName}>{project.name}</h3>
+        {/* sub 는 "설명 · 역할 · 기간" 한 문장. 구분점에서만 줄을 나눈다 */}
+        <p className={styles.entryMeta}>
+          {project.sub.split(' · ').map(part => <span key={part}>{part}</span>)}
+        </p>
+        <p className={styles.entryLinks}>
+          {project.links.map(l => <ExtLink key={l.href} href={l.href}>{l.label}</ExtLink>)}
+        </p>
+        <img className={styles.thumb} src={imageSrc} alt={project.image.alt} width={1200} height={744} loading="lazy" decoding="async" />
+      </header>
+      <div className={styles.entryBody}>
+        <blockquote className={styles.lede}>{project.desc}</blockquote>
+        <ul className={styles.tags} aria-label="사용 기술">
+          {project.stack.map(s => <li key={s}>{s}</li>)}
+        </ul>
+        {project.blocks.map((b, i) => (
+          <section key={i} className={styles.block}>
+            <h4 className={styles.blockHeading}>{b.heading}</h4>
+            <ul className={styles.items}>{b.items.map((it, j) => <li key={j}>{it}</li>)}</ul>
+          </section>
+        ))}
       </div>
-      <img
-        className={styles.projectImage}
-        src={imageSrc}
-        alt={project.image.alt}
-        width={1200}
-        height={744}
-        loading="lazy"
-        decoding="async"
-      />
-      <p className={styles.projectDesc}>{project.desc}</p>
-      {project.blocks.map((b, i) => <Block key={i} heading={b.heading} items={b.items} />)}
-      {project.links?.length > 0 && (
-        <div className={styles.links}>
-          {project.links.map(l => (
-            <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer">{l.label}</a>
-          ))}
-        </div>
-      )}
     </article>
   );
 }
 
-function ItemList({ items }) {
-  return (
-    <div className={styles.listCard}>
-      {items.map((it, i) => (
-        <div key={i} className={styles.item}>
-          <span className={styles.itemContent}>{it.content}</span>
-          <span className={styles.itemDate}>{it.date}</span>
-        </div>
-      ))}
+function Rows({ items }) {
+  return items.map((it, i) => (
+    <div key={i} className={styles.entry}>
+      <p className={styles.rowDate}>{it.date}</p>
+      <p className={styles.rowContent}>{it.content}</p>
     </div>
-  );
+  ));
 }
 
 export default function About() {
   return (
-    <Layout title="Portfolio" description="하유경 Portfolio">
-      <Head>
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-      </Head>
-      <div className={styles.root}>
-        <div className={styles.container}>
-          <header className={styles.hero}>
-            <Heading as="h1" className={styles.heroTitle}>
-              하유경 <small className={styles.heroRole}>Frontend Developer</small>
-            </Heading>
-            <p className={styles.tagline}>{TAGLINE}</p>
-            <div className={styles.meta}>
-              <span>
-                <a href="https://github.com/eeheueklf" target="_blank" rel="noopener noreferrer">github.com/eeheueklf</a>
-              </span>
-              <span>
-                <a href="https://eeheueklf.github.io/" target="_blank" rel="noopener noreferrer">eeheueklf.github.io</a>
-              </span>
-              <span>
-                <a href="mailto:eeheueklf@gmail.com">eeheueklf@gmail.com</a>
-              </span>
-            </div>
-          </header>
+    <Shell variant="D" site noindex={false}>
+      <div className={styles.page}>
+        <header className={styles.hero}>
+          <h1 className={styles.name}>하유경 <small>Frontend Developer</small></h1>
+          <blockquote className={styles.intro}>{TAGLINE}</blockquote>
+          <p className={styles.contacts}>
+            {CONTACTS.map(c => <ExtLink key={c.href} href={c.href}>{c.label}</ExtLink>)}
+          </p>
+        </header>
 
-          <div className={styles.statusRow}>
-            <ProjectUpdateCard styles={styles} />
-            <GitHubMiniCalendar styles={styles} />
-          </div>
-
-          <Section label="Project" title="프로젝트">
-            {PROJECTS.map(p => <Project key={p.name} project={p} />)}
-          </Section>
-
-          <Section label="Education" title="학력">
-            <ItemList items={EDUCATION} />
-          </Section>
-
-          <Section label="Activities" title="활동">
-            <ItemList items={ACTIVITIES} />
-          </Section>
-
-          <footer className={styles.footer}>
-            <a href="mailto:eeheueklf@gmail.com">Email</a>
-            <a href="https://github.com/eeheueklf" target="_blank" rel="noopener noreferrer">Github</a>
-          </footer>
+        <div className={styles.status}>
+          <ProjectUpdateCard />
+          <GitHubMiniCalendar />
         </div>
+
+        <Section title="Project" label="프로젝트">
+          {PROJECTS.map(p => <Project key={p.id} project={p} />)}
+        </Section>
+        <Section title="Education" label="학력">
+          <Rows items={EDUCATION} />
+        </Section>
+        <Section title="Activities" label="활동">
+          <Rows items={ACTIVITIES} />
+        </Section>
+
+        <footer className={styles.footer}>
+          <a href="mailto:eeheueklf@gmail.com">Email</a>
+          <ExtLink href="https://github.com/eeheueklf">Github</ExtLink>
+        </footer>
       </div>
-    </Layout>
+    </Shell>
   );
 }

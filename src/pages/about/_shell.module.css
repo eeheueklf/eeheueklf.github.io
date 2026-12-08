@@ -111,25 +111,26 @@
   --mu: var(--doc-muted);
   --bd: var(--doc-border);
   flex: 1;
+  padding-top: 84px; /* fixed 메뉴(위 24px + 높이 46px) 아래에서 본문이 시작 */
   background: var(--background-color);
   color: var(--ifm-font-color-base);
   color-scheme: light;
 }
 
-/* 상단 메뉴 — 항목·글자 모양은 포스트 화면(src/theme/BlogPostItem)과 같고,
-   화면 맨 위에 붙은 평평한 막대로 고정한다 */
+/* 상단 메뉴 — 포스트 화면(src/theme/BlogPostItem)과 같은 알약 모양.
+   position: fixed 라 스크롤해도 같은 자리에 있고, 배경은 불투명해 지나가는 본문과 겹쳐 보이지 않는다 */
 .topNav {
-  position: sticky;
-  top: 0;
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
   display: flex;
   gap: 2rem;
   align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 48px;
-  padding: 0 16px;
+  padding: 10px 32px;
+  border-radius: 50px;
   background: var(--background-color);
-  border-bottom: 1px solid var(--doc-border);
+  border: 1px solid rgba(0, 0, 0, 0.1);
   z-index: 10;
   white-space: nowrap;
 }
@@ -176,5 +177,8 @@
 @media print {
   .topNav {
     display: none;
+  }
+  .siteRoot {
+    padding-top: 0;
   }
 }

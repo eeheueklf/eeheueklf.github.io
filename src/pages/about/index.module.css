@@ -1,375 +1,239 @@
-/* /about — 밝은 색 고정. 옅은 회색 바탕 위 흰 카드, 강조색 하나.
-   위계는 굵기·크기·보조 색으로만 만든다. */
-
-.root {
-  --ac: #2a5d8f;
-  --ac-soft: #e8f0fb;
-  --tx: #16181d;
-  --tx-2: #374151;
-  --mu: #6b7280;
-  --bd: #e3e6ea;
-  --bg: #f5f6f8;
-  --card: #ffffff;
-  --sans: 'Pretendard', 'Malgun Gothic', sans-serif;
-  /* 다크 모드에서도 Infima 변수가 밝은 색 값으로 풀리게 고정 */
-  --ifm-font-family-base: var(--sans);
-  --ifm-heading-font-family: var(--sans);
-  --ifm-heading-color: var(--tx);
-  --ifm-link-color: var(--ac);
-  --ifm-link-hover-color: var(--ac);
-  flex: 1;
-  background: var(--bg);
+/* 색·글꼴은 블로그 포스트 화면이 쓰는 변수를 그대로 참조한다 */
+.page {
+  --tx: var(--ifm-font-color-base);
+  --mu: var(--doc-muted);
+  --line: var(--doc-border);
+  --side: 200px;
+  --gap: 40px;
+  max-width: 752px; /* 왼쪽 200 + 간격 40 + 본문 480(14px 기준 한 줄 34자) + 좌우 16 */
+  margin: 0 auto;
+  padding: 40px 16px 80px;
   color: var(--tx);
-  color-scheme: light;
-  font-family: var(--sans);
-  font-size: 14.5px;
-  line-height: 1.55;
+  font-family: var(--ifm-font-family-base);
+  font-size: 14px;
+  line-height: 20px;
   word-break: keep-all;
   overflow-wrap: break-word;
-  -webkit-font-smoothing: antialiased;
 }
-
-.root *,
-.root *::before,
-.root *::after {
+.page *,
+.page *::before,
+.page *::after {
   box-sizing: border-box;
-  font-family: var(--sans);
 }
-
-.root h1,
-.root h2,
-.root h3,
-.root h4 {
+.page :where(h1, h2, h3, h4, p, ul) {
+  margin: 0;
   color: var(--tx);
-  line-height: 1.35;
 }
-
-.root a {
-  color: var(--tx);
-  text-decoration: none;
+/* 제목 글꼴은 포스트 제목과 같은 것 */
+.page :where(h1, h2, h3) {
+  font-family: var(--ifm-heading-font-family);
 }
-.root a:hover {
-  color: var(--ac);
+.page :where(h4) {
+  font-family: var(--ifm-font-family-base);
+}
+.page img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+/* 링크: 포스트 본문 링크와 같은 색·밑줄 */
+.page a:any-link {
+  color: var(--ifm-link-color);
   text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
 }
-.root a:focus-visible {
-  outline: 2px solid var(--ac);
+.page a:focus-visible {
+  outline: 2px solid var(--ifm-link-color);
   outline-offset: 2px;
   border-radius: 4px;
 }
-
-/* 카드 안쪽 폭 664px, 목록은 한 줄 44자 안팎 */
-.container {
-  max-width: 752px;
-  margin: 0 auto;
-  padding: 40px 16px 64px;
+.page b {
+  font-weight: 600;
+}
+/* 인용구: 포스트(Infima) 인용구의 선·글자색, 글자 크기만 D 단계 */
+.page blockquote {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
 }
 
-/* ── 머리말 ───────────────────────────────────────────── */
-.hero {
-  margin-bottom: 20px;
+/* 머리말 */
+.name {
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: 600;
+  letter-spacing: -0.8px;
 }
-.heroTitle {
-  font-size: 24px;
-  font-weight: 800;
-  letter-spacing: -0.4px;
-  margin: 0 0 10px;
-}
-.heroRole {
-  margin-left: 6px;
-  font-size: 14px;
-  font-weight: 500;
+.name small {
+  margin-left: 4px;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
   letter-spacing: 0;
-  color: var(--mu);
+  font-family: var(--ifm-font-family-base);
 }
-.tagline {
-  max-width: 44em;
-  font-size: 15px;
-  color: var(--tx);
-  margin: 0 0 12px;
+.page blockquote.intro {
+  margin-top: 20px;
 }
-.meta {
+.contacts,
+.entryLinks,
+.footer {
   display: flex;
   flex-wrap: wrap;
-  gap: 2px 16px;
-  font-size: 13px;
+  gap: 4px 16px;
 }
-.root .meta a {
-  color: var(--mu);
-}
-.root .meta a:hover {
-  color: var(--ac);
+.contacts {
+  margin-top: 16px;
 }
 
-/* ── 업데이트 카드 · GitHub 잔디 ──────────────────────── */
-.statusRow {
+.status {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  align-items: stretch;
-}
-.statusRow > * {
-  min-width: 0;
-}
-.infoCard {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  background: var(--card);
-  border: 1px solid var(--bd);
-  border-radius: 12px;
-  padding: 14px 16px;
-}
-.infoCardTitle {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--mu);
-}
-.updateItem {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.updateMeta {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.updateType {
-  font-size: 11px;
-  color: var(--ac);
-  background: var(--ac-soft);
-  border-radius: 999px;
-  padding: 0 7px;
-}
-.updateDate {
-  font-size: 12px;
-  color: var(--mu);
-  font-variant-numeric: tabular-nums;
-}
-.updateTitle {
-  font-size: 13.5px;
-  color: var(--tx);
-  line-height: 1.45;
-}
-.updateLoading,
-.calFoot {
-  font-size: 12.5px;
-  color: var(--mu);
-}
-.gridCal {
-  display: grid;
-  grid-template-columns: repeat(7, 14px);
-  gap: 3px;
-}
-.gridCell {
-  width: 14px;
-  height: 14px;
-  border-radius: 3px;
+  grid-template-columns: 1fr auto;
+  gap: 12px 32px;
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
 }
 
-/* ── 섹션 ─────────────────────────────────────────────── */
+/* 섹션 제목: 영문 + 마침표, 아래 한글 보조 라벨 */
 .section {
-  margin-top: 36px;
-}
-.sectionHead {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  margin: 0 2px 10px;
+  margin-top: 72px;
 }
 .sectionTitle {
-  font-size: 17px;
-  font-weight: 800;
-  letter-spacing: -0.2px;
-  margin: 0;
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: 600;
+  letter-spacing: -0.8px;
 }
 .sectionLabel {
-  font-size: 12px;
+  margin-top: 4px;
+  padding-bottom: 16px;
   font-weight: 600;
   color: var(--mu);
+  border-bottom: 1px solid var(--line);
 }
 
-/* ── 프로젝트 카드 ────────────────────────────────────── */
-.project {
-  background: var(--card);
-  border: 1px solid var(--bd);
-  border-radius: 12px;
-  padding: 24px 28px;
-  margin-bottom: 14px;
+/* 항목: 왼쪽 정보 | 오른쪽 본문 — 모든 항목이 같은 두 열에 맞춰 선다 */
+.entry {
+  display: grid;
+  grid-template-columns: var(--side) minmax(0, 1fr);
+  gap: var(--gap);
+  align-items: start;
+  padding: 32px 0 40px;
 }
-.projectTitle {
-  font-size: 21px;
-  font-weight: 800;
+.entry + .entry {
+  border-top: 1px solid var(--line);
+}
+.entryName {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
   letter-spacing: -0.3px;
-  margin: 0 0 4px;
 }
-.projectSub {
-  font-size: 13px;
-  color: var(--mu);
-  margin: 0;
+.entryMeta {
+  margin-top: 6px;
 }
-.stack {
+.entryMeta span {
+  display: block;
+}
+.entryMeta span + span {
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 16px;
+}
+.entryLinks {
+  margin-top: 12px;
+}
+.thumb {
+  width: 100%;
+  margin-top: 20px;
+  aspect-ratio: 1200 / 744;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px;
-  margin: 12px 0 16px;
+  gap: 6px;
+  margin-top: 16px;
+  padding: 0;
+  list-style: none;
 }
-.stackChip {
+.tags li {
   font-size: 12px;
-  line-height: 1.5;
-  color: var(--ac);
-  background: var(--ac-soft);
-  padding: 1px 9px;
-  border-radius: 999px;
+  line-height: 16px;
+  padding: 2px 6px;
+  background: var(--doc-code-bg);
+  border-radius: 4px;
   white-space: nowrap;
-}
-.projectImage {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1200 / 744;
-  margin: 0 0 16px;
-  border: 1px solid var(--bd);
-  border-radius: 8px;
-}
-.projectDesc {
-  font-size: 15px;
-  color: var(--tx);
-  margin: 0;
 }
 
 .block {
-  margin-top: 18px;
-  padding-top: 18px;
-  border-top: 1px solid var(--bd);
+  margin-top: 32px;
 }
 .blockHeading {
   font-size: 16px;
-  font-weight: 700;
-  letter-spacing: -0.2px;
-  margin: 0 0 8px;
+  line-height: 24px;
+  font-weight: 600;
 }
-.block ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.block li {
-  position: relative;
-  padding-left: 14px;
-  color: var(--tx-2);
-}
-.block li + li {
-  margin-top: 6px;
-}
-.block li::before {
-  content: '';
-  position: absolute;
-  left: 2px;
-  top: 0.7em;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: #9ca3af;
-}
-.block li b {
-  font-weight: 700;
-  color: var(--ac);
-}
-.root code {
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-  font-size: 0.88em;
-  letter-spacing: 0;
-  vertical-align: baseline;
-  color: var(--tx);
-  background: #f0f3f7;
-  border: 0;
-  border-radius: 4px;
-  padding: 1px 5px;
-}
-
-.links {
+.items {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: 6px;
-  margin-top: 20px;
+  margin-top: 10px;
+  padding: 0;
+  list-style: none;
 }
-.root .links a {
-  font-size: 12.5px;
-  font-weight: 600;
-  border: 1px solid var(--bd);
-  border-radius: 999px;
-  padding: 4px 12px;
+.items li {
+  position: relative;
+  padding-left: 12px;
 }
-.root .links a:hover {
-  border-color: var(--ac);
-  text-decoration: none;
+.items li::before {
+  content: '-';
+  position: absolute;
+  left: 0;
 }
-
-/* ── 학력 · 활동 ──────────────────────────────────────── */
-.listCard {
-  background: var(--card);
-  border: 1px solid var(--bd);
-  border-radius: 12px;
-  padding: 4px 28px;
-}
-.item {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 20px;
-  padding: 12px 0;
-}
-.item + .item {
-  border-top: 1px solid var(--bd);
-}
-.itemContent {
-  color: var(--tx-2);
-}
-.itemContent b {
-  font-weight: 700;
-  color: var(--tx);
-}
-.itemDate {
-  flex-shrink: 0;
+.items code {
   font-size: 13px;
-  color: var(--mu);
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
 }
 
-/* ── 꼬리말 ───────────────────────────────────────────── */
+/* 학력 · 활동: 같은 두 열(기간 | 내용) */
+.rowDate {
+  font-size: 12px;
+  line-height: 20px;
+}
+.section .entry:has(.rowDate) {
+  padding: 16px 0;
+}
+
 .footer {
-  display: flex;
-  justify-content: center;
-  gap: 16px;
-  margin-top: 36px;
-  font-size: 13px;
-}
-.root .footer a {
-  color: var(--mu);
-  font-weight: 600;
-}
-.root .footer a:hover {
-  color: var(--ac);
+  margin-top: 72px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
 }
 
-@media (max-width: 640px) {
-  .container {
-    padding: 28px 16px 48px;
+@media (max-width: 720px) {
+  .page {
+    padding-top: 36px;
   }
-  .statusRow {
+  .status {
     grid-template-columns: 1fr;
   }
-  .project {
-    padding: 20px 18px;
+  .section {
+    margin-top: 56px;
   }
-  .listCard {
-    padding: 2px 18px;
+  .entry {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 28px 0 32px;
   }
-  .item {
-    flex-direction: column;
+  .thumb {
+    width: 200px;
+    margin-top: 16px;
+  }
+  .section .entry:has(.rowDate) {
     gap: 2px;
   }
 }

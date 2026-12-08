@@ -1,4 +1,4 @@
-// /about — 한 단 이력서형. 왼쪽에 프로젝트 정보, 오른쪽에 소개 인용구 → 스택 → 성과 제목 → 목록.
+// /about — 한 단 이력서형. 왼쪽에 프로젝트 정보, 오른쪽에 소개 인용구 → 스택 → 항목 목록.
 // 글자 크기·줄 간격·굵기는 한 벌(16/24, 14/20, 12/16 · 400/600)만 쓴다.
 import { useRef } from 'react';
 import useBaseUrl from '@docusaurus/useBaseUrl';
@@ -62,12 +62,7 @@ function Project({ project }) {
         <ul className={styles.tags} aria-label="사용 기술">
           {project.stack.map(s => <li key={s}>{s}</li>)}
         </ul>
-        {project.blocks.map((b, i) => (
-          <section key={i} className={styles.block}>
-            <h4 className={styles.blockHeading}>{b.heading}</h4>
-            <ul className={styles.items}>{b.items.map((it, j) => <li key={j}>{it}</li>)}</ul>
-          </section>
-        ))}
+        <ul className={styles.items}>{project.items.map((it, i) => <li key={i}>{it}</li>)}</ul>
       </div>
     </article>
   );

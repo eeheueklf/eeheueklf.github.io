@@ -36,7 +36,7 @@ function Divider({ label }) {
   );
 }
 
-// 예전 ProjectItem 의 모양: 기간 줄 → 제목 → 설명 → 링크 → 기술 → 본문
+// 예전 ProjectItem 의 모양: 기간 줄 → 제목 → 설명 → 링크 → 기술 → 본문(소개 + 항목 목록)
 function Project({ project }) {
   const imageSrc = useBaseUrl(project.image.src);
   // sub 는 "설명 · 역할 · 기간". 기간은 날짜 줄에, 나머지는 설명 줄에 둔다
@@ -65,12 +65,7 @@ function Project({ project }) {
         <img className={item.shot} src={imageSrc} alt={project.image.alt} width={1200} height={744} loading="lazy" decoding="async" />
         <div className={item.markdownContent}>
           <p>{project.desc}</p>
-          {project.blocks.map((b, i) => (
-            <section key={i}>
-              <h4>{b.heading}</h4>
-              <ul>{b.items.map((it, j) => <li key={j}>{it}</li>)}</ul>
-            </section>
-          ))}
+          <ul>{project.items.map((it, i) => <li key={i}>{it}</li>)}</ul>
         </div>
       </div>
     </div>

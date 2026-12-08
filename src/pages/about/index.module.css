@@ -233,19 +233,11 @@
   white-space: nowrap;
 }
 
-.block {
-  margin-top: 32px;
-}
-.blockHeading {
-  font-size: 16px;
-  line-height: 24px;
-  font-weight: 600;
-}
 .items {
   display: flex;
   flex-direction: column;
-  gap: 8px; /* 줄 간격(22px)과 구분되도록 항목 사이를 한 단계 넓힘 */
-  margin-top: 10px;
+  gap: 14px; /* 항목 하나가 두세 줄이라, 줄 간격(22px)보다 분명히 넓게 띄운다 */
+  margin-top: 24px;
   padding: 0;
   list-style: none;
 }

@@ -19,40 +19,12 @@ export const PROJECTS = [
     image: { src: '/img/resume/ddingtown-calculator.webp', alt: '띵타운 제작 계산기 화면' },
     sub: '띵타이쿤(게임) 유틸리티·커뮤니티 사이트 · 개인 프로젝트 (기획/개발/운영) · 2026.05 - 운영 중',
     stack: ['Next.js', 'TypeScript', 'Supabase', 'Tailwind CSS', 'Vercel', 'Cloudflare R2·CDN', 'Discord OAuth 2.0', 'Jest'],
-    desc: '띵타이쿤 플레이어를 위한 계산기·커뮤니티 사이트입니다. 일 평균 400명이 방문하고, 유저 피드백 35건 이상을 기능에 반영하며 운영하고 있습니다.',
-    blocks: [
-      {
-        heading: '결과가 맞아 보여도 검증해 계산기의 숨은 오류를 찾았습니다.',
-        items: [
-          '소수 해를 반올림하던 기존 방식은 게임 규칙(2개 단위 제작, 재료 공유)을 예외 처리로 덧붙일수록 오류가 늘고, 가진 재료보다 많이 쓰는 조합까지 추천함 (무작위 입력 1,000건 중 8.9%가 실행할 수 없는 계획)',
-          <>게임 규칙을 제약 조건으로 넣은 정수계획법(ILP) 모델로 교체해 <b>최적해 비율 11% → 100%</b> (유저 기본 설정, 무작위 입력 1,000건)</>,
-          '평균 1ms에 계산하고, 중간재 재고까지 다루는 완전탐색을 따로 만들어 1,000건 모두 결과가 같음을 검증. 이후 Jest 테스트로 고정 입력과 무작위 500건을 계속 확인',
-        ],
-      },
-      {
-        heading: '서비스가 멈춘 원인을 찾아 요청을 87% 줄였습니다.',
-        items: [
-          'Edge Request가 월 300만 건으로 Vercel 무료 한도(월 100만 건)를 넘겨 서비스가 일시 정지됨',
-          '크롤러 차단·prefetch 정리로 1차 대응한 뒤, Vercel Observability로 남은 원인이 Vercel이 직접 내보내던 정적 이미지 파일 요청임을 찾아냄',
-          <>이미지를 Cloudflare R2에 올려 Cloudflare CDN에서 제공. <b>월 300만 → 약 39만 건, 약 87% 감소</b>, 이후 무료 플랜으로 운영<Ref href="https://eeheueklf.github.io/blog/vercel-next-image" /></>,
-        ],
-      },
-      {
-        heading: '혼자서도 신청을 놓치지 않게 승인 흐름을 만들었습니다.',
-        items: [
-          <>게임 속 달성 기록 인증 신청의 승인 흐름을 구축해 <b>5월 이후 누적 493건 처리</b></>,
-          '알림은 Next.js 서버(Route Handler)에서 Discord로 보내고, Supabase RLS로 신청은 본인만·승인과 반려는 관리자만 하도록 권한을 나눔',
-          '반려할 때는 사유를 골라 남겨, 유저가 사유를 보고 고쳐 다시 신청할 수 있게 함',
-          '최근 40건은 중복 확인과 홈 배너 제작(32개, Figma)을 Claude Code에 맡기고 결과만 검수',
-        ],
-      },
-      {
-        heading: '유저가 반복하던 수고를 덜었습니다.',
-        items: [
-          '스킬트리 저장 요청을 1500ms Debounce로 묶어 스킬을 연달아 찍어도 한 번만 저장. 대기 중에 페이지를 떠나면 마지막 변경이 사라지는 문제를 찾아, 떠나는 시점에 keepalive 요청으로 남은 변경을 저장',
-          '상단 메뉴에서 찾아 들어가던 계산기를 홈에서 바로 여는 Quick Access 패널 구현. 즐겨찾기 → 최근 방문 → 주력 직업별 기본값 순으로 슬롯을 채워 첫 방문 유저에게도 빈 칸 없이 보여 줌',
-        ],
-      },
+    desc: '띵타이쿤 플레이어를 위한 계산기·커뮤니티 사이트입니다. 기획부터 개발, 운영까지 혼자 맡고 있으며, 일 평균 400명이 방문하고 유저 피드백 35건 이상을 기능에 반영했습니다.',
+    items: [
+      <>소수 해를 반올림하던 계산기를 게임 규칙을 제약 조건으로 넣은 정수계획법(ILP) 모델로 교체해 <b>최적해 비율 11%에서 100% 달성</b> (유저 기본 설정, 무작위 입력 1,000건)</>,
+      '평균 1ms에 계산하며, 완전탐색을 따로 구현해 1,000건 모두 결과가 같음을 검증. Jest 테스트로 고정 입력과 무작위 500건을 계속 확인',
+      <>Vercel 무료 한도를 넘겨 서비스가 멈춘 원인이 정적 이미지 요청임을 Vercel Observability로 찾아 Cloudflare R2·CDN으로 이전, Edge Request를 <b>월 300만 건에서 약 39만 건으로 약 87% 절감</b><Ref href="https://eeheueklf.github.io/blog/vercel-next-image" /></>,
+      <>달성 기록 인증 신청의 승인 흐름을 Discord 알림과 Supabase RLS 권한 분리로 구축해 <b>5월 이후 누적 493건 처리</b></>,
     ],
     links: [
       { label: 'GitHub ↗', href: 'https://github.com/eeheueklf/ddingtown-showcase' },
@@ -65,31 +37,11 @@ export const PROJECTS = [
     image: { src: '/img/resume/noiton-home.webp', alt: 'Noiton 메인 화면' },
     sub: '노션 템플릿 공유 서비스 · 개인 프로젝트 (기획/개발) · 2026.01 - 2026.03 (2026.12 성능 개선)',
     stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Supabase', 'NextAuth', 'TanStack Query'],
-    desc: '노션 템플릿을 공유하고 카테고리별로 찾아보는 서비스입니다. 느린 첫 화면과, 카테고리를 타고 들어가다 길을 잃는 문제를 주로 다뤘습니다.',
-    blocks: [
-      {
-        heading: '측정으로 진짜 원인을 찾아 첫 화면을 빠르게 했습니다.',
-        items: [
-          '썸네일 이미지 priority 조정은 개선 폭이 측정 편차 안이라 원인을 다시 분석',
-          'High 우선순위로 preload되는 폰트 3개(884KB, 전송량의 76%)가 LCP 이미지를 뒤로 미는 것을 찾아, 본문은 시스템 폰트로, 로고는 SVG로 교체',
-          <><b>LCP 모바일 6.6s → 1.7s, 데스크톱 1.2s → 0.4s</b> (운영 사이트, Lighthouse)<Ref href="https://eeheueklf.github.io/docs/dev/noiton-lcp" /></>,
-        ],
-      },
-      {
-        heading: '검색 노출을 위해 URL 구조를 바꿨습니다.',
-        items: [
-          <><code>?category=</code> 쿼리스트링은 검색엔진이 카테고리 페이지를 따로 인식하기 어려움</>,
-          <><code>/templates/a/b/c</code> 경로로 다단계 카테고리를 표현하고, 서버 컴포넌트가 경로를 읽어 목록과 브레드크럼을 HTML로 그림</>,
-          'sitemap·JSON-LD·OG 메타를 함께 추가',
-        ],
-      },
-      {
-        heading: "'좋아요'를 빠르고 가볍게 바꿨습니다.",
-        items: [
-          '토글에 TanStack Query 낙관적 업데이트 적용. 실패해도 데이터 손실이 없는 동작이라 즉시 반영하고, 실패 시 이전 값으로 롤백',
-          '카드마다 좋아요 여부를 조회하던 방식(카드 N개 → 요청 N번)을, 좋아요한 id 목록을 한 번 받아 모든 카드가 공유하도록 변경',
-        ],
-      },
+    desc: '노션 템플릿을 공유하고 카테고리별로 찾아보는 서비스입니다. 혼자 기획·개발했으며, 느린 첫 화면과 카테고리를 타고 들어가다 길을 잃는 문제를 주로 다뤘습니다.',
+    items: [
+      <>High 우선순위로 preload되던 폰트 3개(884KB)가 LCP 이미지를 뒤로 미는 것을 찾아 시스템 폰트와 SVG 로고로 교체, <b>LCP 모바일 6.6s에서 1.7s, 데스크톱 1.2s에서 0.4s로 단축</b><Ref href="https://eeheueklf.github.io/docs/dev/noiton-lcp" /></>,
+      <>검색엔진이 카테고리 페이지를 따로 인식하도록 <code>?category=</code> 쿼리스트링을 <code>/templates/a/b/c</code> 경로로 바꾸고, 서버 컴포넌트가 경로를 읽어 목록과 브레드크럼을 HTML로 그리도록 변경. sitemap·JSON-LD·OG 메타 추가</>,
+      '좋아요 토글에 TanStack Query 낙관적 업데이트를 적용하고, 카드마다 보내던 조회 요청(N번)을 id 목록 1회 조회로 통합',
     ],
     links: [
       { label: 'GitHub ↗', href: 'https://github.com/eeheueklf/noiton' },
@@ -102,35 +54,12 @@ export const PROJECTS = [
     image: { src: '/img/resume/tyle-typing.webp', alt: 'TYLE 타자 연습 화면' },
     sub: '한국어 타자 연습 플랫폼 · 2인 팀 프로젝트 (Frontend) · 2025.08 - 2025.10',
     stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Styled-components', 'Hangul.js', 'Web Audio API', 'Jest'],
-    desc: '타수와 정확도를 실시간으로 측정해 보여 주는 한국어 타자 연습 서비스입니다. 2인 팀에서 프론트엔드를 맡았습니다.',
-    blocks: [
-      {
-        heading: '키보드가 늦게 그려지며 화면이 밀리던 문제를 없앴습니다.',
-        items: [
-          <>마운트 전에는 키보드를 그리지 않아(<code>return null</code>) 서버 HTML에 키보드 자리가 없었고, 화면이 뜬 뒤 키보드가 끼어들며 위 내용이 밀림</>,
-          <>이 코드를 없애고 실제 키보드와 같은 높이(236px)의 Skeleton으로 자리를 먼저 확보해 <b>CLS 0.137 → 0</b> (Lighthouse)</>,
-        ],
-      },
-      {
-        heading: '빠르게 쳐도 소리가 밀리지 않게 했습니다.',
-        items: [
-          <><code>&lt;audio&gt;</code> 태그로 시험해 보니 빠르게 칠 때 소리가 밀림</>,
-          <>효과음을 <code>AudioBuffer</code>로 미리 디코딩해 두고 키를 누를 때마다 새 소스 노드로 재생</>,
-        ],
-      },
-      {
-        heading: '계산 로직이 깨지지 않게 테스트로 지켰습니다.',
-        items: [
-          <>정확도·타수 계산을 UI에서 떼어 순수 함수로 만들고 Jest 테스트 작성. 겹받침·쌍자음·0 나누기 케이스 포함, <b>계산 모듈 라인 커버리지 100%</b></>,
-          <>100ms 타이머 갱신마다 반복되던 자모 분리 연산을 <code>useMemo</code>로 입력이 바뀔 때만 수행</>,
-        ],
-      },
-      {
-        heading: '팀이 같은 명세를 보도록 맞췄습니다.',
-        items: [
-          '자주 바뀌던 API 명세를 노션에서 Swagger로 옮겨 백엔드 팀원과 맞추고, PR 리뷰 규칙을 정해 적용',
-        ],
-      },
+    desc: '타수와 정확도를 실시간으로 측정해 보여 주는 한국어 타자 연습 서비스입니다. 2인 팀에서 프론트엔드를 담당했습니다.',
+    items: [
+      <>마운트 후에야 그려져 위 내용을 밀어내던 키보드의 자리를 같은 높이(236px)의 Skeleton으로 먼저 확보해 <b>CLS 0.137에서 0 달성</b> (Lighthouse)</>,
+      <>효과음을 <code>AudioBuffer</code>로 미리 디코딩해 빠르게 쳐도 소리가 밀리지 않는 재생 구현</>,
+      <>정확도·타수 계산을 순수 함수로 분리하고 겹받침·쌍자음·0 나누기 케이스를 포함한 Jest 테스트 작성, <b>계산 모듈 라인 커버리지 100% 달성</b></>,
+      '자주 바뀌던 API 명세를 노션에서 Swagger로 옮겨 백엔드 팀원과 맞추고 PR 리뷰 규칙 적용',
     ],
     links: [
       { label: 'GitHub ↗', href: 'https://github.com/eeheueklf/typinggame' },

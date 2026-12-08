@@ -32,12 +32,9 @@ function Project({ project }) {
       {/* 예전 디자인에는 스크린샷 자리가 없었다. 머리와 소개 사이에 둔다 */}
       <img className={styles.projectImage} src={imageSrc} alt={project.image.alt} width={1200} height={744} loading="lazy" decoding="async" />
       <p className={styles.projectDesc}>{project.desc}</p>
-      {project.blocks.map((b, i) => (
-        <div key={i} className={styles.block}>
-          <h4 className={styles.blockHeading}>{b.heading}</h4>
-          <ul>{b.items.map((it, j) => <li key={j}>{it}</li>)}</ul>
-        </div>
-      ))}
+      <div className={styles.block}>
+        <ul>{project.items.map((it, i) => <li key={i}>{it}</li>)}</ul>
+      </div>
       <div className={styles.links}>
         {project.links.map(l => <ExtLink key={l.href} href={l.href}>{l.label}</ExtLink>)}
       </div>

@@ -1,44 +1,61 @@
-/* 라틴 글자·숫자용. 한글은 Pretendard 로 이어진다. (SIL OFL) */
-@font-face {
-  font-family: 'Overused Grotesk';
-  src: url('https://cdn.jsdelivr.net/gh/RandomMaerks/Overused-Grotesk/fonts/variable/OverusedGrotesk-VF.woff2') format('woff2');
-  font-weight: 300 900;
-  font-display: swap;
-}
-
+/* 색·글꼴은 블로그 포스트 화면이 쓰는 변수를 그대로 참조한다 */
 .page {
-  --sans: 'Overused Grotesk', 'Pretendard', 'Malgun Gothic', sans-serif;
-  --ac: #000;
-  --tx: #000;
-  --mu: #666;
-  --line: #e0e0e0;
+  --tx: var(--ifm-font-color-base);
+  --mu: var(--doc-muted);
+  --line: var(--doc-border);
   --side: 200px;
   --gap: 40px;
-  max-width: 752px; /* 왼쪽 200 + 간격 40 + 본문 480(14px 기준 한 줄 33자) + 좌우 16 */
+  max-width: 752px; /* 왼쪽 200 + 간격 40 + 본문 480(14px 기준 한 줄 34자) + 좌우 16 */
   margin: 0 auto;
-  padding: 56px 16px 80px;
+  padding: 40px 16px 80px;
   color: var(--tx);
+  font-family: var(--ifm-font-family-base);
   font-size: 14px;
   line-height: 20px;
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
-.page a:any-link {
+.page *,
+.page *::before,
+.page *::after {
+  box-sizing: border-box;
+}
+.page :where(h1, h2, h3, h4, p, ul) {
+  margin: 0;
   color: var(--tx);
+}
+/* 제목 글꼴은 포스트 제목과 같은 것 */
+.page :where(h1, h2, h3) {
+  font-family: var(--ifm-heading-font-family);
+}
+.page :where(h4) {
+  font-family: var(--ifm-font-family-base);
+}
+.page img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+/* 링크: 포스트 본문 링크와 같은 색·밑줄 */
+.page a:any-link {
+  color: var(--ifm-link-color);
   text-decoration: underline;
   text-underline-offset: 3px;
   text-decoration-thickness: 1px;
 }
+.page a:focus-visible {
+  outline: 2px solid var(--ifm-link-color);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
 .page b {
   font-weight: 600;
 }
+/* 인용구: 포스트(Infima) 인용구의 선·글자색, 글자 크기만 D 단계 */
 .page blockquote {
   margin: 0;
-  border: 0;
-  color: var(--tx);
   font-size: 16px;
   line-height: 24px;
-  background: #fafafa;
-  border-left: 4px solid var(--line);
-  border-radius: 6px;
 }
 
 /* 머리말 */
@@ -54,10 +71,7 @@
   line-height: 24px;
   font-weight: 400;
   letter-spacing: 0;
-}
-.intro {
-  margin-top: 20px;
-  padding: 20px 24px;
+  font-family: var(--ifm-font-family-base);
 }
 .page blockquote.intro {
   margin-top: 20px;
@@ -139,9 +153,6 @@
   border-radius: 4px;
 }
 
-.lede {
-  padding: 16px 20px;
-}
 .tags {
   display: flex;
   flex-wrap: wrap;
@@ -154,8 +165,8 @@
   font-size: 12px;
   line-height: 16px;
   padding: 2px 6px;
-  background: #efefef;
-  border-radius: 3px;
+  background: var(--doc-code-bg);
+  border-radius: 4px;
   white-space: nowrap;
 }
 
@@ -184,12 +195,8 @@
   position: absolute;
   left: 0;
 }
-.page .items code {
-  font-size: 12px;
-  line-height: 16px;
-  padding: 1px 4px;
-  background: #efefef;
-  border-radius: 3px;
+.items code {
+  font-size: 13px;
 }
 
 /* 학력 · 활동: 같은 두 열(기간 | 내용) */

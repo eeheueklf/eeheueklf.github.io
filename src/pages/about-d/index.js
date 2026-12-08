@@ -59,7 +59,7 @@ function Rows({ items }) {
 
 export default function AboutD() {
   return (
-    <Shell variant="D">
+    <Shell variant="D" site>
       <div className={styles.page}>
         <header className={styles.hero}>
           <h1 className={styles.name}>하유경 <small>Frontend Developer</small></h1>

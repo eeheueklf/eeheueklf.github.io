@@ -3,6 +3,7 @@
 // (항목 하나는 갈라지지 않고, 제목은 바로 아래 내용과 붙어 다닌다).
 import Shell, { CONTACTS, ExtLink } from './_Shell';
 import { TAGLINE, PROJECTS, EDUCATION, ACTIVITIES } from './_content';
+import { ProjectUpdateCard, GitHubMiniCalendar } from './_widgets';
 import styles from './index.module.css';
 
 const short = href => href.replace(/^https?:\/\//, '').replace(/\/$/, '');
@@ -71,6 +72,11 @@ export default function About() {
               {CONTACTS.map(c => <ExtLink key={c.href} href={c.href}>{c.label}</ExtLink>)}
             </p>
           </header>
+          {/* 실시간으로 불러오는 요소라 화면에서만 보인다 (인쇄·PDF 에는 없음) */}
+          <div className={styles.status}>
+            <ProjectUpdateCard styles={styles} />
+            <GitHubMiniCalendar styles={styles} />
+          </div>
           <Section title="Project" label="프로젝트">
             {PROJECTS.map(p => <Project key={p.id} project={p} />)}
           </Section>

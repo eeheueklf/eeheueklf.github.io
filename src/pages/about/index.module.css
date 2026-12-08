@@ -113,6 +113,55 @@
   margin-top: 3mm;
 }
 
+/* 업데이트 카드 · GitHub 잔디 — 화면 전용, 작게 */
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 3mm 10mm;
+  margin-top: 6mm;
+  padding-top: 3mm;
+  border-top: 0.5pt solid var(--line);
+  font-size: 9pt;
+  line-height: 1.5;
+  color: var(--mu);
+}
+.infoCard {
+  display: flex;
+  flex-direction: column;
+  gap: 1mm;
+  min-width: 0;
+}
+.infoCardTitle {
+  font-weight: 700;
+  color: var(--head);
+}
+.updateItem {
+  display: flex;
+  align-items: baseline;
+  gap: 2mm;
+}
+.updateMeta {
+  display: flex;
+  flex: none;
+  gap: 1.5mm;
+}
+.updateTitle {
+  color: var(--tx);
+}
+.gridCal {
+  display: grid;
+  grid-template-columns: repeat(14, 2.6mm);
+  gap: 0.7mm;
+  padding: 0.6mm 0;
+}
+.gridCell {
+  width: 2.6mm;
+  height: 2.6mm;
+  border-radius: 0.5mm;
+}
+
 /* 섹션 제목: 굵은 제목 아래 얇은 선 */
 .section {
   margin-top: 11mm;
@@ -302,7 +351,8 @@
     padding: 0;
     background: none;
   }
-  .toolbar {
+  .toolbar,
+  .status {
     display: none;
   }
   .paper {

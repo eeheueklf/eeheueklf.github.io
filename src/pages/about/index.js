@@ -1,8 +1,10 @@
 // /about — 화면에서는 A4 폭의 종이로 보이고, Ctrl+P('PDF로 저장')로 그대로 A4 PDF 가 나온다.
 // 글 중심: 이름 → 정보·기간 → 소개 → 스택 → 항목 → 링크. 쪽은 손으로 나누지 않고 흐르는 대로 나뉜다
 // (항목 하나는 갈라지지 않고, 제목은 바로 아래 내용과 붙어 다닌다).
+import { Fragment } from 'react';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 import Shell, { CONTACTS, ExtLink } from './_Shell';
-import { TAGLINE, PROJECTS, EDUCATION, ACTIVITIES } from './_content';
+import { TAGLINE, PROJECTS, EDUCATION, ACTIVITIES, CASES, CASE_HEAD, CASE_FOOT } from './_content';
 import { ProjectUpdateCard, GitHubMiniCalendar } from './_widgets';
 import styles from './index.module.css';
 
@@ -18,7 +20,10 @@ function Section({ title, label, short: isShort = false, children }) {
   );
 }
 
+const caseId = c => `case-${c.no}`;
+
 function Project({ project }) {
+  const cases = CASES.filter(c => c.projectId === project.id);
   return (
     <article className={styles.entry}>
       <div className={styles.side}>
@@ -27,6 +32,13 @@ function Project({ project }) {
         <p className={styles.entryMeta}>
           {project.sub.split(' · ').map(part => <span key={part}>{part}</span>)}
         </p>
+        {/* 뒤쪽 사례 쪽으로 가는 연결. PDF 에서도 눌린다 */}
+        {cases.length > 0 && (
+          <p className={styles.more}>
+            <span>자세히 →</span>
+            {cases.map(c => <a key={c.no} href={`#${caseId(c)}`}>{c.no} · {c.topic}</a>)}
+          </p>
+        )}
       </div>
       <div className={styles.body}>
         <p className={styles.lede}>{project.desc}</p>
@@ -39,6 +51,59 @@ function Project({ project }) {
           ))}
         </p>
       </div>
+    </article>
+  );
+}
+
+// 사례 한 쪽: 머리줄 → 라벨 → 큰 제목 → 요약 → 맥락·담당 → 흐름 → 그림 → 찾은 것·바꾼 것·결과 → 쪽 번호
+function Case({ item, page, total }) {
+  const src = useBaseUrl(item.image?.src ?? '/');
+  return (
+    <article id={caseId(item)} className={styles.case}>
+      <p className={styles.caseHead}>
+        <span>{CASE_HEAD}</span>
+        <span>PORTFOLIO · {item.no} · {item.project}</span>
+      </p>
+      <p className={styles.caseLabel}>{item.project} · {item.topic}</p>
+      <h2 className={styles.caseTitle}>{item.title.map(line => <span key={line}>{line}</span>)}</h2>
+      <p className={styles.caseSummary}>{item.summary}</p>
+      <p className={styles.caseMeta}>
+        <span>맥락: {item.context}</span>
+        <span>담당: {item.role}</span>
+      </p>
+      <ol className={styles.flow}>
+        {item.flow.map((step, i) => (
+          <Fragment key={step}>
+            {i > 0 && <li className={styles.flowArrow} aria-hidden="true">→</li>}
+            <li className={styles.flowStep}>{step}</li>
+          </Fragment>
+        ))}
+      </ol>
+      {item.image && (
+        <figure className={styles.figure}>
+          <img src={src} alt={item.image.caption} width="1200" height="744" />
+          <figcaption>{item.image.caption}</figcaption>
+        </figure>
+      )}
+      <div className={styles.caseCols}>
+        <div>
+          <h3 className={styles.caseSub}>찾은 것</h3>
+          <p>{item.found}</p>
+        </div>
+        <div>
+          <h3 className={styles.caseSub}>바꾼 것</h3>
+          <p>{item.changed}</p>
+        </div>
+      </div>
+      <div className={styles.caseResult}>
+        <h3 className={styles.caseSub}>결과</h3>
+        <p>{item.result}</p>
+        {item.ref && <p className={styles.caseRef}>관련 글 — <ExtLink href={item.ref}>{short(item.ref)}</ExtLink></p>}
+      </div>
+      <p className={styles.caseFoot}>
+        <span>{CASE_FOOT.name} · <ExtLink href={`mailto:${CASE_FOOT.email}`}>{CASE_FOOT.email}</ExtLink></span>
+        <span>{page}/{total}</span>
+      </p>
     </article>
   );
 }
@@ -86,6 +151,7 @@ export default function About() {
           <Section title="Activities" label="활동" short>
             <Rows items={ACTIVITIES} />
           </Section>
+          {CASES.map((c, i) => <Case key={c.no} item={c} page={i + 1} total={CASES.length} />)}
         </div>
       </div>
     </Shell>

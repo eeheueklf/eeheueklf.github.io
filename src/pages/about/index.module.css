@@ -87,6 +87,8 @@
   padding: 18mm;
   background: #fff;
   border: 1px solid #d0d4d9;
+  --px: 18mm; /* 종이 여백. 사례 쪽 사이의 띠가 이 값만큼 밖으로 나간다 */
+  --py: 18mm;
 }
 
 /* 머리말 */
@@ -230,6 +232,15 @@
   color: var(--mu);
 }
 
+.more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 2.5mm;
+  font-size: 9.5pt;
+  line-height: 1.6;
+  color: var(--mu);
+}
+
 .lede {
   break-inside: avoid;
   break-after: avoid;
@@ -301,9 +312,152 @@
   color: var(--mu);
 }
 
+/* ── 프로젝트 상세(사례) ─ 사례 하나가 한 쪽. 화면에서는 책상 색 띠로 쪽을 나눠 이력서 부분과 구분한다 */
+.case {
+  margin-top: var(--py);
+  scroll-margin-top: 84px; /* fixed 메뉴 아래에서 멈추게 */
+}
+.case::before {
+  content: '';
+  display: block;
+  height: 6mm;
+  margin: 0 calc(-1 * var(--px) - 1px) var(--py);
+  background: #e9ebee;
+  border: solid #d0d4d9;
+  border-width: 1px 0;
+}
+.caseHead,
+.caseFoot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 6mm;
+  font-size: 8.5pt;
+  line-height: 1.5;
+  color: var(--mu);
+}
+.caseHead {
+  padding-bottom: 2.5mm;
+  letter-spacing: 0.6pt;
+  border-bottom: 0.75pt solid var(--line);
+}
+.caseLabel {
+  margin-top: 7mm;
+  font-size: 10pt;
+  font-weight: 700;
+  color: var(--mu);
+}
+.caseTitle {
+  margin-top: 1.5mm;
+  font-size: 26pt;
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: -0.6pt;
+}
+.caseTitle span {
+  display: block;
+}
+.caseSummary {
+  margin-top: 5mm;
+  font-size: 11.5pt;
+  line-height: 1.65;
+}
+.caseMeta {
+  margin-top: 3.5mm;
+  font-size: 9.5pt;
+  line-height: 1.6;
+  color: var(--mu);
+}
+.caseMeta span {
+  display: block;
+}
+.flow {
+  display: flex;
+  align-items: stretch;
+  margin: 6mm 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 9.5pt;
+  line-height: 1.45;
+}
+.flowStep {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 2.8mm 3mm;
+  text-align: center;
+  border: 0.5pt solid var(--line);
+  border-radius: 1.2mm;
+  background: #f5f6f8;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.flowArrow {
+  flex: none;
+  align-self: center;
+  width: 7mm;
+  text-align: center;
+  color: var(--mu);
+}
+.flow li + li {
+  margin-top: 0;
+}
+.figure {
+  margin: 6mm 0 0;
+}
+/* 그림 파일에 이미 회색 바탕(둥근 모서리)이 있어 틀을 더 두르지 않는다.
+   폭은 사례 한 쪽이 한 쪽 안에 들어오는 크기 (1200px 원본이라 인쇄에서 약 260dpi) */
+.figure img {
+  display: block;
+  width: 116mm;
+  max-width: 100%;
+  height: auto;
+}
+.figure figcaption {
+  margin-top: 1.5mm;
+  font-size: 8.5pt;
+  line-height: 1.5;
+  color: var(--mu);
+}
+.caseCols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5mm 10mm;
+  margin-top: 7mm;
+}
+.caseSub {
+  margin-bottom: 1.2mm;
+  font-size: 11.5pt;
+  line-height: 1.4;
+  font-weight: 700;
+}
+.caseResult {
+  margin-top: 5mm;
+  padding-top: 4mm;
+  border-top: 0.5pt solid var(--line);
+}
+.caseResult b {
+  font-size: 12.5pt;
+  color: var(--head);
+}
+.caseRef {
+  margin-top: 2.5mm;
+  font-size: 9.5pt;
+  color: var(--mu);
+}
+.caseFoot {
+  margin-top: 10mm;
+  padding-top: 2.5mm;
+  border-top: 0.5pt solid var(--line);
+}
+
 /* 좁은 화면에서는 종이 폭을 화면에 맞춘다 (인쇄에는 영향 없음) */
 @media screen and (max-width: 840px) {
   .paper {
+    --px: 16px;
+    --py: 20px;
     width: auto;
     min-height: 0;
     margin: 0 12px;
@@ -326,6 +480,20 @@
   }
   .row {
     gap: 0;
+  }
+  .caseTitle {
+    font-size: 19pt;
+  }
+  .flow {
+    flex-direction: column;
+  }
+  .flowArrow {
+    width: auto;
+    padding: 1mm 0;
+    transform: rotate(90deg);
+  }
+  .caseCols {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -362,5 +530,20 @@
     padding: 0;
     border: 0;
     background: none;
+  }
+  /* 사례는 새 쪽에서 시작해 그 쪽을 채운다 (쪽 높이 297mm - 여백 36mm 보다 조금 작게). 쪽 번호 줄은 맨 아래 */
+  .case {
+    display: flex;
+    flex-direction: column;
+    height: 259mm;
+    margin: 0;
+    break-before: page;
+    break-inside: avoid;
+  }
+  .case::before {
+    display: none;
+  }
+  .caseFoot {
+    margin-top: auto;
   }
 }

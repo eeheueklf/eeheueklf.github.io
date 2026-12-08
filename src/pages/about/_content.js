@@ -83,3 +83,56 @@ export const ACTIVITIES = [
   { content: <>동국대학교 어드벤처디자인경진대회 <b>장려상</b>, 아두이노 기반 스마트 창문 제어 시스템 구현</>, date: '2021.12' },
 ];
 
+
+// 프로젝트 상세(케이스 스터디). 사례 하나가 인쇄에서 한 쪽이 된다.
+export const CASE_HEAD = '하유경 · Frontend Developer';
+export const CASE_FOOT = { name: '하유경', email: 'eeheueklf@gmail.com' };
+
+export const CASES = [
+  {
+    no: '01',
+    projectId: 'ddingtown',
+    project: '띵타운',
+    topic: '계산기 검증',
+    title: ['결과가 맞아 보여도 검증해', '계산기의 숨은 오류를 찾았습니다.'],
+    summary: '소수 해를 반올림하던 기존 방식은 게임 규칙(2개 단위 제작, 재료 공유)을 예외 처리로 덧붙일수록 오류가 늘고, 가진 재료보다 많이 쓰는 조합까지 추천했습니다.',
+    context: '띵타이쿤(게임) 유틸리티·커뮤니티 사이트 · 일 평균 방문 400명',
+    role: '개인 프로젝트 (기획/개발/운영)',
+    flow: ['반올림 방식의 오류 확인', '정수계획법(ILP) 모델로 교체', '완전탐색으로 검증', 'Jest 테스트로 계속 확인'],
+    image: { src: '/img/resume/ddingtown-calculator.webp', caption: '띵타운 제작 계산기 화면' },
+    found: '무작위 입력 1,000건 중 8.9%가 실행할 수 없는 계획이었습니다.',
+    changed: '게임 규칙을 제약 조건으로 넣은 정수계획법(ILP) 모델로 교체했습니다.',
+    result: <><b>최적해 비율 11% → 100%</b> (유저 기본 설정, 무작위 입력 1,000건). 평균 1ms에 계산하고, 중간재 재고까지 다루는 완전탐색을 따로 만들어 1,000건 모두 결과가 같음을 검증했습니다. 이후 Jest 테스트로 고정 입력과 무작위 500건을 계속 확인합니다.</>,
+  },
+  {
+    no: '02',
+    projectId: 'ddingtown',
+    project: '띵타운',
+    topic: '운영 비용',
+    title: ['서비스가 멈춘 원인을 찾아', '요청을 87% 줄였습니다.'],
+    summary: 'Edge Request가 월 300만 건으로 Vercel 무료 한도(월 100만 건)를 넘겨 서비스가 일시 정지됐습니다.',
+    context: '띵타이쿤(게임) 유틸리티·커뮤니티 사이트 · 일 평균 방문 400명',
+    role: '개인 프로젝트 (기획/개발/운영)',
+    flow: ['크롤러 차단·prefetch 정리', 'Vercel Observability로 남은 원인 확인', '이미지를 Cloudflare R2·CDN으로 이전'],
+    found: '1차 대응 뒤에도 남은 원인은 Vercel이 직접 내보내던 정적 이미지 파일 요청이었습니다.',
+    changed: '이미지를 Cloudflare R2에 올려 Cloudflare CDN에서 제공했습니다.',
+    result: <><b>월 300만 → 약 39만 건, 약 87% 감소.</b> 이후 무료 플랜으로 운영하고 있습니다.</>,
+    ref: 'https://eeheueklf.github.io/blog/vercel-next-image',
+  },
+  {
+    no: '03',
+    projectId: 'noiton',
+    project: 'Noiton',
+    topic: '첫 화면 성능',
+    title: ['측정으로 진짜 원인을 찾아', '첫 화면을 빠르게 했습니다.'],
+    summary: '썸네일 이미지 priority 조정은 개선 폭이 측정 편차 안이라 원인을 다시 분석했습니다.',
+    context: '노션 템플릿 공유 서비스 · 2026.12 성능 개선',
+    role: '개인 프로젝트 (기획/개발)',
+    flow: ['썸네일 priority 조정', '측정 편차 안의 개선', '원인 재분석', '폰트·로고 교체'],
+    image: { src: '/img/resume/noiton-home.webp', caption: 'Noiton 메인 화면' },
+    found: 'High 우선순위로 preload되는 폰트 3개(884KB, 전송량의 76%)가 LCP 이미지를 뒤로 미는 것을 찾았습니다.',
+    changed: '본문은 시스템 폰트로, 로고는 SVG로 교체했습니다.',
+    result: <><b>LCP 모바일 6.6s → 1.7s, 데스크톱 1.2s → 0.4s</b> (운영 사이트, Lighthouse)</>,
+    ref: 'https://eeheueklf.github.io/docs/dev/noiton-lcp',
+  },
+];

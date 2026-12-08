@@ -1,12 +1,10 @@
 // 업데이트 카드와 GitHub 잔디. 겉모습은 styles 로 받은 클래스가 정한다.
 import { useEffect, useState } from 'react';
-import compact from './_widgets.module.css';
 
 const CAL_COLORS = ['#ebedf0', '#9be9a8', '#40c463', '#30a14e', '#216e39'];
-const CAL_COLORS_DARK = ['#2a2a2a', '#0e4429', '#006d32', '#26a641', '#39d353'];
 const TYPE_LABEL = { notice: '공지', update: '업데이트' };
 
-export function ProjectUpdateCard({ styles = compact }) {
+export function ProjectUpdateCard({ styles }) {
   const [notices, setNotices] = useState([]);
   useEffect(() => {
     fetch('https://ddingtown.vercel.app/api/notices')
@@ -34,8 +32,7 @@ export function ProjectUpdateCard({ styles = compact }) {
   );
 }
 
-// dark: 예전 디자인의 어두운 카드(infoCardDark 클래스 + 어두운 잔디 색)
-export function GitHubMiniCalendar({ styles = compact, dark = false }) {
+export function GitHubMiniCalendar({ styles }) {
   const [data, setData] = useState([]);
   useEffect(() => {
     fetch('https://github-contributions-api.jogruber.de/v4/eeheueklf?y=last')
@@ -46,11 +43,11 @@ export function GitHubMiniCalendar({ styles = compact, dark = false }) {
   if (!data.length) return null;
   const total = data.reduce((sum, d) => sum + d.count, 0);
   return (
-    <div className={dark ? `${styles.infoCard} ${styles.infoCardDark}` : styles.infoCard}>
+    <div className={styles.infoCard}>
       <span className={styles.infoCardTitle}>Making Lately</span>
       <div className={styles.gridCal}>
         {data.map((d, i) => (
-          <div key={i} title={`${d.date}: ${d.count}`} className={styles.gridCell} style={{ backgroundColor: (dark ? CAL_COLORS_DARK : CAL_COLORS)[d.level] }} />
+          <div key={i} title={`${d.date}: ${d.count}`} className={styles.gridCell} style={{ backgroundColor: CAL_COLORS[d.level] }} />
         ))}
       </div>
       <span className={styles.calFoot}>{total} contributions in the last 2 weeks</span>

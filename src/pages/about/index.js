@@ -59,7 +59,7 @@ export default function About() {
     window.print();
   };
   return (
-    <Shell variant="D" noindex={false}>
+    <Shell>
       <div className={styles.desk}>
         <div className={styles.toolbar}>
           <button type="button" className={styles.printButton} onClick={print}>PDF로 저장</button>

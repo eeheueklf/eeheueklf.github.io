@@ -5,13 +5,6 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 import styles from './_shell.module.css';
 
-// 미리보기 전환 링크 — 안을 고른 뒤 지운다
-const VARIANTS = [
-  { key: 'D', label: '확정안', to: '/about' },
-  { key: 'A', label: '예전 디자인 1', to: '/about-a' },
-  { key: 'E', label: '예전 디자인 2', to: '/about-e' },
-];
-
 export const CONTACTS = [
   { label: 'github.com/eeheueklf', href: 'https://github.com/eeheueklf' },
   { label: 'eeheueklf.github.io', href: 'https://eeheueklf.github.io/' },
@@ -43,22 +36,15 @@ function SiteNav() {
   );
 }
 
-// about 계열 공용 틀: 사이트 메뉴(fixed) + 미리보기 전환 링크
-export default function Shell({ variant, noindex = true, children }) {
+// /about 의 틀: 사이트 레이아웃 + 상단 메뉴(fixed)
+export default function Shell({ children }) {
   return (
     <Layout title="Portfolio" description="하유경 Portfolio">
       <Head>
-        {noindex && <meta name="robots" content="noindex" />}
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
       </Head>
       <div className={styles.siteRoot}>
         <SiteNav />
-        <nav className={styles.switcher} aria-label="미리보기 안 전환">
-          <span>미리보기</span>
-          {VARIANTS.map(v => (
-            <Link key={v.key} to={v.to} aria-current={v.key === variant ? 'page' : undefined}>{v.label}</Link>
-          )).reduce((acc, el, i) => (i ? [...acc, <span key={`s${i}`}>·</span>, el] : [el]), [])}
-        </nav>
         {children}
       </div>
     </Layout>

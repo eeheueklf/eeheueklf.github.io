@@ -55,7 +55,7 @@
 .page blockquote {
   margin: 0;
   font-size: 16px;
-  line-height: 24px;
+  line-height: 26px;
 }
 
 /* 머리말 */
@@ -145,12 +145,75 @@
 .entryLinks {
   margin-top: 12px;
 }
-.thumb {
+/* 스크린샷: 누르면 크게 보인다 */
+.thumbButton {
+  position: relative;
+  display: block;
   width: 100%;
   margin-top: 20px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+.thumbButton:focus-visible {
+  outline: 2px solid var(--ifm-link-color);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.thumb {
+  width: 100%;
   aspect-ratio: 1200 / 744;
   border: 1px solid var(--line);
   border-radius: 4px;
+}
+.thumbHint {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  padding: 2px 6px;
+  font-family: var(--ifm-font-family-base);
+  font-size: 12px;
+  line-height: 16px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.72);
+  border-radius: 4px;
+}
+.zoom {
+  width: min(1200px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100vh - 32px);
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: var(--background-color);
+  overflow: auto;
+  cursor: zoom-out;
+}
+.zoom::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+.zoom img {
+  width: 100%;
+  cursor: default;
+}
+.zoomClose {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 4px 10px;
+  font: inherit;
+  font-size: 12px;
+  line-height: 16px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.72);
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.zoomClose:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
 }
 
 .tags {
@@ -181,7 +244,7 @@
 .items {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px; /* 줄 간격(22px)과 구분되도록 항목 사이를 한 단계 넓힘 */
   margin-top: 10px;
   padding: 0;
   list-style: none;
@@ -189,14 +252,21 @@
 .items li {
   position: relative;
   padding-left: 12px;
+  line-height: 22px;
 }
 .items li::before {
   content: '-';
   position: absolute;
   left: 0;
 }
+/* 항목 속 코드: 본문과 같은 글자색, 스택 태그와 같은 옅은 배경. 수치 강조(굵은 글씨)가 먼저 보이게 */
 .items code {
-  font-size: 13px;
+  font-size: 12.5px;
+  letter-spacing: 0;
+  color: var(--tx);
+  background: var(--doc-code-bg);
+  border-radius: 4px;
+  padding: 1px 4px;
 }
 
 /* 학력 · 활동: 같은 두 열(기간 | 내용) */
@@ -229,7 +299,7 @@
     gap: 20px;
     padding: 28px 0 32px;
   }
-  .thumb {
+  .thumbButton {
     width: 200px;
     margin-top: 16px;
   }

@@ -1,5 +1,6 @@
 // /about — 한 단 이력서형. 왼쪽에 프로젝트 정보, 오른쪽에 소개 인용구 → 스택 → 성과 제목 → 목록.
 // 글자 크기·줄 간격·굵기는 한 벌(16/24, 14/20, 12/16 · 400/600)만 쓴다.
+import { useRef } from 'react';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
 import Shell, { CONTACTS, ExtLink } from './_Shell';
@@ -17,6 +18,30 @@ function Section({ title, label, children }) {
   );
 }
 
+// 썸네일을 누르면 네이티브 <dialog> 로 크게 보여 준다. Esc·바깥 클릭·닫기 버튼으로 닫힌다
+function Screenshot({ src, alt }) {
+  const dialogRef = useRef(null);
+  return (
+    <>
+      <button type="button" className={styles.thumbButton} aria-label={`${alt} 크게 보기`} onClick={() => dialogRef.current.showModal()}>
+        <img className={styles.thumb} src={src} alt={alt} width={1200} height={744} loading="lazy" decoding="async" />
+        <span className={styles.thumbHint} aria-hidden="true">크게 보기</span>
+      </button>
+      <dialog
+        ref={dialogRef}
+        className={styles.zoom}
+        aria-label={alt}
+        onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close(); }}
+      >
+        <img src={src} alt={alt} width={1200} height={744} loading="lazy" decoding="async" />
+        <form method="dialog">
+          <button className={styles.zoomClose} aria-label="닫기">닫기</button>
+        </form>
+      </dialog>
+    </>
+  );
+}
+
 function Project({ project }) {
   const imageSrc = useBaseUrl(project.image.src);
   return (
@@ -30,7 +55,7 @@ function Project({ project }) {
         <p className={styles.entryLinks}>
           {project.links.map(l => <ExtLink key={l.href} href={l.href}>{l.label}</ExtLink>)}
         </p>
-        <img className={styles.thumb} src={imageSrc} alt={project.image.alt} width={1200} height={744} loading="lazy" decoding="async" />
+        <Screenshot src={imageSrc} alt={project.image.alt} />
       </header>
       <div className={styles.entryBody}>
         <blockquote className={styles.lede}>{project.desc}</blockquote>

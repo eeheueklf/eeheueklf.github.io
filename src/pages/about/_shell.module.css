@@ -1,79 +1,4 @@
-/* A·B·C 미리보기가 함께 쓰는 바탕: 밝은 색 고정, Pretendard, 강조색 하나. */
-.root {
-  --ac: #2a5d8f;
-  --tx: #16181d;
-  --tx-2: #374151;
-  --mu: #6b7280;
-  --bd: #e3e6ea;
-  --sans: 'Pretendard', 'Malgun Gothic', sans-serif;
-  --ifm-font-family-base: var(--sans);
-  --ifm-heading-font-family: var(--sans);
-  --ifm-heading-color: var(--tx);
-  --ifm-link-color: var(--ac);
-  --ifm-link-hover-color: var(--ac);
-  flex: 1;
-  background: #fff;
-  color: var(--tx);
-  color-scheme: light;
-  font-family: var(--sans);
-  font-size: 15.5px;
-  line-height: 1.65;
-  word-break: keep-all;
-  overflow-wrap: break-word;
-  -webkit-font-smoothing: antialiased;
-}
-.root *,
-.root *::before,
-.root *::after {
-  box-sizing: border-box;
-  font-family: var(--sans);
-}
-/* 초기화는 :where 로 낮춰 각 안의 클래스가 항상 이긴다 */
-.root :where(h1, h2, h3, h4) {
-  color: var(--tx);
-  line-height: 1.4;
-  margin: 0;
-}
-.root :where(p, ul) {
-  margin: 0;
-}
-.root a {
-  color: var(--ac);
-  text-decoration: none;
-}
-.root a:hover {
-  text-decoration: underline;
-}
-.root a:focus-visible,
-.root summary:focus-visible,
-.root button:focus-visible {
-  outline: 2px solid var(--ac);
-  outline-offset: 2px;
-  border-radius: 4px;
-}
-.root b {
-  font-weight: 700;
-  color: var(--tx);
-}
-.root code {
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-  font-size: 0.88em;
-  letter-spacing: 0;
-  vertical-align: baseline;
-  color: var(--tx);
-  background: #f0f3f7;
-  border: 0;
-  border-radius: 4px;
-  padding: 1px 5px;
-}
-.root img {
-  display: block;
-  max-width: 100%;
-  height: auto;
-}
-.root [id] {
-  scroll-margin-top: 16px;
-}
+/* about 계열 공용 틀 */
 
 /* 미리보기 전환 링크 — 안을 고른 뒤 지운다 */
 .switcher {
@@ -98,7 +23,6 @@
   }
 }
 
-/* ── 사이트 색을 그대로 쓰는 틀 (D) ───────────────────── */
 .siteRoot {
   /* 포스트 화면의 밝은 색 값. 사이트에 실제로 동작하는 다크 모드가 없어 밝은 값으로 고정한다 */
   --ifm-font-color-base: #1c1e21;
@@ -118,7 +42,7 @@
 }
 
 /* 상단 메뉴 — 포스트 화면(src/theme/BlogPostItem)과 같은 알약 모양.
-   position: fixed 라 스크롤해도 같은 자리에 있고, 배경은 불투명해 지나가는 본문과 겹쳐 보이지 않는다 */
+   position: fixed 라 스크롤해도 같은 자리에 있다. 배경도 다른 페이지와 같은 반투명 + blur */
 .topNav {
   position: fixed;
   top: 24px;
@@ -129,7 +53,9 @@
   align-items: center;
   padding: 10px 32px;
   border-radius: 50px;
-  background: var(--background-color);
+  background: rgba(252, 252, 252, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border: 1px solid rgba(0, 0, 0, 0.1);
   z-index: 10;
   white-space: nowrap;

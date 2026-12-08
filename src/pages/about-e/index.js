@@ -57,7 +57,7 @@ function ItemList({ items }) {
 
 export default function AboutE() {
   return (
-    <Shell variant="E" site>
+    <Shell variant="E">
       <div className={styles.root}>
         <div className={styles.container}>
           <header className={styles.hero}>

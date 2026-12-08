@@ -38,7 +38,7 @@ function SiteNav() {
       <span className={styles.topNavDivider} />
       <Link to="/blog" className={styles.topNavLink}>log</Link>
       <Link to="/docs" className={styles.topNavLink}>docs</Link>
-      <Link to="/about" className={styles.topNavLink}>about</Link>
+      <Link to="/about" className={styles.topNavLink} aria-current="page">about</Link>
     </nav>
   );
 }

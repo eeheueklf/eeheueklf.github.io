@@ -1,301 +1,316 @@
-/* 색·글꼴은 블로그 포스트 화면이 쓰는 변수를 그대로 참조한다 */
-.page {
-  --tx: var(--ifm-font-color-base);
-  --mu: var(--doc-muted);
-  --line: var(--doc-border);
-  --side: 200px;
-  --gap: 40px;
-  max-width: 752px; /* 왼쪽 200 + 간격 40 + 본문 480(14px 기준 한 줄 34자) + 좌우 16 */
-  margin: 0 auto;
-  padding: 40px 16px 80px;
+/* /about — 종이 모양 화면이자 인쇄(PDF)용. 길이는 mm·pt 로 적어 화면과 종이가 같은 배치가 되게 한다. */
+
+.desk {
+  --tx: #1a1a1a;
+  --head: #14202e; /* 제목: 아주 짙은 남색 */
+  --mu: #4a5563;
+  --link: #1f4e79; /* 색은 링크에만 */
+  --line: #a9b4c0;
+  --side: 42mm;
+  --gap: 8mm;
+  page: portfolio;
+  padding: 6mm 0 16mm;
+  background: #e9ebee;
   color: var(--tx);
-  font-family: var(--ifm-font-family-base);
-  font-size: 14px;
-  line-height: 20px;
+  font-family: 'Pretendard', 'Malgun Gothic', sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.6;
   word-break: keep-all;
   overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
 }
-.page *,
-.page *::before,
-.page *::after {
+.desk *,
+.desk *::before,
+.desk *::after {
   box-sizing: border-box;
+  font-family: inherit;
 }
-.page :where(h1, h2, h3, h4, p, ul) {
+.desk :where(h1, h2, h3, p, ul) {
   margin: 0;
-  color: var(--tx);
+  color: inherit;
 }
-/* 제목 글꼴은 포스트 제목과 같은 것 */
-.page :where(h1, h2, h3) {
-  font-family: var(--ifm-heading-font-family);
+.desk :where(h1, h2, h3) {
+  color: var(--head);
 }
-.page :where(h4) {
-  font-family: var(--ifm-font-family-base);
+.desk b {
+  font-weight: 700;
 }
-.page img {
-  display: block;
-  max-width: 100%;
-  height: auto;
-}
-/* 링크: 포스트 본문 링크와 같은 색·밑줄 */
-.page a:any-link {
-  color: var(--ifm-link-color);
+.desk a:any-link {
+  color: var(--link);
   text-decoration: underline;
-  text-underline-offset: 3px;
-  text-decoration-thickness: 1px;
+  text-underline-offset: 2pt;
+  text-decoration-thickness: 0.5pt;
 }
-.page a:focus-visible {
-  outline: 2px solid var(--ifm-link-color);
-  outline-offset: 2px;
-  border-radius: 4px;
+.desk code {
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 9pt;
+  letter-spacing: 0;
+  color: inherit;
+  background: none;
+  border: 0.5pt solid var(--line);
+  border-radius: 2pt;
+  padding: 0 2.5pt;
 }
-.page b {
+
+/* 화면 전용 도구 줄 */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 210mm;
+  max-width: 100%;
+  margin: 0 auto 4mm;
+  padding: 0 4px;
+  font-size: 13px;
+  line-height: 20px;
+}
+.printButton {
+  font: inherit;
   font-weight: 600;
+  color: #fff;
+  background: #1c1e21;
+  border: 0;
+  border-radius: 6px;
+  padding: 6px 14px;
+  cursor: pointer;
 }
-/* 인용구: 포스트(Infima) 인용구의 선·글자색, 글자 크기만 D 단계 */
-.page blockquote {
-  margin: 0;
-  font-size: 16px;
-  line-height: 26px;
+.printButton:focus-visible {
+  outline: 2px solid #1c1e21;
+  outline-offset: 2px;
+}
+
+/* 종이 (A4 폭, 여백 18mm). 화면에서는 한 장으로 길게 이어진다 */
+.paper {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  padding: 18mm;
+  background: #fff;
+  border: 1px solid #d0d4d9;
 }
 
 /* 머리말 */
 .name {
-  font-size: 32px;
-  line-height: 40px;
-  font-weight: 600;
-  letter-spacing: -0.8px;
+  font-size: 24pt;
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: -0.4pt;
 }
 .name small {
-  margin-left: 4px;
-  font-size: 16px;
-  line-height: 24px;
-  font-weight: 400;
+  margin-left: 3pt;
+  font-size: 12pt;
+  font-weight: 500;
   letter-spacing: 0;
-  font-family: var(--ifm-font-family-base);
+  color: var(--mu);
 }
-.page blockquote.intro {
-  margin-top: 20px;
-}
-.contacts,
-.entryLinks,
-.footer {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 16px;
+.tagline {
+  margin-top: 4mm;
 }
 .contacts {
-  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1mm 7mm;
+  margin-top: 3mm;
 }
 
-.status {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 12px 32px;
-  margin-top: 40px;
-  padding-top: 16px;
-  border-top: 1px solid var(--line);
-}
-
-/* 섹션 제목: 영문 + 마침표, 아래 한글 보조 라벨 */
+/* 섹션 제목: 굵은 제목 아래 얇은 선 */
 .section {
-  margin-top: 72px;
+  margin-top: 11mm;
+}
+/* 짧은 섹션은 통째로 한 쪽에, 그리고 다음 짧은 섹션과 같은 쪽에 둔다
+   (마지막 쪽에 섹션 하나만 덩그러니 남지 않게) */
+.shortSection {
+  break-inside: avoid;
+}
+.shortSection:not(:last-child) {
+  break-after: avoid;
 }
 .sectionTitle {
-  font-size: 32px;
-  line-height: 40px;
-  font-weight: 600;
-  letter-spacing: -0.8px;
+  padding-bottom: 2mm;
+  font-size: 17pt;
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: -0.3pt;
+  border-bottom: 0.75pt solid var(--line);
+  break-after: avoid;
 }
-.sectionLabel {
-  margin-top: 4px;
-  padding-bottom: 16px;
+.sectionTitle small {
+  margin-left: 3pt;
+  font-size: 10pt;
   font-weight: 600;
+  letter-spacing: 0;
   color: var(--mu);
-  border-bottom: 1px solid var(--line);
 }
 
-/* 항목: 왼쪽 정보 | 오른쪽 본문 — 모든 항목이 같은 두 열에 맞춰 선다 */
-.entry {
+/* 항목: 왼쪽 이름·정보·기간 | 오른쪽 본문 */
+.row {
   display: grid;
   grid-template-columns: var(--side) minmax(0, 1fr);
   gap: var(--gap);
   align-items: start;
-  padding: 32px 0 40px;
+}
+/* 프로젝트는 본문이 보통 흐름이라 쪽 경계에서 항목 단위로 나뉜다. 왼쪽 정보는 여백 자리에 얹는다 */
+.entry {
+  position: relative;
+  padding: 6mm 0 7mm calc(var(--side) + var(--gap));
 }
 .entry + .entry {
-  border-top: 1px solid var(--line);
+  border-top: 0.5pt solid var(--line);
+}
+.side {
+  position: absolute;
+  left: 0;
+  top: 6mm;
+  width: var(--side);
 }
 .entryName {
-  font-size: 20px;
-  line-height: 28px;
-  font-weight: 600;
-  letter-spacing: -0.3px;
+  font-size: 14pt;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: -0.2pt;
 }
 .entryMeta {
-  margin-top: 6px;
+  margin-top: 1.5mm;
+  font-size: 9.5pt;
+  line-height: 1.5;
 }
 .entryMeta span {
   display: block;
 }
 .entryMeta span + span {
-  margin-top: 2px;
-  font-size: 12px;
-  line-height: 16px;
-}
-.entryLinks {
-  margin-top: 12px;
-}
-/* 스크린샷: 누르면 크게 보인다 */
-.thumbButton {
-  position: relative;
-  display: block;
-  width: 100%;
-  margin-top: 20px;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: zoom-in;
-}
-.thumbButton:focus-visible {
-  outline: 2px solid var(--ifm-link-color);
-  outline-offset: 3px;
-  border-radius: 4px;
-}
-.thumb {
-  width: 100%;
-  aspect-ratio: 1200 / 744;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-}
-.thumbHint {
-  position: absolute;
-  right: 6px;
-  bottom: 6px;
-  padding: 2px 6px;
-  font-family: var(--ifm-font-family-base);
-  font-size: 12px;
-  line-height: 16px;
-  color: #fff;
-  background: rgba(0, 0, 0, 0.72);
-  border-radius: 4px;
-}
-.zoom {
-  width: min(1200px, calc(100vw - 32px));
-  max-width: none;
-  max-height: calc(100vh - 32px);
-  padding: 0;
-  border: 0;
-  border-radius: 8px;
-  background: var(--background-color);
-  overflow: auto;
-  cursor: zoom-out;
-}
-.zoom::backdrop {
-  background: rgba(0, 0, 0, 0.6);
-}
-.zoom img {
-  width: 100%;
-  cursor: default;
-}
-.zoomClose {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  padding: 4px 10px;
-  font: inherit;
-  font-size: 12px;
-  line-height: 16px;
-  color: #fff;
-  background: rgba(0, 0, 0, 0.72);
-  border: 0;
-  border-radius: 4px;
-  cursor: pointer;
-}
-.zoomClose:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 2px;
+  color: var(--mu);
 }
 
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 16px;
-  padding: 0;
-  list-style: none;
+.lede {
+  break-inside: avoid;
+  break-after: avoid;
 }
-.tags li {
-  font-size: 12px;
-  line-height: 16px;
-  padding: 2px 6px;
-  background: var(--doc-code-bg);
-  border-radius: 4px;
-  white-space: nowrap;
+.stack {
+  margin-top: 2mm;
+  font-size: 9.5pt;
+  line-height: 1.5;
+  color: var(--mu);
+  break-inside: avoid;
+  break-after: avoid;
 }
-
 .items {
-  display: flex;
-  flex-direction: column;
-  gap: 14px; /* 항목 하나가 두세 줄이라, 줄 간격(22px)보다 분명히 넓게 띄운다 */
-  margin-top: 24px;
+  margin-top: 4mm;
   padding: 0;
   list-style: none;
 }
 .items li {
   position: relative;
-  padding-left: 12px;
-  line-height: 22px;
+  padding-left: 4.2mm;
+  break-inside: avoid;
+}
+.items li + li {
+  margin-top: 2.4mm;
 }
 .items li::before {
-  content: '-';
+  content: '';
   position: absolute;
-  left: 0;
+  left: 0.6mm;
+  top: 0.72em;
+  width: 3.2pt;
+  height: 3.2pt;
+  border-radius: 50%;
+  background: var(--head);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
 }
-/* 항목 속 코드: 본문과 같은 글자색, 스택 태그와 같은 옅은 배경. 수치 강조(굵은 글씨)가 먼저 보이게 */
-.items code {
-  font-size: 12.5px;
-  letter-spacing: 0;
-  color: var(--tx);
-  background: var(--doc-code-bg);
-  border-radius: 4px;
-  padding: 1px 4px;
+/* "관련 글" 은 주소를 함께 보여 준다 */
+.items :global([class*='ref']) {
+  color: var(--mu);
+}
+.items :global([class*='refLink']):any-link {
+  color: var(--link);
+}
+.items :global([class*='refUrl']) {
+  display: inline;
+  font-size: 9.5pt;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1mm 7mm;
+  margin-top: 4mm;
+  font-size: 9.5pt;
+  line-height: 1.5;
+  break-inside: avoid;
+  break-before: avoid;
 }
 
-/* 학력 · 활동: 같은 두 열(기간 | 내용) */
+.row {
+  padding: 3mm 0;
+  break-inside: avoid;
+}
+.row + .row {
+  border-top: 0.5pt solid var(--line);
+}
 .rowDate {
-  font-size: 12px;
-  line-height: 20px;
-}
-.section .entry:has(.rowDate) {
-  padding: 16px 0;
+  font-size: 9.5pt;
+  color: var(--mu);
 }
 
-.footer {
-  margin-top: 72px;
-  padding-top: 16px;
-  border-top: 1px solid var(--line);
-}
-
-@media (max-width: 720px) {
-  .page {
-    padding-top: 36px;
+/* 좁은 화면에서는 종이 폭을 화면에 맞춘다 (인쇄에는 영향 없음) */
+@media screen and (max-width: 840px) {
+  .paper {
+    width: auto;
+    min-height: 0;
+    margin: 0 12px;
+    padding: 20px 16px;
   }
-  .status {
-    grid-template-columns: 1fr;
-  }
-  .section {
-    margin-top: 56px;
+  .toolbar {
+    width: auto;
+    margin: 0 12px 12px;
   }
   .entry {
+    padding-left: 0;
+  }
+  .side {
+    position: static;
+    width: auto;
+    margin-bottom: 3mm;
+  }
+  .row {
     grid-template-columns: 1fr;
-    gap: 20px;
-    padding: 28px 0 32px;
   }
-  .thumbButton {
-    width: 200px;
-    margin-top: 16px;
+  .row {
+    gap: 0;
   }
-  .section .entry:has(.rowDate) {
-    gap: 2px;
+}
+
+/* ── 인쇄 ─────────────────────────────────────────────── */
+/* 이 화면만 A4·여백 18mm 로 찍힌다 (이름 붙인 @page 라 다른 페이지 인쇄에는 영향 없음) */
+@page portfolio {
+  size: A4;
+  margin: 18mm;
+}
+
+@media print {
+  /* 사이트 공통 요소(메뉴, 진행 막대, STARDATE 등)는 이 화면을 인쇄할 때만 숨긴다 */
+  :global(html):has(.desk) :global(#__docusaurus) > :global(:not(#__docusaurus_skipToContent_fallback)),
+  :global(html):has(.desk) :global(footer) {
+    display: none !important;
+  }
+  :global(html):has(.desk),
+  :global(html):has(.desk) :global(body),
+  :global(html):has(.desk) :global(main) {
+    background: #fff !important;
+  }
+  .desk {
+    padding: 0;
+    background: none;
+  }
+  .toolbar {
+    display: none;
+  }
+  .paper {
+    width: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
   }
 }

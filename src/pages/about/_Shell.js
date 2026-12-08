@@ -10,7 +10,6 @@ const VARIANTS = [
   { key: 'D', label: '확정안', to: '/about' },
   { key: 'A', label: '예전 디자인 1', to: '/about-a' },
   { key: 'E', label: '예전 디자인 2', to: '/about-e' },
-  { key: 'B', label: '인쇄용', to: '/about-b' },
 ];
 
 export const CONTACTS = [

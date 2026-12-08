@@ -312,12 +312,11 @@
   color: var(--mu);
 }
 
-/* ── 프로젝트 상세(사례) ─ 사례 하나가 한 쪽. 화면에서는 책상 색 띠로 쪽을 나눠 이력서 부분과 구분한다 */
-.case {
+/* ── 포트폴리오(프로젝트 상세) ─ 글 중심. 화면에서는 책상 색 띠로 이력서 부분과 나눈다 */
+.portfolio {
   margin-top: var(--py);
-  scroll-margin-top: 84px; /* fixed 메뉴 아래에서 멈추게 */
 }
-.case::before {
+.portfolio::before {
   content: '';
   display: block;
   height: 6mm;
@@ -326,151 +325,237 @@
   border: solid #d0d4d9;
   border-width: 1px 0;
 }
-.caseHead,
-.caseFoot {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0 6mm;
-  font-size: 8.5pt;
-  line-height: 1.5;
-  color: var(--mu);
+.portfolio :where(h4, ol, figure, pre) {
+  margin: 0;
 }
-.caseHead {
-  padding-bottom: 2.5mm;
-  letter-spacing: 0.6pt;
-  border-bottom: 0.75pt solid var(--line);
-}
-.caseLabel {
-  margin-top: 7mm;
-  font-size: 10pt;
-  font-weight: 700;
-  color: var(--mu);
-}
-.caseTitle {
-  margin-top: 1.5mm;
-  font-size: 26pt;
+.portfolioTitle {
+  font-size: 24pt;
   line-height: 1.3;
   font-weight: 700;
-  letter-spacing: -0.6pt;
+  letter-spacing: -0.4pt;
 }
-.caseTitle span {
-  display: block;
-}
-.caseSummary {
-  margin-top: 5mm;
-  font-size: 11.5pt;
-  line-height: 1.65;
-}
-.caseMeta {
-  margin-top: 3.5mm;
-  font-size: 9.5pt;
-  line-height: 1.6;
+.portfolioTitle small {
+  margin-left: 3pt;
+  font-size: 12pt;
+  font-weight: 500;
+  letter-spacing: 0;
   color: var(--mu);
 }
-.caseMeta span {
-  display: block;
+/* "| 쓴 기술" — 고정폭 작은 글씨, 앞에 세로줄 */
+.tech {
+  margin-left: 2.2mm;
+  padding-left: 2.2mm;
+  border-left: 0.75pt solid var(--line);
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 8pt;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--mu);
 }
-.flow {
-  display: flex;
-  align-items: stretch;
-  margin: 6mm 0 0;
+
+/* 목차: 제목 ··· 쪽 번호 */
+.toc {
+  margin-top: 6mm;
   padding: 0;
   list-style: none;
-  font-size: 9.5pt;
-  line-height: 1.45;
+  break-inside: avoid;
 }
-.flowStep {
-  flex: 1 1 0;
+.toc ol {
+  padding: 0;
+  list-style: none;
+}
+.tocRow {
   display: flex;
-  align-items: center;
-  justify-content: center;
+  align-items: baseline;
+  gap: 1.5mm;
+  line-height: 1.9;
+}
+.toc li + li {
+  margin-top: 0;
+}
+.desk .tocRow a:any-link {
   min-width: 0;
-  padding: 2.8mm 3mm;
-  text-align: center;
-  border: 0.5pt solid var(--line);
-  border-radius: 1.2mm;
-  background: #f5f6f8;
+  color: var(--head);
+  font-weight: 600;
+  text-decoration: none;
+}
+.desk .tocSub a:any-link {
+  padding-left: 5mm;
+  color: var(--tx);
+  font-weight: 500;
+}
+.tocDots {
+  flex: 1 1 6mm;
+  min-width: 6mm;
+  border-bottom: 1pt dotted var(--mu);
+  transform: translateY(-2.5pt);
+}
+.tocPage {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 프로젝트: 제목 → 메타 한 줄(링크 | 기간 | 기술) → 소개. 프로젝트 사이는 점선 */
+.pfProject {
+  margin-top: 9mm;
+  padding-top: 9mm;
+  border-top: 0.75pt dashed var(--line);
+  scroll-margin-top: 84px; /* fixed 메뉴 아래에서 멈추게 */
+}
+.pfTitle {
+  font-size: 17pt;
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: -0.3pt;
+  break-after: avoid;
+}
+.pfMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1mm 0;
+  margin-top: 3mm;
+  font-size: 9.5pt;
+  line-height: 1.5;
+  break-after: avoid;
+}
+.pfMeta > span:first-child {
+  display: flex;
+  gap: 3mm;
+}
+.pfMeta > span + span {
+  margin-left: 2.2mm;
+  padding-left: 2.2mm;
+  border-left: 0.75pt solid var(--line);
+}
+.pfMeta .tech {
+  flex: 1 1 60mm;
+  min-width: 0;
+}
+.pfIntro {
+  margin-top: 4mm;
+}
+
+/* 주제 절: "제목 | 쓴 기술" → 굵은 글머리 → 문단 */
+.topic {
+  margin-top: 8mm;
+  scroll-margin-top: 84px;
+}
+.topicTitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  font-size: 13pt;
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: -0.2pt;
+  break-after: avoid;
+}
+.point {
+  position: relative;
+  margin-top: 4mm;
+  padding-left: 5mm;
+}
+.point::before {
+  content: '';
+  position: absolute;
+  left: 1.4mm;
+  top: 0.72em;
+  width: 3.2pt;
+  height: 3.2pt;
+  border-radius: 50%;
+  background: var(--head);
   print-color-adjust: exact;
   -webkit-print-color-adjust: exact;
 }
-.flowArrow {
-  flex: none;
-  align-self: center;
-  width: 7mm;
-  text-align: center;
+.pointHead {
+  font-size: 10.5pt;
+  line-height: 1.6;
+  font-weight: 700;
+  color: var(--head);
+  break-after: avoid;
+}
+.point p {
+  color: var(--mu);
+  orphans: 2;
+  widows: 2;
+}
+.point p b {
+  color: var(--head);
+}
+.topicRef {
+  margin-top: 3mm;
+  padding-left: 5mm;
+  font-size: 9.5pt;
   color: var(--mu);
 }
-.flow li + li {
-  margin-top: 0;
-}
+
+/* 그림과 캡션 — 가운데, 쪽 경계에서 갈라지지 않는다 */
 .figures {
   display: flex;
+  justify-content: center;
   align-items: flex-start;
   gap: 4mm 6mm;
-  margin-top: 6mm;
+  margin-top: 5mm;
+  break-inside: avoid;
 }
 .figure {
   min-width: 0;
-  margin: 0;
+  break-inside: avoid;
 }
-.figuresPair .figure {
-  flex: 1 1 0;
-}
-/* 나란히 놓을 때는 그림 파일의 회색 바탕 좌우를 가려(파일은 그대로, 늘이지 않음) 그래프가 크게 보이게 한다 */
-.figuresPair .figure img {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  border-radius: 3mm;
-  background: #e4e4e4; /* 그림 파일 가장자리의 투명한 띠를 같은 회색으로 메운다 */
-  print-color-adjust: exact;
-  -webkit-print-color-adjust: exact;
-}
-/* 그림 파일에 이미 회색 바탕(둥근 모서리)이 있어 틀을 더 두르지 않는다.
-   폭은 사례 한 쪽이 한 쪽 안에 들어오는 크기 (1200px 원본이라 인쇄에서 약 260dpi) */
+/* 그림 파일에 이미 회색 바탕(둥근 모서리)이 있어 틀을 더 두르지 않는다 (1200px 원본, 인쇄 약 240dpi) */
 .figure img {
   display: block;
-  width: 116mm;
+  width: 128mm;
   max-width: 100%;
   height: auto;
+  margin: 0 auto;
 }
 .figure figcaption {
   margin-top: 1.5mm;
   font-size: 8.5pt;
   line-height: 1.5;
   color: var(--mu);
+  text-align: center;
 }
-.caseCols {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 5mm 10mm;
-  margin-top: 7mm;
+/* 나란히 놓는 두 장(전·후)은 흰 바탕 캡처라 얇은 테두리를 두른다 */
+.figuresPair {
+  padding-left: 5mm;
 }
-.caseSub {
-  margin-bottom: 1.2mm;
-  font-size: 11.5pt;
-  line-height: 1.4;
-  font-weight: 700;
+.figuresPair .figure {
+  flex: 1 1 0;
+  max-width: 72mm;
 }
-.caseResult {
-  margin-top: 5mm;
-  padding-top: 4mm;
-  border-top: 0.5pt solid var(--line);
+.figuresPair .figure img {
+  width: 100%;
+  padding: 2.5mm;
+  border: 0.5pt solid var(--line);
+  border-radius: 1.2mm;
 }
-.caseResult b {
-  font-size: 12.5pt;
-  color: var(--head);
+.figuresPair .figure figcaption {
+  text-align: left;
 }
-.caseRef {
-  margin-top: 2.5mm;
-  font-size: 9.5pt;
-  color: var(--mu);
+
+/* 코드 블록 */
+.codeBlock {
+  margin: 3mm 0 0 5mm;
+  padding: 3mm 4mm;
+  border: 0.5pt solid var(--line);
+  border-radius: 1.2mm;
+  background: #f5f6f8;
+  font-size: 8pt;
+  line-height: 1.55;
+  color: var(--tx);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  break-inside: avoid;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
 }
-.caseFoot {
-  margin-top: 10mm;
-  padding-top: 2.5mm;
-  border-top: 0.5pt solid var(--line);
+.desk .codeBlock code {
+  padding: 0;
+  border: 0;
+  font-size: inherit;
 }
 
 /* 좁은 화면에서는 종이 폭을 화면에 맞춘다 (인쇄에는 영향 없음) */
@@ -501,25 +586,30 @@
   .row {
     gap: 0;
   }
-  .caseTitle {
-    font-size: 19pt;
-  }
-  .flow {
-    flex-direction: column;
-  }
-  .flowArrow {
-    width: auto;
-    padding: 1mm 0;
-    transform: rotate(90deg);
-  }
-  .caseCols {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .figures {
     flex-direction: column;
+    align-items: stretch;
+  }
+  .figuresPair {
+    padding-left: 0;
   }
   .figuresPair .figure {
     flex: none;
+    max-width: none;
+  }
+  /* 기술 목록은 제목 아래 줄로 내리고, 목차에서는 뺀다 */
+  .pfMeta .tech,
+  .topicTitle .tech {
+    flex-basis: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .toc .tech {
+    display: none;
+  }
+  .codeBlock {
+    margin-left: 0;
   }
 }
 
@@ -557,19 +647,12 @@
     border: 0;
     background: none;
   }
-  /* 사례는 새 쪽에서 시작해 그 쪽을 채운다 (쪽 높이 297mm - 여백 36mm 보다 조금 작게). 쪽 번호 줄은 맨 아래 */
-  .case {
-    display: flex;
-    flex-direction: column;
-    height: 259mm;
+  /* 포트폴리오는 새 쪽에서 시작하고, 그 뒤로는 흐르는 대로 쪽이 나뉜다 */
+  .portfolio {
     margin: 0;
     break-before: page;
-    break-inside: avoid;
   }
-  .case::before {
+  .portfolio::before {
     display: none;
-  }
-  .caseFoot {
-    margin-top: auto;
   }
 }

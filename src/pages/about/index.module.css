@@ -404,8 +404,28 @@
 .flow li + li {
   margin-top: 0;
 }
+.figures {
+  display: flex;
+  align-items: flex-start;
+  gap: 4mm 6mm;
+  margin-top: 6mm;
+}
 .figure {
-  margin: 6mm 0 0;
+  min-width: 0;
+  margin: 0;
+}
+.figuresPair .figure {
+  flex: 1 1 0;
+}
+/* 나란히 놓을 때는 그림 파일의 회색 바탕 좌우를 가려(파일은 그대로, 늘이지 않음) 그래프가 크게 보이게 한다 */
+.figuresPair .figure img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 3mm;
+  background: #e4e4e4; /* 그림 파일 가장자리의 투명한 띠를 같은 회색으로 메운다 */
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
 }
 /* 그림 파일에 이미 회색 바탕(둥근 모서리)이 있어 틀을 더 두르지 않는다.
    폭은 사례 한 쪽이 한 쪽 안에 들어오는 크기 (1200px 원본이라 인쇄에서 약 260dpi) */
@@ -494,6 +514,12 @@
   }
   .caseCols {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .figures {
+    flex-direction: column;
+  }
+  .figuresPair .figure {
+    flex: none;
   }
 }
 

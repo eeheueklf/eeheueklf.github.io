@@ -2,7 +2,7 @@
 // 글 중심: 이름 → 정보·기간 → 소개 → 스택 → 항목 → 링크. 쪽은 손으로 나누지 않고 흐르는 대로 나뉜다
 // (항목 하나는 갈라지지 않고, 제목은 바로 아래 내용과 붙어 다닌다).
 import { Fragment } from 'react';
-import useBaseUrl from '@docusaurus/useBaseUrl';
+import { useBaseUrlUtils } from '@docusaurus/useBaseUrl';
 import Shell, { CONTACTS, ExtLink } from './_Shell';
 import { TAGLINE, PROJECTS, EDUCATION, ACTIVITIES, CASES, CASE_HEAD, CASE_FOOT } from './_content';
 import { ProjectUpdateCard, GitHubMiniCalendar } from './_widgets';
@@ -57,7 +57,8 @@ function Project({ project }) {
 
 // 사례 한 쪽: 머리줄 → 라벨 → 큰 제목 → 요약 → 맥락·담당 → 흐름 → 그림 → 찾은 것·바꾼 것·결과 → 쪽 번호
 function Case({ item, page, total }) {
-  const src = useBaseUrl(item.image?.src ?? '/');
+  const { withBaseUrl } = useBaseUrlUtils();
+  const images = item.images ?? [];
   return (
     <article id={caseId(item)} className={styles.case}>
       <p className={styles.caseHead}>
@@ -79,11 +80,16 @@ function Case({ item, page, total }) {
           </Fragment>
         ))}
       </ol>
-      {item.image && (
-        <figure className={styles.figure}>
-          <img src={src} alt={item.image.caption} width="1200" height="744" />
-          <figcaption>{item.image.caption}</figcaption>
-        </figure>
+      {/* 그림이 둘이면(전·후) 나란히 놓는다 */}
+      {images.length > 0 && (
+        <div className={images.length > 1 ? `${styles.figures} ${styles.figuresPair}` : styles.figures}>
+          {images.map(img => (
+            <figure key={img.src} className={styles.figure}>
+              <img src={withBaseUrl(img.src)} alt={img.caption} width={img.width} height={img.height} />
+              <figcaption>{img.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
       )}
       <div className={styles.caseCols}>
         <div>

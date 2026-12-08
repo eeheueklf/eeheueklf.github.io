@@ -8,6 +8,7 @@ const VARIANTS = [
   { key: 'A', to: '/about-a' },
   { key: 'B', to: '/about-b' },
   { key: 'C', to: '/about-c' },
+  { key: 'D', to: '/about-d' },
 ];
 
 export const CONTACTS = [
@@ -25,7 +26,7 @@ export function ExtLink({ href, children, ...rest }) {
   );
 }
 
-// A·B·C 미리보기 공용 틀
+// A·B·C·D 미리보기 공용 틀
 export default function Shell({ variant, children }) {
   return (
     <Layout title="Portfolio" description="하유경 Portfolio">

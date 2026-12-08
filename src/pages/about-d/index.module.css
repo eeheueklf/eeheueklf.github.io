@@ -1,0 +1,232 @@
+/* 라틴 글자·숫자용. 한글은 Pretendard 로 이어진다. (SIL OFL) */
+@font-face {
+  font-family: 'Overused Grotesk';
+  src: url('https://cdn.jsdelivr.net/gh/RandomMaerks/Overused-Grotesk/fonts/variable/OverusedGrotesk-VF.woff2') format('woff2');
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+.page {
+  --sans: 'Overused Grotesk', 'Pretendard', 'Malgun Gothic', sans-serif;
+  --ac: #000;
+  --tx: #000;
+  --mu: #666;
+  --line: #e0e0e0;
+  --side: 200px;
+  --gap: 40px;
+  max-width: 752px; /* 왼쪽 200 + 간격 40 + 본문 480(14px 기준 한 줄 33자) + 좌우 16 */
+  margin: 0 auto;
+  padding: 56px 16px 80px;
+  color: var(--tx);
+  font-size: 14px;
+  line-height: 20px;
+}
+.page a:any-link {
+  color: var(--tx);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.page b {
+  font-weight: 600;
+}
+.page blockquote {
+  margin: 0;
+  border: 0;
+  color: var(--tx);
+  font-size: 16px;
+  line-height: 24px;
+  background: #fafafa;
+  border-left: 4px solid var(--line);
+  border-radius: 6px;
+}
+
+/* 머리말 */
+.name {
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: 600;
+  letter-spacing: -0.8px;
+}
+.name small {
+  margin-left: 4px;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.intro {
+  margin-top: 20px;
+  padding: 20px 24px;
+}
+.page blockquote.intro {
+  margin-top: 20px;
+}
+.contacts,
+.entryLinks,
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+.contacts {
+  margin-top: 16px;
+}
+
+.status {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px 32px;
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+/* 섹션 제목: 영문 + 마침표, 아래 한글 보조 라벨 */
+.section {
+  margin-top: 72px;
+}
+.sectionTitle {
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: 600;
+  letter-spacing: -0.8px;
+}
+.sectionLabel {
+  margin-top: 4px;
+  padding-bottom: 16px;
+  font-weight: 600;
+  color: var(--mu);
+  border-bottom: 1px solid var(--line);
+}
+
+/* 항목: 왼쪽 정보 | 오른쪽 본문 — 모든 항목이 같은 두 열에 맞춰 선다 */
+.entry {
+  display: grid;
+  grid-template-columns: var(--side) minmax(0, 1fr);
+  gap: var(--gap);
+  align-items: start;
+  padding: 32px 0 40px;
+}
+.entry + .entry {
+  border-top: 1px solid var(--line);
+}
+.entryName {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+}
+.entryMeta {
+  margin-top: 6px;
+}
+.entryMeta span {
+  display: block;
+}
+.entryMeta span + span {
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 16px;
+}
+.entryLinks {
+  margin-top: 12px;
+}
+.thumb {
+  width: 100%;
+  margin-top: 20px;
+  aspect-ratio: 1200 / 744;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.lede {
+  padding: 16px 20px;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 16px;
+  padding: 0;
+  list-style: none;
+}
+.tags li {
+  font-size: 12px;
+  line-height: 16px;
+  padding: 2px 6px;
+  background: #efefef;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.block {
+  margin-top: 32px;
+}
+.blockHeading {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+}
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 0;
+  list-style: none;
+}
+.items li {
+  position: relative;
+  padding-left: 12px;
+}
+.items li::before {
+  content: '-';
+  position: absolute;
+  left: 0;
+}
+.page .items code {
+  font-size: 12px;
+  line-height: 16px;
+  padding: 1px 4px;
+  background: #efefef;
+  border-radius: 3px;
+}
+
+/* 학력 · 활동: 같은 두 열(기간 | 내용) */
+.rowDate {
+  font-size: 12px;
+  line-height: 20px;
+}
+.section .entry:has(.rowDate) {
+  padding: 16px 0;
+}
+
+.footer {
+  margin-top: 72px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 720px) {
+  .page {
+    padding-top: 36px;
+  }
+  .status {
+    grid-template-columns: 1fr;
+  }
+  .section {
+    margin-top: 56px;
+  }
+  .entry {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 28px 0 32px;
+  }
+  .thumb {
+    width: 200px;
+    margin-top: 16px;
+  }
+  .section .entry:has(.rowDate) {
+    gap: 2px;
+  }
+}

@@ -36,6 +36,7 @@ function BlogListPageContent(props: Props): JSX.Element {
   const iconSrc = useBaseUrl('/img/logo.png');
   const blogHref = useBaseUrl('/blog');
   const docsHref = useBaseUrl('/docs');
+  const resumeHref = useBaseUrl('/about');
 
   const timelineRef    = useRef<HTMLDivElement>(null);
   const routePathRef   = useRef<SVGPathElement>(null);
@@ -172,6 +173,7 @@ function BlogListPageContent(props: Props): JSX.Element {
         <span className={styles.topNavDivider} />
         <Link href={blogHref} className={styles.topNavLink}>log</Link>
         <Link href={docsHref} className={styles.topNavLink}>docs</Link>
+        <Link href={resumeHref} className={styles.topNavLink}>about</Link>
       </nav>
       <main className={styles.blogMain}>
         <div className="container">

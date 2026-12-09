@@ -1,5 +1,54 @@
+# 검색엔진을 포함한 일반 크롤러는 전부 허용
 User-agent: *
-
 Allow: /
+
+# OpenAI: 모델 학습(GPTBot), ChatGPT 검색(OAI-SearchBot), 사용자 요청 열람(ChatGPT-User) 차단
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+Disallow: /
+
+# Anthropic: 모델 학습(ClaudeBot), Claude 검색(Claude-SearchBot), 사용자 요청 열람(Claude-User) 차단
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+Disallow: /
+
+# Google: Gemini 학습·그라운딩용 토큰만 차단 (Google 검색 색인·순위와 무관)
+User-agent: Google-Extended
+Disallow: /
+
+# Apple: 생성형 AI 학습용 토큰만 차단 (Applebot의 검색 수집과 무관)
+User-agent: Applebot-Extended
+Disallow: /
+
+# Perplexity: AI 검색 색인(PerplexityBot), 사용자 요청 열람(Perplexity-User) 차단
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+Disallow: /
+
+# Common Crawl: AI 학습 데이터로 널리 쓰이는 공개 웹 아카이브 수집 차단
+User-agent: CCBot
+Disallow: /
+
+# Amazon: AI 모델 학습에 쓰일 수 있는 수집 차단
+User-agent: Amazonbot
+Disallow: /
+
+# Meta: AI 학습(meta-externalagent), AI 검색 색인(meta-webindexer), 사용자 요청 열람(meta-externalfetcher) 차단
+User-agent: meta-externalagent
+User-agent: meta-webindexer
+User-agent: meta-externalfetcher
+Disallow: /
+
+# Mistral: 모델 학습(MistralAI-Training), AI 검색 색인(MistralAI-Index), 사용자 요청 열람(MistralAI-User) 차단
+User-agent: MistralAI-Training
+User-agent: MistralAI-Index
+User-agent: MistralAI-User
+Disallow: /
+
+# DuckDuckGo: AI 답변용 수집만 차단 (DuckDuckGo 검색 결과와 무관)
+User-agent: DuckAssistBot
+Disallow: /
 
 Sitemap: https://eeheueklf.github.io/sitemap.xml

@@ -1,0 +1,77 @@
+/* /about 의 틀 */
+
+.siteRoot {
+  flex: 1;
+  padding-top: 84px; /* fixed 메뉴(위 24px + 높이 46px) 아래에서 본문이 시작 */
+  background: #e9ebee; /* 종이가 놓인 책상 색. index.module.css 의 .desk 와 같은 값 */
+  color-scheme: light;
+}
+
+/* 상단 메뉴 — 포스트 화면(src/theme/BlogPostItem)과 같은 알약 모양.
+   position: fixed 라 스크롤해도 같은 자리에 있다. 배경도 다른 페이지와 같은 반투명 + blur */
+.topNav {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  padding: 10px 32px;
+  border-radius: 50px;
+  background: rgba(252, 252, 252, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  z-index: 10;
+  white-space: nowrap;
+}
+.topNavLogo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+.topNavLogoImg {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  border-radius: 4px;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+.topNavLogo:hover .topNavLogoImg {
+  opacity: 1;
+}
+.topNavDivider {
+  width: 1px;
+  height: 14px;
+  background: rgba(0, 0, 0, 0.12);
+  flex-shrink: 0;
+}
+.topNavLink {
+  font-family: 'Pretendard', sans-serif;
+  font-size: 0.82rem;
+  color: rgba(0, 0, 0, 0.4);
+  text-decoration: none;
+  letter-spacing: 0.12em;
+  text-transform: lowercase;
+  transition: color 0.2s;
+}
+.topNavLink:hover,
+.topNavLink[aria-current='page'] {
+  color: rgba(0, 0, 0, 0.85);
+  text-decoration: none;
+}
+.topNavLink[aria-current='page'] {
+  font-weight: 600;
+}
+@media print {
+  .topNav {
+    display: none;
+  }
+  .siteRoot {
+    padding-top: 0;
+    background: none;
+  }
+}

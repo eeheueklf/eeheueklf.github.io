@@ -12,6 +12,14 @@ function Ref({ href }) {
   );
 }
 
+// 기술 스택: 갈래 → 기술 목록
+export const SKILLS = [
+  { label: 'Frontend', items: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Styled-components', 'TanStack Query'] },
+  { label: 'Backend & Auth', items: ['Supabase (PostgreSQL, Auth, Storage)', 'Discord OAuth 2.0', 'NextAuth(Google)', 'JWT'] },
+  { label: 'Infra', items: ['Vercel', 'Cloudflare R2·CDN'] },
+  { label: 'Tools', items: ['Jest', 'Vercel Analytics', 'Amplitude', 'Figma', 'Git', 'Notion'] },
+];
+
 export const PROJECTS = [
   {
     id: 'ddingtown',
@@ -27,9 +35,9 @@ export const PROJECTS = [
     ],
     items: [
       <>소수 해를 반올림하던 계산기를 게임 규칙을 제약 조건으로 넣은 정수계획법(ILP) 모델로 교체해 <b>최적해 비율 11%에서 100% 달성</b> (유저 기본 설정, 무작위 입력 1,000건)</>,
-      '평균 1ms에 계산하며, 완전탐색을 따로 구현해 1,000건 모두 결과가 같음을 검증. Jest 테스트로 고정 입력과 무작위 500건을 계속 확인',
+      '평균 1ms에 계산하며, 완전탐색을 따로 구현해 1,000건 모두 결과가 같음을 검증. 이후 고정 입력과 무작위 500건을 Jest 테스트로 만들어 두어, 수정 후 다시 돌려 확인',
       <>Vercel 무료 한도를 넘겨 서비스가 멈춘 원인이 정적 이미지 요청임을 Vercel Observability로 찾아 Cloudflare R2·CDN으로 이전, Edge Request를 <b>월 300만 건에서 약 39만 건으로 약 87% 절감</b><Ref href="https://eeheueklf.github.io/blog/vercel-next-image" /></>,
-      <>달성 기록 인증 신청의 승인 흐름을 Discord 알림과 Supabase RLS 권한 분리로 구축해 <b>5월 이후 누적 493건 처리</b></>,
+      <>게임 속 달성 기록 인증 신청의 승인 흐름을 구축해 <b>5월 이후 누적 493건 처리</b>. 알림은 Next.js 서버(Route Handler)에서 Discord로 보내고, Supabase RLS로 신청은 본인만·승인과 반려는 관리자만 하도록 권한을 나눔</>,
       '스킬트리 저장 요청을 1500ms Debounce로 묶어 연달아 찍어도 한 번만 저장하고, 대기 중 페이지를 떠나면 사라지던 마지막 변경을 keepalive 요청으로 보존',
       '홈에서 계산기를 바로 여는 Quick Access 패널을 구현하고, 즐겨찾기 → 최근 방문 → 주력 직업별 기본값 순으로 슬롯을 채워 첫 방문 유저에게도 빈 칸 없이 제공',
     ],
@@ -147,13 +155,13 @@ export const PORTFOLIO = [
   {
     projectId: 'ddingtown',
     kind: '개인 프로젝트',
-    page: 4,
+    page: 5,
     topics: [
       {
         id: 'case-01',
         title: '계산기 검증',
         tech: ['정수계획법(ILP)', 'javascript-lp-solver', 'Jest'],
-        page: 4,
+        page: 5,
         content: [
           { type: 'figures', images: [{ src: '/img/resume/ddingtown-calculator.webp', width: 1200, height: 744, caption: '띵타운 제작 계산기 화면' }] },
           {
@@ -169,7 +177,7 @@ export const PORTFOLIO = [
           {
             type: 'point',
             head: '완전탐색과 Jest 테스트로 검증',
-            body: <><b>최적해 비율 11% → 100%</b> (유저 기본 설정, 무작위 입력 1,000건). 평균 1ms에 계산하고, 중간재 재고까지 다루는 완전탐색을 따로 만들어 1,000건 모두 결과가 같음을 검증했습니다. 이후 Jest 테스트로 고정 입력과 무작위 500건을 계속 확인합니다.</>,
+            body: <><b>최적해 비율 11% → 100%</b> (유저 기본 설정, 무작위 입력 1,000건). 평균 1ms에 계산하고, 중간재 재고까지 다루는 완전탐색을 따로 만들어 1,000건 모두 결과가 같음을 검증했습니다. 이후 고정 입력과 무작위 500건을 Jest 테스트로 만들어 두어, 수정 후 다시 돌려 확인할 수 있게 했습니다.</>,
           },
         ],
       },
@@ -177,7 +185,7 @@ export const PORTFOLIO = [
         id: 'case-02',
         title: '요청 87% 절감',
         tech: ['Vercel Observability', 'Cloudflare R2·CDN'],
-        page: 5,
+        page: 6,
         ref: 'https://eeheueklf.github.io/blog/vercel-next-image',
         content: [
           {
@@ -228,13 +236,13 @@ export const PORTFOLIO = [
   {
     projectId: 'noiton',
     kind: '개인 프로젝트',
-    page: 6,
+    page: 7,
     topics: [
       {
         id: 'case-03',
         title: '첫 화면 성능',
         tech: ['Lighthouse', 'next/font'],
-        page: 7,
+        page: 8,
         ref: 'https://eeheueklf.github.io/docs/dev/noiton-lcp',
         content: [
           { type: 'figures', images: [{ src: '/img/resume/noiton-home.webp', width: 1200, height: 744, caption: 'Noiton 메인 화면' }] },

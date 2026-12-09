@@ -3,11 +3,11 @@
 // (항목 하나는 갈라지지 않고, 제목은 바로 아래 내용과 붙어 다닌다).
 import { useBaseUrlUtils } from '@docusaurus/useBaseUrl';
 import Shell, { CONTACTS, ExtLink } from './_Shell';
-import { TAGLINE, PROJECTS, AI_AUTOMATION, EDUCATION, ACTIVITIES, PORTFOLIO } from './_content';
+import { TAGLINE, SKILLS, PROJECTS, AI_AUTOMATION, EDUCATION, ACTIVITIES, PORTFOLIO } from './_content';
 import { ProjectUpdateCard, GitHubCalendar } from './_widgets';
 import styles from './index.module.css';
 
-// short: 짧은 섹션(학력·활동). 쪽 경계에서 갈라지지 않고 서로 붙어 다닌다
+// short: 짧은 섹션(기술 스택·학력·활동). 쪽 경계에서 갈라지지 않고 서로 붙어 다닌다
 function Section({ title, label, short: isShort = false, children }) {
   return (
     <section className={isShort ? `${styles.section} ${styles.shortSection}` : styles.section}>
@@ -162,6 +162,9 @@ export default function About() {
             <ProjectUpdateCard styles={styles} />
             <GitHubCalendar styles={styles} />
           </div>
+          <Section title="Skills" label="기술 스택" short>
+            <Rows items={SKILLS.map(s => ({ date: s.label, content: s.items.join(', ') }))} />
+          </Section>
           <Section title="Project" label="프로젝트">
             {PROJECTS.map(p => <Project key={p.id} project={p} />)}
           </Section>

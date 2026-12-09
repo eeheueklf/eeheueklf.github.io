@@ -90,7 +90,7 @@ export const PROJECTS = [
     stack: ['React 18', 'react-router', 'axios', 'CSS Modules'],
     items: [
       '모집글 작성·조회·수정·삭제와 작성자 전용 수정·삭제 권한, 헤더 검색창·멀티셀렉트 필터 구현',
-      '필요한 API 18개를 이슈로 정리해 백엔드와 명세를 맞추고, 프론트 2명이 한 브랜치에서 PR 28개로 협업',
+      '필요한 API 18개를 이슈로 정리해 백엔드와 명세를 맞추고, 프론트 작업을 PR 24개로 반영',
     ],
     links: [
       { label: 'GitHub ↗', href: 'https://github.com/juhno1023/Donggae' },

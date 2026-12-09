@@ -28,11 +28,13 @@ function Project({ project }) {
           {project.sub.split(' · ').map(part => <span key={part}>{part}</span>)}
         </p>
         {/* 주소 대신 이름에 링크를 건다 (PDF 에서도 눌린다) */}
-        <p className={styles.links}>
-          {project.links.map(l => (
-            <ExtLink key={l.href} href={l.href}>{l.label.replace(' ↗', '')}</ExtLink>
-          ))}
-        </p>
+        {project.links?.length > 0 && (
+          <p className={styles.links}>
+            {project.links.map(l => (
+              <ExtLink key={l.href} href={l.href}>{l.label.replace(' ↗', '')}</ExtLink>
+            ))}
+          </p>
+        )}
         {/* 뒤쪽 포트폴리오의 주제 절로 가는 연결. PDF 에서도 눌린다 */}
         {topics.length > 0 && (
           <p className={styles.more}>
@@ -42,7 +44,7 @@ function Project({ project }) {
         )}
       </div>
       <div className={styles.body}>
-        <p className={styles.lede}>{project.desc}</p>
+        {project.desc && <p className={styles.lede}>{project.desc}</p>}
         <p className={styles.stack}>{project.stack.join(' · ')}</p>
         <ul className={styles.items}>{project.items.map((it, i) => <li key={i}>{it}</li>)}</ul>
       </div>

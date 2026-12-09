@@ -56,7 +56,7 @@ export const PROJECTS = [
     image: { src: '/img/resume/tyle-typing.webp', alt: 'TYLE 타자 연습 화면' },
     sub: '한국어 타자 연습 플랫폼 · 2인 팀 프로젝트 (Frontend) · 2025.08 - 2025.10',
     stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Styled-components', 'Hangul.js', 'Web Audio API', 'Jest'],
-    desc: '타수와 정확도를 실시간으로 측정해 보여 주는 한국어 타자 연습 서비스입니다. 2인 팀에서 프론트엔드를 담당했습니다.',
+    desc: '타수와 정확도를 실시간으로 측정해 보여 주는 한국어 타자 연습 서비스입니다.',
     items: [
       <>마운트 후에야 그려져 위 내용을 밀어내던 키보드의 자리를 같은 높이(236px)의 Skeleton으로 먼저 확보해 <b>CLS 0.137에서 0 달성</b> (Lighthouse)</>,
       <>효과음을 <code>AudioBuffer</code>로 미리 디코딩해 빠르게 쳐도 소리가 밀리지 않는 재생 구현</>,

@@ -81,3 +81,122 @@ export const ACTIVITIES = [
   { content: <>동국대학교 어드벤처디자인경진대회 <b>장려상</b>, 아두이노 기반 스마트 창문 제어 시스템 구현</>, date: '2021.12' },
 ];
 
+
+// 포트폴리오(프로젝트 상세). 프로젝트 → 주제 절 → 굵은 글머리와 풀어 쓴 문단.
+// 링크·기간·기술·소개 문단은 위 PROJECTS 의 것을 그대로 쓴다.
+// page 는 인쇄(PDF)에서의 쪽 번호로 목차에 찍힌다. 글이 바뀌어 쪽이 밀리면 PDF 로 확인해 고친다.
+export const PORTFOLIO = [
+  {
+    projectId: 'ddingtown',
+    kind: '개인 프로젝트',
+    page: 3,
+    topics: [
+      {
+        id: 'case-01',
+        title: '계산기 검증',
+        tech: ['정수계획법(ILP)', 'javascript-lp-solver', 'Jest'],
+        page: 3,
+        content: [
+          { type: 'figures', images: [{ src: '/img/resume/ddingtown-calculator.webp', width: 1200, height: 744, caption: '띵타운 제작 계산기 화면' }] },
+          {
+            type: 'point',
+            head: '반올림 방식의 오류 확인',
+            body: <>연금 계산기는 가진 어패류로 어떤 완성품을 몇 개 만들어야 수익이 가장 큰지 알려 줍니다. 완성품 하나를 만들려면 세 번의 변환 단계를 거쳐야 하고 완성품이 16종이라, 비싼 것부터 만드는 식으로는 최적의 답이 나오지 않습니다. 기존에는 소수 해를 구해 반올림했는데, 게임 규칙(2개 단위 제작, 재료 공유)을 예외 처리로 덧붙일수록 오류가 늘고 가진 재료보다 많이 쓰는 조합까지 추천했습니다. 무작위 입력 1,000건으로 확인해 보니 <b>8.9%가 실행할 수 없는 계획</b>이었습니다.</>,
+          },
+          {
+            type: 'point',
+            head: '정수계획법(ILP) 모델로 교체',
+            body: <>게임 규칙을 제약 조건으로 넣은 정수계획법(ILP) 모델로 교체했습니다. 정수계획법을 고른 이유는 '정수'로만 성립하는 게임 규칙을 제약으로 걸 수 있는 가장 좋은 방법이었고, JavaScript 라이브러리인 javascript-lp-solver가 있어 구현이 쉽고 빨랐기 때문입니다. 레시피별 제작 횟수를 변수로 두고 완성품 판매 수익의 합을 최대화하되, 중간재는 만든 양과 보유 재고 안에서만 쓰고 어패류는 가진 것보다 많이 쓰지 않도록 제약을 걸었습니다. 모든 변수를 정수로 묶으면 탐색이 무거워져, 부재료 비용이 없을 때는 완성품만 정수로 두고 중간재는 연속 변수로 완화했습니다. 대신 올림한 뒤에도 항상 유효하다는 보장이 모델 안에 없어, 솔버가 낸 답을 <code>simulatePlan</code>으로 다시 검증하고 실행할 수 없는 계획이면 빈 계획으로 대체합니다. 값을 바꿀 때마다 바로 결과를 보여 줘야 해서 솔버 시간 제한은 250ms로 잡았습니다.</>,
+          },
+          {
+            type: 'point',
+            head: '완전탐색과 Jest 테스트로 검증',
+            body: <><b>최적해 비율 11% → 100%</b> (유저 기본 설정, 무작위 입력 1,000건). 평균 1ms에 계산하고, 중간재 재고까지 다루는 완전탐색을 따로 만들어 1,000건 모두 결과가 같음을 검증했습니다. 이후 Jest 테스트로 고정 입력과 무작위 500건을 계속 확인합니다.</>,
+          },
+        ],
+      },
+      {
+        id: 'case-02',
+        title: '요청 87% 절감',
+        tech: ['Vercel Observability', 'Cloudflare R2·CDN'],
+        page: 4,
+        ref: 'https://eeheueklf.github.io/blog/vercel-next-image',
+        content: [
+          {
+            type: 'point',
+            head: '무료 한도 초과로 서비스 일시 정지',
+            body: <>띵타운은 Vercel로 배포해 운영합니다. Edge Request가 월 300만 건으로 Vercel 무료 한도(월 100만 건)를 넘겨 서비스가 일시 정지됐습니다. 사용자가 300~400명 단위인 사이트에서 나올 수치가 아니라고 보고 원인을 찾았습니다.</>,
+          },
+          {
+            type: 'point',
+            head: '1차 대응: 크롤러 차단·prefetch 정리',
+            body: <>가장 먼저 의심한 것은 크롤러였습니다. <code>robots.ts</code>가 <code>/auth/</code>만 막고 있어 AI·상용 크롤러 16종을 추가로 차단했습니다. 또 <code>next/link</code>가 이동하지 않은 페이지까지 미리 불러오는 것을 막으려고 상단 메뉴의 링크에 <code>{'prefetch={false}'}</code>를 적용했습니다.</>,
+          },
+          {
+            type: 'code',
+            code: `// robots.ts
+{
+  userAgent: [
+    'GPTBot', 'ClaudeBot', 'Claude-Web', 'anthropic-ai',
+    'CCBot', 'Google-Extended', 'PerplexityBot',
+    'Applebot-Extended', 'Meta-ExternalAgent',
+    'Bytespider', 'Amazonbot', 'FacebookBot',
+    'AhrefsBot', 'SemrushBot', 'MJ12bot', 'DotBot',
+  ],
+  disallow: ['/'],
+},`,
+          },
+          {
+            type: 'point',
+            head: '남은 원인: Vercel이 직접 내보내던 정적 이미지',
+            body: <>1차 대응 뒤에도 남은 원인은 Vercel이 직접 내보내던 정적 이미지 파일 요청이었고, Vercel Observability로 확인했습니다. Vercel에서는 페이지뿐 아니라 이미지 파일 하나하나에 대한 요청도 Edge Request로 집계됩니다. 띵타운은 이미지를 <code>public/img</code>에 넣어 두고 Vercel이 직접 내보내고 있어, 페이지 하나를 열 때마다 이미지 각각이 요청을 만들었습니다. 처음에는 <code>next/image</code>의 이미지 최적화를 원인으로 의심했지만, 다시 확인해 보니 <code>images.unoptimized: true</code>로 최적화는 처음부터 꺼져 있었습니다. 이미지를 Cloudflare R2에 올려 Cloudflare CDN에서 제공했습니다. 띵타운 규모에서는 무료로 쓸 수 있어 R2를 골랐습니다.</>,
+          },
+          {
+            type: 'figures',
+            images: [
+              { src: '/img/resume/ddingtown-edge-requests-before.png', width: 1183, height: 1004, caption: '이전 전 · Edge Requests 3,011,401건 (약 7월 19일 ~ 8월 18일 결제 주기)' },
+              { src: '/img/resume/ddingtown-edge-requests-after.png', width: 1337, height: 1029, caption: '이전 후 · CDN Requests 392,196건 (11월 7일 ~ 12월 7일 결제 주기). 그 사이 Vercel 화면에서 지표 이름이 바뀌었습니다.' },
+            ],
+          },
+          {
+            type: 'point',
+            head: '결과',
+            body: <><b>월 300만 → 약 39만 건, 약 87% 감소.</b> Vercel 사용량 화면의 결제 주기별 합계로 3,011,401건에서 392,196건입니다. 7월에 Pro를 한 번 결제했고, 8월 대응 이후로는 무료 플랜으로 운영하고 있습니다.</>,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    projectId: 'noiton',
+    kind: '개인 프로젝트',
+    page: 5,
+    topics: [
+      {
+        id: 'case-03',
+        title: '첫 화면 성능',
+        tech: ['Lighthouse', 'next/font'],
+        page: 5,
+        ref: 'https://eeheueklf.github.io/docs/dev/noiton-lcp',
+        content: [
+          { type: 'figures', images: [{ src: '/img/resume/noiton-home.webp', width: 1200, height: 744, caption: 'Noiton 메인 화면' }] },
+          {
+            type: 'point',
+            head: '썸네일 priority 조정은 측정 편차 안의 개선',
+            body: <>1차 최적화 뒤에도 모바일 LCP는 6.6s로 Good 기준(2.5s)과 거리가 멀었습니다. 먼저 섹션마다 걸어 둔 썸네일 이미지의 <code>priority</code>를 LCP 요소(첫 섹션의 1·2번째 썸네일)에만 남기고, 전후를 Lighthouse로 각 5회씩 측정했습니다. 차이는 모바일 −6ms, 데스크톱 −17ms였습니다. 같은 코드를 여러 번 재도 모바일이 6.1~8.3s로 흔들리는 수준이어서, 개선 폭이 측정 편차 안이라고 보고 원인을 다시 분석했습니다.</>,
+          },
+          {
+            type: 'point',
+            head: '원인: High 우선순위로 preload되는 폰트',
+            body: <>리포트의 네트워크 요청을 다시 보니, <code>next/font/local</code>로 불러오던 폰트 3개(884KB, 전송량의 76%)가 기본값 <code>preload: true</code> 때문에 High 우선순위로 먼저 받아지고 있었습니다. LCP 썸네일은 약 18KB인데 Low 우선순위라, 느린 모바일 네트워크에서는 폰트를 다 받을 때까지 뒤로 밀렸습니다. FCP는 1초대인데 LCP만 늦던 이유였습니다.</>,
+          },
+          {
+            type: 'point',
+            head: '시스템 폰트와 SVG 로고로 교체',
+            body: <>본문은 시스템 폰트로, 로고는 SVG로 교체해 커스텀 폰트를 받지 않게 했습니다. <b>LCP 모바일 6.6s → 1.7s, 데스크톱 1.2s → 0.4s</b> (운영 사이트, Lighthouse)</>,
+          },
+        ],
+      },
+    ],
+  },
+];

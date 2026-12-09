@@ -8,8 +8,6 @@ function Ref({ href }) {
     <span className={styles.ref}>
       {' · '}
       <a className={styles.refLink} href={href} target="_blank" rel="noopener noreferrer">관련 글 ↗</a>
-      {/* /about(종이 모양 화면)에서만 보이는 주소 */}
-      <span className={styles.refUrl}> {href.replace(/^https?:\/\//, '')}</span>
     </span>
   );
 }

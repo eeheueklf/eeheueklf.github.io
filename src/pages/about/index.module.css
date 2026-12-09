@@ -150,16 +150,74 @@
 .updateTitle {
   color: var(--tx);
 }
-.gridCal {
-  display: grid;
-  grid-template-columns: repeat(14, 2.6mm);
-  gap: 0.7mm;
-  padding: 0.6mm 0;
+/* GitHub 잔디: 한 주가 한 열. 열 폭을 1fr 로 두어 종이 폭이 줄면 칸도 함께 줄어든다 */
+.calendar {
+  --cal-gap: 0.7mm;
+  --cal-0: #edf0f4;
+  --cal-1: #c5d3e2;
+  --cal-2: #8eabc8;
+  --cal-3: #4f7ba6;
+  --cal-4: #1f4e79; /* = --link */
+  flex: 1 1 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5mm;
+  min-width: 0;
 }
-.gridCell {
+.calHead,
+.calFoot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 3mm;
+}
+.calFoot {
+  justify-content: flex-end;
+  align-items: center;
+  gap: 1.5mm;
+  font-size: 8pt;
+}
+.calTotal b {
+  color: var(--head);
+}
+.calGrid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--cal-gap);
+}
+.calWeek {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* 월 이름 폭이 열을 넓히지 않게 */
+  grid-template-rows: 4mm;
+  grid-auto-rows: auto;
+  align-content: start; /* 날이 덜 찬 마지막 주도 위에서부터 채운다 */
+  gap: var(--cal-gap);
+  min-width: 0;
+}
+/* 월 이름은 열보다 넓어 옆 열 위로 넘쳐 보인다 */
+.calMonth {
+  overflow: visible;
+  white-space: nowrap;
+  font-size: 8pt;
+  line-height: 4mm;
+}
+.calCell {
+  aspect-ratio: 1;
+  border-radius: 22%;
+  background: var(--cal-0);
+}
+.calCell[data-level='1'] { background: var(--cal-1); }
+.calCell[data-level='2'] { background: var(--cal-2); }
+.calCell[data-level='3'] { background: var(--cal-3); }
+.calCell[data-level='4'] { background: var(--cal-4); }
+.calCell[data-level='none'] { background: none; }
+.calLegend {
+  display: flex;
+  gap: var(--cal-gap);
+}
+.calLegend .calCell {
   width: 2.6mm;
-  height: 2.6mm;
-  border-radius: 0.5mm;
 }
 
 /* 섹션 제목: 굵은 제목 아래 얇은 선 */
@@ -229,6 +287,15 @@
 .entryMeta span + span {
   color: var(--mu);
 }
+/* 왼쪽 칸 맨 아래의 GitHub · Demo 링크 */
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1mm 4mm;
+  margin-top: 2.5mm;
+  font-size: 9.5pt;
+  line-height: 1.5;
+}
 
 .lede {
   break-inside: avoid;
@@ -267,26 +334,12 @@
   print-color-adjust: exact;
   -webkit-print-color-adjust: exact;
 }
-/* "관련 글" 은 주소를 함께 보여 준다 */
+/* "관련 글" 링크 */
 .items :global([class*='ref']) {
   color: var(--mu);
 }
 .items :global([class*='refLink']):any-link {
   color: var(--link);
-}
-.items :global([class*='refUrl']) {
-  display: inline;
-  font-size: 9.5pt;
-}
-.links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1mm 7mm;
-  margin-top: 4mm;
-  font-size: 9.5pt;
-  line-height: 1.5;
-  break-inside: avoid;
-  break-before: avoid;
 }
 
 .row {
@@ -326,6 +379,9 @@
   }
   .row {
     gap: 0;
+  }
+  .calendar {
+    --cal-gap: 1px;
   }
 }
 

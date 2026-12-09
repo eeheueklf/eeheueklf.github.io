@@ -36,10 +36,10 @@ export const PROJECTS = [
     items: [
       '소수 해를 반올림하던 기존 방식에 2개 단위 제작·재료 공유 규칙을 예외 처리로 덧붙일수록 보유 재료를 초과하는 조합까지 추천해, 규칙을 제약 조건으로 둔 정수계획법(ILP) 모델로 재설계',
       <>완전탐색 대비 <b>최적 조합 일치율을 11%에서 100%까지 개선</b>(무작위 입력 1,000건)하고, Jest 회귀 테스트(고정 4건·무작위 500건)를 PR마다 CI에서 자동 실행</>,
-      <>Vercel 무료 한도 초과로 멈춘 서비스의 원인(정적 이미지 요청)을 Observability로 찾아 Cloudflare R2·CDN으로 이전, Edge Request를 <b>월 300만에서 약 39만 건까지 87% 줄여</b> 무료 플랜 유지<Ref href="https://eeheueklf.github.io/blog/vercel-next-image" /></>,
+      <>Vercel 무료 한도 초과로 멈춘 서비스의 원인(정적 이미지 요청)을 Observability로 찾아 Cloudflare R2·CDN으로 이전, Edge Request를 <b>월 300만에서 약 39만 건까지 약 87% 줄인</b> 뒤 무료 플랜으로 운영<Ref href="https://eeheueklf.github.io/blog/vercel-next-image" /></>,
       <>게임 속 달성 기록 인증의 신청·승인 흐름을 구축해 <b>5월 이후 누적 493건 처리</b>, Supabase RLS로 신청은 본인·승인과 반려는 관리자만 가능하도록 권한 분리</>,
-      '스킬트리 저장 요청을 1500ms Debounce로 묶어 연속 입력에도 한 번만 저장하고, 페이지를 떠날 때 유실되던 마지막 변경을 keepalive 요청으로 보존',
-      '즐겨찾기 → 최근 방문 → 주력 직업별 기본값 순으로 슬롯을 채우는 Quick Access 패널을 구현해, 첫 방문 유저에게도 빈 칸 없이 계산기 바로가기 제공',
+      '스킬트리 저장 요청을 1500ms Debounce로 묶어 연속 입력에도 한 번만 저장하고, 저장 대기 중 페이지를 떠나면 유실되던 마지막 변경을 keepalive 요청으로 보존',
+      '즐겨찾기 → 최근 방문 → 주력 직업별 기본값 순으로 슬롯을 채우는 Quick Access 패널을 홈에 구현해, 첫 방문 유저에게도 빈 칸 없이 계산기 바로가기 제공',
     ],
     links: [
       { label: 'GitHub ↗', href: 'https://github.com/eeheueklf/ddingtown-showcase' },
@@ -56,7 +56,7 @@ export const PROJECTS = [
     items: [
       <>High 우선순위로 preload되던 폰트 3개(884KB)가 LCP 이미지 로딩을 늦추는 것을 찾아 시스템 폰트·SVG 로고로 교체, <b>LCP를 모바일 6.6s에서 1.7s, 데스크톱 1.2s에서 0.4s까지 단축</b><Ref href="https://eeheueklf.github.io/docs/dev/noiton-lcp" /></>,
       <>검색엔진이 카테고리 페이지를 개별 인식하도록 <code>?category=</code> 쿼리스트링을 <code>/templates/a/b/c</code> 경로로 전환하고, 서버 컴포넌트에서 목록·브레드크럼을 HTML로 렌더링하며 sitemap·JSON-LD·OG 메타 추가</>,
-      '카드마다 보내던 좋아요 조회 요청(N번)을 id 목록 1회 조회로 통합하고, 토글에 TanStack Query 낙관적 업데이트를 적용해 클릭 즉시 반영',
+      '카드마다 보내던 좋아요 조회 요청을 id 목록 1회 조회로 통합하고, 토글에 TanStack Query 낙관적 업데이트를 적용해 즉시 반영·실패 시 롤백',
     ],
     links: [
       { label: 'GitHub ↗', href: 'https://github.com/eeheueklf/noiton' },

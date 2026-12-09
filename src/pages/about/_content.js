@@ -19,7 +19,12 @@ export const PROJECTS = [
     image: { src: '/img/resume/ddingtown-calculator.webp', alt: '띵타운 제작 계산기 화면' },
     sub: '띵타이쿤(게임) 유틸리티 사이트 · 개인 프로젝트 (기획/개발/운영) · 2026.05 - 운영 중',
     stack: ['Next.js', 'TypeScript', 'Supabase', 'Tailwind CSS', 'Vercel', 'Cloudflare R2·CDN', 'Discord OAuth 2.0', 'Jest'],
-    desc: '마인크래프트 서버 띵타이쿤 플레이어를 위한 계산기·시세 정보를 제공하는 팬사이트입니다. 기획부터 개발, 운영까지 혼자 맡고 있으며, 2026년 6월 28일부터 5개월간 누적 방문자 3.8만 명, 최고 DAU 778명, 누적 가입자 1,462명을 기록했습니다. 평균 세션은 2분 26초이고, 유저가 직접 올린 시세 제보가 375건 쌓였습니다. 직업 활동으로 얻은 것을 넣으면 수익을 영수증으로 보여 주는 기능은 유저들이 그 결과를 디스코드 일지에 매일 올렸고, 메시지로 피드백을 주고받으며 35건 이상을 기능에 반영했습니다. 모드 개발자에게서 시세 API를 받아 쓰고 있으며, 띵타운의 데이터를 쓰려는 모드 개발자도 있었습니다.',
+    desc: '마인크래프트 서버 띵타이쿤 플레이어를 위한 계산기·시세 팬사이트입니다. 혼자 기획·개발·운영하며, 5개월간 누적 방문자 3.8만 명, 최고 DAU 778명, 누적 가입자 1,462명을 기록했습니다.',
+    // Portfolio 상세에는 이 문단들이 나온다(없으면 desc 한 문단)
+    descLong: [
+      '마인크래프트 서버 띵타이쿤의 제작 계산기, 시세, 스킬트리, 수익 영수증 등을 제공하는 팬사이트입니다. 2026년 6월 28일부터 5개월간 누적 방문자 3.8만 명, 최고 DAU 778명, 누적 가입자 1,462명을 기록했습니다. 유저가 직접 올린 시세 제보가 375건 쌓였고, 직업 활동의 수익을 보여 주는 영수증은 유저들이 디스코드 일지에 매일 올렸습니다. 메시지로 피드백을 주고받으며 35건 이상을 기능에 반영했고, 시세 API를 주고받는 등 여러 모드 개발자들과도 교류했습니다.',
+      '1인 프로젝트로, 기획부터 UI 디자인, DB 설계, 개발, 배포·운영, 유저 문의 응대까지 모두 혼자 맡고 있습니다.',
+    ],
     items: [
       <>소수 해를 반올림하던 계산기를 게임 규칙을 제약 조건으로 넣은 정수계획법(ILP) 모델로 교체해 <b>최적해 비율 11%에서 100% 달성</b> (유저 기본 설정, 무작위 입력 1,000건)</>,
       '평균 1ms에 계산하며, 완전탐색을 따로 구현해 1,000건 모두 결과가 같음을 검증. Jest 테스트로 고정 입력과 무작위 500건을 계속 확인',
@@ -142,13 +147,13 @@ export const PORTFOLIO = [
   {
     projectId: 'ddingtown',
     kind: '개인 프로젝트',
-    page: 5,
+    page: 4,
     topics: [
       {
         id: 'case-01',
         title: '계산기 검증',
         tech: ['정수계획법(ILP)', 'javascript-lp-solver', 'Jest'],
-        page: 5,
+        page: 4,
         content: [
           { type: 'figures', images: [{ src: '/img/resume/ddingtown-calculator.webp', width: 1200, height: 744, caption: '띵타운 제작 계산기 화면' }] },
           {
@@ -172,7 +177,7 @@ export const PORTFOLIO = [
         id: 'case-02',
         title: '요청 87% 절감',
         tech: ['Vercel Observability', 'Cloudflare R2·CDN'],
-        page: 6,
+        page: 5,
         ref: 'https://eeheueklf.github.io/blog/vercel-next-image',
         content: [
           {
@@ -223,13 +228,13 @@ export const PORTFOLIO = [
   {
     projectId: 'noiton',
     kind: '개인 프로젝트',
-    page: 7,
+    page: 6,
     topics: [
       {
         id: 'case-03',
         title: '첫 화면 성능',
         tech: ['Lighthouse', 'next/font'],
-        page: 8,
+        page: 7,
         ref: 'https://eeheueklf.github.io/docs/dev/noiton-lcp',
         content: [
           { type: 'figures', images: [{ src: '/img/resume/noiton-home.webp', width: 1200, height: 744, caption: 'Noiton 메인 화면' }] },

@@ -120,7 +120,7 @@ function Portfolio() {
             <span>{period(project)}</span>
             <Tech items={project.stack} />
           </p>
-          <p className={styles.pfIntro}>{project.desc}</p>
+          {(project.descLong ?? [project.desc]).map(text => <p key={text} className={styles.pfIntro}>{text}</p>)}
           {topics.map(t => <Topic key={t.id} topic={t} />)}
         </article>
       ))}

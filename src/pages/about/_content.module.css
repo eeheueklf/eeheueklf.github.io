@@ -10,7 +10,3 @@
 .ref .refLink:hover {
   color: #2a5d8f;
 }
-/* 주소 글자는 종이 모양 화면(/about)에서만 켠다 */
-.refUrl {
-  display: none;
-}

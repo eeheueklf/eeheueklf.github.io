@@ -8,8 +8,6 @@ function Ref({ href }) {
     <span className={styles.ref}>
       {' · '}
       <a className={styles.refLink} href={href} target="_blank" rel="noopener noreferrer">관련 글 ↗</a>
-      {/* /about(종이 모양 화면)에서만 보이는 주소 */}
-      <span className={styles.refUrl}> {href.replace(/^https?:\/\//, '')}</span>
     </span>
   );
 }
@@ -91,13 +89,13 @@ export const PORTFOLIO = [
   {
     projectId: 'ddingtown',
     kind: '개인 프로젝트',
-    page: 4,
+    page: 3,
     topics: [
       {
         id: 'case-01',
         title: '계산기 검증',
         tech: ['정수계획법(ILP)', 'javascript-lp-solver', 'Jest'],
-        page: 4,
+        page: 3,
         content: [
           { type: 'figures', images: [{ src: '/img/resume/ddingtown-calculator.webp', width: 1200, height: 744, caption: '띵타운 제작 계산기 화면' }] },
           {
@@ -121,7 +119,7 @@ export const PORTFOLIO = [
         id: 'case-02',
         title: '요청 87% 절감',
         tech: ['Vercel Observability', 'Cloudflare R2·CDN'],
-        page: 5,
+        page: 4,
         ref: 'https://eeheueklf.github.io/blog/vercel-next-image',
         content: [
           {
@@ -172,13 +170,13 @@ export const PORTFOLIO = [
   {
     projectId: 'noiton',
     kind: '개인 프로젝트',
-    page: 6,
+    page: 5,
     topics: [
       {
         id: 'case-03',
         title: '첫 화면 성능',
         tech: ['Lighthouse', 'next/font'],
-        page: 6,
+        page: 5,
         ref: 'https://eeheueklf.github.io/docs/dev/noiton-lcp',
         content: [
           { type: 'figures', images: [{ src: '/img/resume/noiton-home.webp', width: 1200, height: 744, caption: 'Noiton 메인 화면' }] },

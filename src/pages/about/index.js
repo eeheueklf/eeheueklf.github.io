@@ -4,10 +4,8 @@
 import { useBaseUrlUtils } from '@docusaurus/useBaseUrl';
 import Shell, { CONTACTS, ExtLink } from './_Shell';
 import { TAGLINE, PROJECTS, EDUCATION, ACTIVITIES, PORTFOLIO } from './_content';
-import { ProjectUpdateCard, GitHubMiniCalendar } from './_widgets';
+import { ProjectUpdateCard, GitHubCalendar } from './_widgets';
 import styles from './index.module.css';
-
-const short = href => href.replace(/^https?:\/\//, '').replace(/\/$/, '');
 
 // short: 짧은 섹션(학력·활동). 쪽 경계에서 갈라지지 않고 서로 붙어 다닌다
 function Section({ title, label, short: isShort = false, children }) {
@@ -29,6 +27,12 @@ function Project({ project }) {
         <p className={styles.entryMeta}>
           {project.sub.split(' · ').map(part => <span key={part}>{part}</span>)}
         </p>
+        {/* 주소 대신 이름에 링크를 건다 (PDF 에서도 눌린다) */}
+        <p className={styles.links}>
+          {project.links.map(l => (
+            <ExtLink key={l.href} href={l.href}>{l.label.replace(' ↗', '')}</ExtLink>
+          ))}
+        </p>
         {/* 뒤쪽 포트폴리오의 주제 절로 가는 연결. PDF 에서도 눌린다 */}
         {topics.length > 0 && (
           <p className={styles.more}>
@@ -41,12 +45,6 @@ function Project({ project }) {
         <p className={styles.lede}>{project.desc}</p>
         <p className={styles.stack}>{project.stack.join(' · ')}</p>
         <ul className={styles.items}>{project.items.map((it, i) => <li key={i}>{it}</li>)}</ul>
-        {/* 종이로 뽑아도 알 수 있게 주소를 함께 적는다 */}
-        <p className={styles.links}>
-          {project.links.map(l => (
-            <span key={l.href}>{l.label.replace(' ↗', '')} — <ExtLink href={l.href}>{short(l.href)}</ExtLink></span>
-          ))}
-        </p>
       </div>
     </article>
   );
@@ -97,7 +95,7 @@ function Topic({ topic }) {
           </div>
         );
       })}
-      {topic.ref && <p className={styles.topicRef}>관련 글 — <ExtLink href={topic.ref}>{short(topic.ref)}</ExtLink></p>}
+      {topic.ref && <p className={styles.topicRef}><ExtLink href={topic.ref}>관련 글 ↗</ExtLink></p>}
     </section>
   );
 }
@@ -168,7 +166,7 @@ export default function About() {
           {/* 실시간으로 불러오는 요소라 화면에서만 보인다 (인쇄·PDF 에는 없음) */}
           <div className={styles.status}>
             <ProjectUpdateCard styles={styles} />
-            <GitHubMiniCalendar styles={styles} />
+            <GitHubCalendar styles={styles} />
           </div>
           <Section title="Project" label="프로젝트">
             {PROJECTS.map(p => <Project key={p.id} project={p} />)}

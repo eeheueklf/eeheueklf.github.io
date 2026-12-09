@@ -129,7 +129,7 @@ export const AI_AUTOMATION = [
     sub: '항상 화면 위에 떠 있는 내 전용 할 일·일기·플래너 위젯 · 개인 프로젝트',
     stack: ['Electron', 'React', 'TypeScript', 'Firebase', 'electron-updater'],
     items: [
-      '데이터를 사람이 읽을 수 있는 JSON 파일로 저장해, Claude Code가 파일을 직접 읽고 써서 할 일을 옮길 수 있도록 설계',
+      '할 일·일기 데이터를 JSON 파일로 관리해, Claude Code에 "MARS에 넣어 줘"라고만 해도 할 일이 옮겨지도록 설계',
       '매일 직접 쓰며 불편한 점을 고쳐 4개월간 13회 배포',
     ],
     links: [

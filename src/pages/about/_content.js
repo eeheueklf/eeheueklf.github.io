@@ -95,6 +95,34 @@ export const PROJECTS = [
   },
 ];
 
+// AI 개발 자동화: Project 와 같은 모양(이름·부제·스택·항목·링크). 이미지·소개 문단(desc)은 없다
+export const AI_AUTOMATION = [
+  {
+    id: 'ddingtown-ops',
+    name: '띵타운 운영 자동화',
+    sub: '띵타운 인증 승인·홈 배너 운영 절차',
+    stack: ['Claude Code', 'Figma 플러그인'],
+    items: [
+      '디스코드 인증 신청 정리·중복 판정을 Claude Code 스킬로, 홈 배너 생성을 Figma 플러그인으로 만들고, 매일 배너 교체를 예약 실행으로 묶어 운영 절차를 자동화',
+      '최근 40건은 중복 확인과 홈 배너 제작(32개, Figma)을 Claude Code에 맡기고 결과만 검수',
+    ],
+    links: [],
+  },
+  {
+    id: 'mars',
+    name: 'MARS',
+    sub: '항상 화면 위에 떠 있는 내 전용 할 일·일기·플래너 위젯 · 개인 프로젝트',
+    stack: ['Electron', 'React', 'TypeScript', 'Firebase', 'electron-updater'],
+    items: [
+      '데이터를 사람이 읽을 수 있는 JSON 파일로 두어, Claude Code에 "MARS에 넣어 줘"라고 하면 바로 파일을 읽고 써서 할 일을 옮길 수 있게 함',
+      'Claude Code로 만들어 매일 쓰면서 4개월간 13번 고쳐 배포',
+    ],
+    links: [
+      { label: 'GitHub ↗', href: 'https://github.com/eeheueklf/MARS-release' },
+    ],
+  },
+];
+
 export const EDUCATION = [
   { content: <><b>동국대학교</b> 컴퓨터정보통신공학부 컴퓨터공학전공 학사</>, date: '2021.03 - 2026.03' },
 ];

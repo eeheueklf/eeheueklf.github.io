@@ -3,7 +3,7 @@
 // (항목 하나는 갈라지지 않고, 제목은 바로 아래 내용과 붙어 다닌다).
 import { useBaseUrlUtils } from '@docusaurus/useBaseUrl';
 import Shell, { CONTACTS, ExtLink } from './_Shell';
-import { TAGLINE, PROJECTS, EDUCATION, ACTIVITIES, PORTFOLIO } from './_content';
+import { TAGLINE, PROJECTS, AI_AUTOMATION, EDUCATION, ACTIVITIES, PORTFOLIO } from './_content';
 import { ProjectUpdateCard, GitHubCalendar } from './_widgets';
 import styles from './index.module.css';
 
@@ -164,6 +164,9 @@ export default function About() {
           </div>
           <Section title="Project" label="프로젝트">
             {PROJECTS.map(p => <Project key={p.id} project={p} />)}
+          </Section>
+          <Section title="AI Automation" label="AI 개발 자동화">
+            {AI_AUTOMATION.map(p => <Project key={p.id} project={p} />)}
           </Section>
           <Section title="Education" label="학력" short>
             <Rows items={EDUCATION} />

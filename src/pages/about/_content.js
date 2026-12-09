@@ -55,7 +55,7 @@ export const PROJECTS = [
     desc: '노션 템플릿을 공유하고 카테고리별로 찾아보는 서비스입니다. 혼자 기획·개발했으며, 느린 첫 화면과 카테고리를 타고 들어가다 길을 잃는 문제를 주로 다뤘습니다.',
     items: [
       <>High 우선순위로 preload되던 폰트 3개(884KB)가 LCP 이미지 로딩을 늦추는 것을 찾아 시스템 폰트·SVG 로고로 교체, <b>LCP를 모바일 6.6s에서 1.7s, 데스크톱 1.2s에서 0.4s까지 단축</b><Ref href="https://eeheueklf.github.io/docs/dev/noiton-lcp" /></>,
-      <>검색엔진이 카테고리 페이지를 개별 인식하도록 <code>?category=</code> 쿼리스트링을 <code>/templates/a/b/c</code> 경로로 전환하고, 서버 컴포넌트에서 목록·브레드크럼을 HTML로 렌더링하며 sitemap·JSON-LD·OG 메타 추가</>,
+      <>검색엔진이 카테고리 페이지를 개별 인식하도록 <code>?category=</code> 쿼리스트링을 <code>/templates/a/b/c</code> 다단계 경로로 전환하고, 서버 컴포넌트가 경로를 읽어 목록·브레드크럼을 HTML로 렌더링</>,
       '카드마다 보내던 좋아요 조회 요청을 id 목록 1회 조회로 통합하고, 토글에 TanStack Query 낙관적 업데이트를 적용해 즉시 반영·실패 시 롤백',
     ],
     links: [

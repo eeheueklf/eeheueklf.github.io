@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useLocation } from '@docusaurus/router';
 import styles from './Root.module.css';
 
 function getStarDate(): string {
@@ -12,8 +13,9 @@ function getStarDate(): string {
 
 function StarDate() {
   const [label, setLabel] = useState('');
+  const { pathname } = useLocation();
   useEffect(() => { setLabel(getStarDate()); }, []);
-  if (!label) return null;
+  if (!label || pathname.replace(/\/$/, '') === '/about') return null;
   return <div className={styles.stardate}>{label}</div>;
 }
 

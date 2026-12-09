@@ -668,7 +668,7 @@
 }
 
 @media print {
-  /* 사이트 공통 요소(메뉴, 진행 막대, STARDATE 등)는 이 화면을 인쇄할 때만 숨긴다 */
+  /* 사이트 공통 요소(메뉴, 진행 막대 등)는 이 화면을 인쇄할 때만 숨긴다 */
   :global(html):has(.desk) :global(#__docusaurus) > :global(:not(#__docusaurus_skipToContent_fallback)),
   :global(html):has(.desk) :global(footer) {
     display: none !important;

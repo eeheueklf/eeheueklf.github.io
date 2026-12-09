@@ -89,7 +89,8 @@ export const PROJECTS = [
     sub: '동국대 개발자 팀 모집 커뮤니티 · 5인 팀 프로젝트 (Frontend) · 2023.11 - 2023.12',
     stack: ['React 18', 'react-router', 'axios', 'CSS Modules'],
     items: [
-      '모집글 작성·조회·수정·삭제와 작성자만 수정·삭제하는 권한, 헤더 검색창·멀티셀렉트 필터를 맡고, 백엔드에 필요한 API 18개를 이슈로 정리해 맞춤. 프론트 2명이 한 브랜치에서 작업해 PR 28개로 반영',
+      '모집글 작성·조회·수정·삭제와 작성자 전용 수정·삭제 권한, 헤더 검색창·멀티셀렉트 필터 구현',
+      '필요한 API 18개를 이슈로 정리해 백엔드와 명세를 맞추고, 프론트 2명이 한 브랜치에서 PR 28개로 협업',
     ],
     links: [
       { label: 'GitHub ↗', href: 'https://github.com/juhno1023/Donggae' },
@@ -101,7 +102,7 @@ export const PROJECTS = [
     sub: '졸업요건 판정 서비스 · 6인 팀 프로젝트 (Frontend) · 2023.03 - 2023.06',
     stack: ['Python', 'z3', 'React'],
     items: [
-      'Python·z3로 졸업요건 판정 스크립트를 만들고 연도별 졸업요건·학수번호 데이터를 정리. 팀원이 이슈로 지적한 "과목별 학점 미반영"을 다음 날 학점 합계(Int·Sum) 기반 판정으로 고쳐 반영',
+      'Python·z3 제약 조건으로 졸업요건 판정 로직을 구현하고, 연도별 졸업요건·학수번호 데이터 정리',
     ],
     links: [
       { label: 'GitHub ↗', href: 'https://github.com/CSID-DGU/2023-1-OSSP1-1921-5' },
@@ -117,8 +118,8 @@ export const AI_AUTOMATION = [
     sub: '띵타운 인증 승인·홈 배너 운영 절차',
     stack: ['Claude Code', 'Figma 플러그인'],
     items: [
-      '디스코드 인증 신청 정리·중복 판정을 Claude Code 스킬로, 홈 배너 생성을 Figma 플러그인으로 만들고, 매일 배너 교체를 예약 실행으로 묶어 운영 절차를 자동화',
-      '최근 40건은 중복 확인과 홈 배너 제작(32개, Figma)을 Claude Code에 맡기고 결과만 검수',
+      '디스코드 인증 신청 정리·중복 판정은 Claude Code 스킬로, 홈 배너 생성은 Figma 플러그인으로 만들고, 매일 배너 교체를 예약 실행으로 묶어 운영 절차 자동화',
+      '인증 신청 수집과 홈 배너 게시를 자동화해 최근 인증 40건·홈 배너 32개 처리',
     ],
     links: [],
   },
@@ -128,8 +129,8 @@ export const AI_AUTOMATION = [
     sub: '항상 화면 위에 떠 있는 내 전용 할 일·일기·플래너 위젯 · 개인 프로젝트',
     stack: ['Electron', 'React', 'TypeScript', 'Firebase', 'electron-updater'],
     items: [
-      '데이터를 사람이 읽을 수 있는 JSON 파일로 두어, Claude Code에 "MARS에 넣어 줘"라고 하면 바로 파일을 읽고 써서 할 일을 옮길 수 있게 함',
-      'Claude Code로 만들어 매일 쓰면서 4개월간 13번 고쳐 배포',
+      '데이터를 사람이 읽을 수 있는 JSON 파일로 저장해, Claude Code가 파일을 직접 읽고 써서 할 일을 옮길 수 있도록 설계',
+      '매일 직접 쓰며 불편한 점을 고쳐 4개월간 13회 배포',
     ],
     links: [
       { label: 'GitHub ↗', href: 'https://github.com/eeheueklf/MARS-release' },

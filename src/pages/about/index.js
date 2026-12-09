@@ -18,7 +18,6 @@ function Section({ title, label, short: isShort = false, children }) {
 }
 
 function Project({ project }) {
-  const topics = PORTFOLIO.find(p => p.projectId === project.id)?.topics ?? [];
   return (
     <article className={styles.entry}>
       <div className={styles.side}>
@@ -33,13 +32,6 @@ function Project({ project }) {
             {project.links.map(l => (
               <ExtLink key={l.href} href={l.href}>{l.label.replace(' ↗', '')}</ExtLink>
             ))}
-          </p>
-        )}
-        {/* 뒤쪽 포트폴리오의 주제 절로 가는 연결. PDF 에서도 눌린다 */}
-        {topics.length > 0 && (
-          <p className={styles.more}>
-            <span>자세히 →</span>
-            {topics.map(t => <a key={t.id} href={`#${t.id}`}>{t.title}</a>)}
           </p>
         )}
       </div>

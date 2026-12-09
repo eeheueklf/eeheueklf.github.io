@@ -299,15 +299,6 @@
   line-height: 1.5;
 }
 
-.more {
-  display: flex;
-  flex-direction: column;
-  margin-top: 2.5mm;
-  font-size: 9.5pt;
-  line-height: 1.6;
-  color: var(--mu);
-}
-
 .lede {
   break-inside: avoid;
   break-after: avoid;

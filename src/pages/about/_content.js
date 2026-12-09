@@ -69,7 +69,6 @@ export const PROJECTS = [
     ],
   },
   // 아래 두 팀 프로젝트는 소개 문단(desc)·포트폴리오 상세 없이 스택과 항목만 보인다
-  // (\u00a0 은 줄바꿈 없는 공백: 왼쪽 칸에서 괄호 안이 두 줄로 갈라지지 않게 한다)
   {
     id: 'donggae',
     name: 'Donggae',
@@ -78,11 +77,14 @@ export const PROJECTS = [
     items: [
       '모집글 작성·조회·수정·삭제와 작성자만 수정·삭제하는 권한, 헤더 검색창·멀티셀렉트 필터를 맡고, 백엔드에 필요한 API 18개를 이슈로 정리해 맞춤. 프론트 2명이 한 브랜치에서 작업해 PR 28개로 반영',
     ],
+    links: [
+      { label: 'GitHub ↗', href: 'https://github.com/juhno1023/Donggae' },
+    ],
   },
   {
     id: 'graduation',
     name: '졸업할 수 있을까?',
-    sub: '졸업요건 판정 서비스 · 6인 팀 프로젝트 (Frontend,\u00a0z3\u00a0솔버) · 2023.03 - 2023.06',
+    sub: '졸업요건 판정 서비스 · 6인 팀 프로젝트 (Frontend) · 2023.03 - 2023.06',
     stack: ['Python', 'z3', 'React'],
     items: [
       'Python·z3로 졸업요건 판정 스크립트를 만들고 연도별 졸업요건·학수번호 데이터를 정리. 팀원이 이슈로 지적한 "과목별 학점 미반영"을 다음 날 학점 합계(Int·Sum) 기반 판정으로 고쳐 반영',

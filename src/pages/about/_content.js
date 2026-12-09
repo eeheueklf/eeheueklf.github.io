@@ -71,10 +71,11 @@ export const PROJECTS = [
     stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Styled-components', 'Hangul.js', 'Web Audio API', 'Jest'],
     desc: '타수와 정확도를 실시간으로 측정해 보여 주는 한국어 타자 연습 서비스입니다.',
     items: [
-      <>마운트 후에야 그려져 위 내용을 밀어내던 키보드의 자리를 같은 높이(236px)의 Skeleton으로 먼저 확보해 <b>CLS 0.137에서 0 달성</b> (Lighthouse)</>,
-      <>효과음을 <code>AudioBuffer</code>로 미리 디코딩해 빠르게 쳐도 소리가 밀리지 않는 재생 구현</>,
-      <>정확도·타수 계산을 순수 함수로 분리하고 겹받침·쌍자음·0 나누기 케이스를 포함한 Jest 테스트 작성, <b>계산 모듈 라인 커버리지 100% 달성</b></>,
-      '자주 바뀌던 API 명세를 노션에서 Swagger로 옮겨 백엔드 팀원과 맞추고 PR 리뷰 규칙 적용',
+      <>마운트 후에야 키가 그려져 높이가 바뀌던 키보드 영역을 같은 높이(236px)의 Skeleton으로 먼저 확보해, <b>CLS를 0.137에서 0까지 개선</b>(Lighthouse)</>,
+      <><code>{'<audio>'}</code> 태그로는 빠르게 칠 때 소리가 밀려, 효과음을 <code>AudioBuffer</code>로 미리 디코딩하고 키 입력마다 새로 재생하는 방식으로 전환</>,
+      <>정확도·타수 계산을 순수 함수로 분리하고 겹받침·쌍자음·0으로 나누기 케이스를 포함한 Jest 테스트를 작성해, <b>계산 모듈 라인 커버리지 100% 달성</b></>,
+      <>100ms 타이머 갱신마다 반복되던 자모 분리 연산을 <code>useMemo</code>로 묶어 입력이 바뀔 때만 수행</>,
+      '자주 바뀌던 API 명세를 노션에서 Swagger로 옮겨 백엔드 팀원과 동기화하고, 기능 하나당 이슈 하나를 만들어 PR로 연결하는 협업 흐름 도입',
     ],
     links: [
       { label: 'GitHub ↗', href: 'https://github.com/eeheueklf/typinggame' },

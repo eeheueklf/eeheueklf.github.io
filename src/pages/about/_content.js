@@ -52,7 +52,7 @@ export const PROJECTS = [
     image: { src: '/img/resume/noiton-home.webp', alt: 'Noiton 메인 화면' },
     sub: '노션 템플릿 공유 서비스 · 개인 프로젝트 (기획/개발) · 2026.01 - 2026.03 (2026.12 성능 개선)',
     stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Supabase', 'NextAuth', 'TanStack Query'],
-    desc: '노션 템플릿을 공유하고 카테고리별로 찾아보는 서비스입니다. 혼자 기획·개발했으며, 느린 첫 화면과 카테고리를 타고 들어가다 길을 잃는 문제를 주로 다뤘습니다.',
+    desc: '노션 템플릿을 공유하고 카테고리별로 찾아보는 서비스입니다.',
     items: [
       <>High 우선순위로 preload되어 LCP 이미지 로딩을 늦추던 폰트 3개(884KB)를 시스템 폰트·SVG 로고로 교체, <b>LCP를 모바일 6.6s에서 1.7s, 데스크톱 1.2s에서 0.4s까지 단축</b><Ref href="https://eeheueklf.github.io/docs/dev/noiton-lcp" /></>,
       <>검색엔진이 카테고리 페이지를 개별 인식하도록 <code>?category=</code> 쿼리스트링을 <code>/templates/a/b/c</code> 다단계 경로로 전환하고 서버 컴포넌트가 경로를 읽어 목록·브레드크럼을 HTML로 렌더링</>,
@@ -71,7 +71,7 @@ export const PROJECTS = [
     stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Styled-components', 'Hangul.js', 'Web Audio API', 'Jest'],
     desc: '타수와 정확도를 실시간으로 측정해 보여 주는 한국어 타자 연습 서비스입니다.',
     items: [
-      <>마운트 후에야 키가 그려져 높이가 바뀌던 키보드 영역을 같은 높이(236px)의 Skeleton으로 먼저 확보해 <b>CLS를 0.137에서 0까지 개선</b>(Lighthouse)</>,
+      <>마운트 후에야 키가 그려져 높이가 바뀌던 키보드 영역을 같은 높이의 Skeleton으로 먼저 확보해 <b>CLS를 0.137에서 0까지 개선</b>(Lighthouse)</>,
       <>빠르게 칠 때 <code>{'<audio>'}</code> 태그로는 소리가 밀리던 문제를 효과음을 <code>AudioBuffer</code>로 미리 디코딩해 키 입력마다 새로 재생하는 방식으로 해결</>,
       <>정확도·타수 계산을 순수 함수로 분리하고 겹받침·쌍자음·0으로 나누기 케이스를 포함한 Jest 테스트를 작성해 <b>계산 모듈 라인 커버리지 100% 달성</b></>,
       <>타이머가 100ms마다 갱신될 때마다 다시 실행되던 자모 분리 연산에 <code>useMemo</code>를 적용해 입력이 바뀔 때만 계산</>,
@@ -89,7 +89,7 @@ export const PROJECTS = [
     sub: '동국대 개발자 팀 모집 커뮤니티 · 5인 팀 프로젝트 (Frontend) · 2023.11 - 2023.12',
     stack: ['React 18', 'react-router', 'axios', 'CSS Modules'],
     items: [
-      '모집글 작성·조회·수정·삭제(작성자만 수정·삭제 가능)와 헤더 검색창·멀티셀렉트 필터 구현',
+      '모집글 작성·조회·수정·삭제와 헤더 검색창·멀티셀렉트 필터 구현',
       '필요한 API 18개를 이슈로 정리해 백엔드와 명세를 맞추고 프론트 작업을 PR 24개로 반영',
     ],
     links: [

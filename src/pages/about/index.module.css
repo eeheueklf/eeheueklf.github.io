@@ -527,6 +527,49 @@
 .point p b {
   color: var(--head);
 }
+/* 글머리 아래 표 — 가로줄만, 본문보다 한 단계 작게. 쪽 경계에서 갈라지지 않는다.
+   사이트 공통(Infima) 표의 블록 표시·줄무늬·세로선은 끈다 (다크 모드에서 배경이 어두워지지 않게) */
+.pointTable {
+  display: table;
+  width: 100%;
+  margin: 1.5mm 0 2.5mm;
+  border-collapse: collapse;
+  font-size: 9.5pt;
+  line-height: 1.5;
+  color: var(--mu);
+  font-variant-numeric: tabular-nums;
+  break-inside: avoid;
+}
+.pointTable thead,
+.desk .pointTable tr {
+  border: 0;
+  background: none;
+}
+.pointTable th,
+.pointTable td {
+  padding: 1.6mm 2.5mm;
+  border: 0;
+  border-bottom: 0.5pt solid var(--line);
+  background: none;
+  text-align: left;
+  vertical-align: top;
+}
+.pointTable thead th {
+  border-bottom-width: 0.75pt;
+  border-top: 0.75pt solid var(--line);
+  color: var(--head);
+  font-weight: 600;
+}
+.pointTable tbody th {
+  font-weight: 500;
+  color: var(--tx);
+}
+.pointTable th:first-child {
+  padding-left: 0;
+}
+.pointTable b {
+  color: var(--head);
+}
 .topicRef {
   margin-top: 3mm;
   padding-left: 5mm;

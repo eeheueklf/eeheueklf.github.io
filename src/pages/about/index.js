@@ -3,11 +3,11 @@
 // (항목 하나는 갈라지지 않고, 제목은 바로 아래 내용과 붙어 다닌다).
 import { useBaseUrlUtils } from '@docusaurus/useBaseUrl';
 import Shell, { CONTACTS, ExtLink } from './_Shell';
-import { TAGLINE, PROJECTS, AI_AUTOMATION, EDUCATION, ACTIVITIES, PORTFOLIO } from './_content';
+import { TAGLINE, SKILLS, PROJECTS, AI_AUTOMATION, EDUCATION, ACTIVITIES, PORTFOLIO } from './_content';
 import { ProjectUpdateCard, GitHubCalendar } from './_widgets';
 import styles from './index.module.css';
 
-// short: 짧은 섹션(학력·활동). 쪽 경계에서 갈라지지 않고 서로 붙어 다닌다
+// short: 짧은 섹션(기술 스택·학력·활동). 쪽 경계에서 갈라지지 않고 서로 붙어 다닌다
 function Section({ title, label, short: isShort = false, children }) {
   return (
     <section className={isShort ? `${styles.section} ${styles.shortSection}` : styles.section}>
@@ -62,7 +62,26 @@ function Tech({ items }) {
   return <span className={styles.tech}>{items.join(', ')}</span>;
 }
 
-// 주제 절: "제목 | 쓴 기술" → 그림 · 굵은 글머리와 문단 · 코드
+// 글머리 아래 표: 첫 줄은 열 제목, 각 줄의 첫 칸은 행 제목
+function PointTable({ table }) {
+  return (
+    <table className={styles.pointTable}>
+      <thead>
+        <tr>{table.head.map((h, i) => <th key={i} scope="col">{h}</th>)}</tr>
+      </thead>
+      <tbody>
+        {table.rows.map(([label, ...cells], i) => (
+          <tr key={i}>
+            <th scope="row">{label}</th>
+            {cells.map((cell, j) => <td key={j}>{cell}</td>)}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+// 주제 절: "제목 | 쓴 기술" → 그림 · 굵은 글머리와 (표,) 문단 · 코드
 function Topic({ topic }) {
   const { withBaseUrl } = useBaseUrlUtils();
   return (
@@ -85,6 +104,7 @@ function Topic({ topic }) {
         return (
           <div key={i} className={styles.point}>
             <h4 className={styles.pointHead}>{c.head}</h4>
+            {c.table && <PointTable table={c.table} />}
             <p>{c.body}</p>
           </div>
         );
@@ -162,6 +182,9 @@ export default function About() {
             <ProjectUpdateCard styles={styles} />
             <GitHubCalendar styles={styles} />
           </div>
+          <Section title="Skills" label="기술 스택" short>
+            <Rows items={SKILLS.map(s => ({ date: s.label, content: s.items.join(', ') }))} />
+          </Section>
           <Section title="Project" label="프로젝트">
             {PROJECTS.map(p => <Project key={p.id} project={p} />)}
           </Section>

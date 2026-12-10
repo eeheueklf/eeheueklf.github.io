@@ -12,6 +12,14 @@ function Ref({ href }) {
   );
 }
 
+// 기술 스택: 갈래 → 기술 목록
+export const SKILLS = [
+  { label: 'Frontend', items: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Styled-components', 'TanStack Query'] },
+  { label: 'Backend & Auth', items: ['Supabase (PostgreSQL, Auth, Storage)', 'Discord OAuth 2.0', 'NextAuth(Google)', 'JWT'] },
+  { label: 'Infra', items: ['Vercel', 'Cloudflare R2·CDN'] },
+  { label: 'Tools', items: ['Jest', 'Vercel Analytics', 'Amplitude', 'Figma', 'Git', 'Notion'] },
+];
+
 export const PROJECTS = [
   {
     id: 'ddingtown',
@@ -26,12 +34,12 @@ export const PROJECTS = [
       '1인 프로젝트로, 기획부터 UI 디자인, DB 설계, 개발, 배포·운영, 유저 문의 응대까지 모두 혼자 맡고 있습니다.',
     ],
     items: [
-      <>소수 해를 반올림하던 계산기를 게임 규칙을 제약 조건으로 넣은 정수계획법(ILP) 모델로 교체해 <b>최적해 비율 11%에서 100% 달성</b> (유저 기본 설정, 무작위 입력 1,000건)</>,
-      '평균 1ms에 계산하며, 완전탐색을 따로 구현해 1,000건 모두 결과가 같음을 검증. Jest 테스트로 고정 입력과 무작위 500건을 계속 확인',
-      <>Vercel 무료 한도를 넘겨 서비스가 멈춘 원인이 정적 이미지 요청임을 Vercel Observability로 찾아 Cloudflare R2·CDN으로 이전, Edge Request를 <b>월 300만 건에서 약 39만 건으로 약 87% 절감</b><Ref href="https://eeheueklf.github.io/blog/vercel-next-image" /></>,
-      <>달성 기록 인증 신청의 승인 흐름을 Discord 알림과 Supabase RLS 권한 분리로 구축해 <b>5월 이후 누적 493건 처리</b></>,
-      '스킬트리 저장 요청을 1500ms Debounce로 묶어 연달아 찍어도 한 번만 저장하고, 대기 중 페이지를 떠나면 사라지던 마지막 변경을 keepalive 요청으로 보존',
-      '홈에서 계산기를 바로 여는 Quick Access 패널을 구현하고, 즐겨찾기 → 최근 방문 → 주력 직업별 기본값 순으로 슬롯을 채워 첫 방문 유저에게도 빈 칸 없이 제공',
+      '2개 단위 제작·재료 공유 규칙을 예외 처리로 덧붙일수록 보유 재료를 넘는 조합까지 추천하던 반올림 방식을 정수계획법(ILP) 모델로 재설계하고 규칙은 제약 조건으로 반영',
+      <>완전탐색 대비 <b>최적 조합 일치율을 11%에서 100%까지 개선</b>(무작위 입력 1,000건)하고 Jest 회귀 테스트(고정 4건·무작위 500건)를 PR마다 CI에서 자동 실행</>,
+      <>Vercel 무료 한도 초과로 멈춘 서비스의 원인(정적 이미지 요청)을 Observability로 찾아 Cloudflare R2·CDN으로 이전, Edge Request를 <b>월 300만에서 약 39만 건까지 약 87% 줄인</b> 뒤 무료 플랜으로 운영<Ref href="https://eeheueklf.github.io/blog/vercel-next-image" /></>,
+      <>게임 속 달성 기록 인증의 신청·승인 흐름을 구축해 <b>5월 이후 누적 493건 처리</b>, Supabase RLS로 신청은 본인만, 승인·반려는 관리자만 가능하도록 권한 분리</>,
+      '스킬트리 저장 요청을 1500ms Debounce로 묶어 연속 입력에도 한 번만 저장하고 저장 대기 중 페이지를 떠나면 유실되던 마지막 변경 사항을 keepalive 요청으로 보존',
+      '즐겨찾기 → 최근 방문 → 주력 직업별 기본값 순으로 슬롯을 채우는 Quick Access 패널을 홈에 구현해 첫 방문 유저도 빈 칸 없이 계산기를 바로 열 수 있도록 구성',
     ],
     links: [
       { label: 'GitHub ↗', href: 'https://github.com/eeheueklf/ddingtown-showcase' },
@@ -46,9 +54,9 @@ export const PROJECTS = [
     stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Supabase', 'NextAuth', 'TanStack Query'],
     desc: '노션 템플릿을 공유하고 카테고리별로 찾아보는 서비스입니다. 혼자 기획·개발했으며, 느린 첫 화면과 카테고리를 타고 들어가다 길을 잃는 문제를 주로 다뤘습니다.',
     items: [
-      <>High 우선순위로 preload되던 폰트 3개(884KB)가 LCP 이미지를 뒤로 미는 것을 찾아 시스템 폰트와 SVG 로고로 교체, <b>LCP 모바일 6.6s에서 1.7s, 데스크톱 1.2s에서 0.4s로 단축</b><Ref href="https://eeheueklf.github.io/docs/dev/noiton-lcp" /></>,
-      <>검색엔진이 카테고리 페이지를 따로 인식하도록 <code>?category=</code> 쿼리스트링을 <code>/templates/a/b/c</code> 경로로 바꾸고, 서버 컴포넌트가 경로를 읽어 목록과 브레드크럼을 HTML로 그리도록 변경. sitemap·JSON-LD·OG 메타 추가</>,
-      '좋아요 토글에 TanStack Query 낙관적 업데이트를 적용하고, 카드마다 보내던 조회 요청(N번)을 id 목록 1회 조회로 통합',
+      <>High 우선순위로 preload되어 LCP 이미지 로딩을 늦추던 폰트 3개(884KB)를 시스템 폰트·SVG 로고로 교체, <b>LCP를 모바일 6.6s에서 1.7s, 데스크톱 1.2s에서 0.4s까지 단축</b><Ref href="https://eeheueklf.github.io/docs/dev/noiton-lcp" /></>,
+      <>검색엔진이 카테고리 페이지를 개별 인식하도록 <code>?category=</code> 쿼리스트링을 <code>/templates/a/b/c</code> 다단계 경로로 전환하고 서버 컴포넌트가 경로를 읽어 목록·브레드크럼을 HTML로 렌더링</>,
+      '카드마다 보내던 좋아요 조회 요청을 id 목록 1회 조회로 통합하고 토글에 TanStack Query 낙관적 업데이트를 적용해 즉시 반영·실패 시 롤백',
     ],
     links: [
       { label: 'GitHub ↗', href: 'https://github.com/eeheueklf/noiton' },
@@ -63,10 +71,11 @@ export const PROJECTS = [
     stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Styled-components', 'Hangul.js', 'Web Audio API', 'Jest'],
     desc: '타수와 정확도를 실시간으로 측정해 보여 주는 한국어 타자 연습 서비스입니다.',
     items: [
-      <>마운트 후에야 그려져 위 내용을 밀어내던 키보드의 자리를 같은 높이(236px)의 Skeleton으로 먼저 확보해 <b>CLS 0.137에서 0 달성</b> (Lighthouse)</>,
-      <>효과음을 <code>AudioBuffer</code>로 미리 디코딩해 빠르게 쳐도 소리가 밀리지 않는 재생 구현</>,
-      <>정확도·타수 계산을 순수 함수로 분리하고 겹받침·쌍자음·0 나누기 케이스를 포함한 Jest 테스트 작성, <b>계산 모듈 라인 커버리지 100% 달성</b></>,
-      '자주 바뀌던 API 명세를 노션에서 Swagger로 옮겨 백엔드 팀원과 맞추고 PR 리뷰 규칙 적용',
+      <>마운트 후에야 키가 그려져 높이가 바뀌던 키보드 영역을 같은 높이(236px)의 Skeleton으로 먼저 확보해 <b>CLS를 0.137에서 0까지 개선</b>(Lighthouse)</>,
+      <>빠르게 칠 때 <code>{'<audio>'}</code> 태그로는 소리가 밀리던 문제를 효과음을 <code>AudioBuffer</code>로 미리 디코딩해 키 입력마다 새로 재생하는 방식으로 해결</>,
+      <>정확도·타수 계산을 순수 함수로 분리하고 겹받침·쌍자음·0으로 나누기 케이스를 포함한 Jest 테스트를 작성해 <b>계산 모듈 라인 커버리지 100% 달성</b></>,
+      <>타이머가 100ms마다 갱신될 때마다 다시 실행되던 자모 분리 연산에 <code>useMemo</code>를 적용해 입력이 바뀔 때만 계산</>,
+      '자주 바뀌던 API 명세를 노션에서 Swagger로 옮겨 백엔드 팀원과 동기화하고 기능 하나당 이슈 하나를 만들어 PR로 연결하는 협업 흐름 도입',
     ],
     links: [
       { label: 'GitHub ↗', href: 'https://github.com/eeheueklf/typinggame' },
@@ -80,7 +89,8 @@ export const PROJECTS = [
     sub: '동국대 개발자 팀 모집 커뮤니티 · 5인 팀 프로젝트 (Frontend) · 2023.11 - 2023.12',
     stack: ['React 18', 'react-router', 'axios', 'CSS Modules'],
     items: [
-      '모집글 작성·조회·수정·삭제와 작성자만 수정·삭제하는 권한, 헤더 검색창·멀티셀렉트 필터를 맡고, 백엔드에 필요한 API 18개를 이슈로 정리해 맞춤. 프론트 2명이 한 브랜치에서 작업해 PR 28개로 반영',
+      '모집글 작성·조회·수정·삭제(작성자만 수정·삭제 가능)와 헤더 검색창·멀티셀렉트 필터 구현',
+      '필요한 API 18개를 이슈로 정리해 백엔드와 명세를 맞추고 프론트 작업을 PR 24개로 반영',
     ],
     links: [
       { label: 'GitHub ↗', href: 'https://github.com/juhno1023/Donggae' },
@@ -92,7 +102,7 @@ export const PROJECTS = [
     sub: '졸업요건 판정 서비스 · 6인 팀 프로젝트 (Frontend) · 2023.03 - 2023.06',
     stack: ['Python', 'z3', 'React'],
     items: [
-      'Python·z3로 졸업요건 판정 스크립트를 만들고 연도별 졸업요건·학수번호 데이터를 정리. 팀원이 이슈로 지적한 "과목별 학점 미반영"을 다음 날 학점 합계(Int·Sum) 기반 판정으로 고쳐 반영',
+      'Python·z3 제약 조건으로 졸업요건 판정 로직을 구현하고 연도별 졸업요건·학수번호 데이터 정리',
     ],
     links: [
       { label: 'GitHub ↗', href: 'https://github.com/CSID-DGU/2023-1-OSSP1-1921-5' },
@@ -108,8 +118,8 @@ export const AI_AUTOMATION = [
     sub: '띵타운 인증 승인·홈 배너 운영 절차',
     stack: ['Claude Code', 'Figma 플러그인'],
     items: [
-      '디스코드 인증 신청 정리·중복 판정을 Claude Code 스킬로, 홈 배너 생성을 Figma 플러그인으로 만들고, 매일 배너 교체를 예약 실행으로 묶어 운영 절차를 자동화',
-      '최근 40건은 중복 확인과 홈 배너 제작(32개, Figma)을 Claude Code에 맡기고 결과만 검수',
+      '디스코드 인증 신청 정리·중복 판정은 Claude Code 스킬로, 홈 배너 생성은 Figma 플러그인으로 만들고 매일 배너 교체를 예약 실행으로 묶어 운영 절차 자동화',
+      '이 절차로 최근 인증 40건을 처리하고 홈 배너 32개 제작',
     ],
     links: [],
   },
@@ -119,8 +129,8 @@ export const AI_AUTOMATION = [
     sub: '항상 화면 위에 떠 있는 내 전용 할 일·일기·플래너 위젯 · 개인 프로젝트',
     stack: ['Electron', 'React', 'TypeScript', 'Firebase', 'electron-updater'],
     items: [
-      '데이터를 사람이 읽을 수 있는 JSON 파일로 두어, Claude Code에 "MARS에 넣어 줘"라고 하면 바로 파일을 읽고 써서 할 일을 옮길 수 있게 함',
-      'Claude Code로 만들어 매일 쓰면서 4개월간 13번 고쳐 배포',
+      '할 일·일기 데이터를 JSON 파일로 관리해 Claude Code에 "MARS에 넣어 줘"라고만 해도 할 일이 옮겨지도록 설계',
+      '매일 직접 쓰며 불편한 점을 고쳐 4개월간 13회 배포',
     ],
     links: [
       { label: 'GitHub ↗', href: 'https://github.com/eeheueklf/MARS-release' },
@@ -147,13 +157,13 @@ export const PORTFOLIO = [
   {
     projectId: 'ddingtown',
     kind: '개인 프로젝트',
-    page: 4,
+    page: 5,
     topics: [
       {
         id: 'case-01',
         title: '계산기 검증',
         tech: ['정수계획법(ILP)', 'javascript-lp-solver', 'Jest'],
-        page: 4,
+        page: 5,
         content: [
           { type: 'figures', images: [{ src: '/img/resume/ddingtown-calculator.webp', width: 1200, height: 744, caption: '띵타운 제작 계산기 화면' }] },
           {
@@ -177,7 +187,7 @@ export const PORTFOLIO = [
         id: 'case-02',
         title: '요청 87% 절감',
         tech: ['Vercel Observability', 'Cloudflare R2·CDN'],
-        page: 5,
+        page: 6,
         ref: 'https://eeheueklf.github.io/blog/vercel-next-image',
         content: [
           {
@@ -228,13 +238,13 @@ export const PORTFOLIO = [
   {
     projectId: 'noiton',
     kind: '개인 프로젝트',
-    page: 6,
+    page: 7,
     topics: [
       {
         id: 'case-03',
         title: '첫 화면 성능',
         tech: ['Lighthouse', 'next/font'],
-        page: 7,
+        page: 8,
         ref: 'https://eeheueklf.github.io/docs/dev/noiton-lcp',
         content: [
           { type: 'figures', images: [{ src: '/img/resume/noiton-home.webp', width: 1200, height: 744, caption: 'Noiton 메인 화면' }] },

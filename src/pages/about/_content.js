@@ -67,7 +67,7 @@ export const PROJECTS = [
     id: 'tyle',
     name: 'TYLE',
     image: { src: '/img/resume/tyle-typing.webp', alt: 'TYLE 타자 연습 화면' },
-    sub: '한국어 타자 연습 플랫폼 · 2인 팀 프로젝트 (Frontend) · 2025.08 - 2025.10',
+    sub: '한국어 타자 연습 플랫폼 · 2인 팀 프로젝트 (Frontend) · 2025.08 - 2025.10 (2026.03 개선)',
     stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Styled-components', 'Hangul.js', 'Web Audio API', 'Jest'],
     desc: '타수와 정확도를 실시간으로 측정해 보여 주는 한국어 타자 연습 서비스입니다.',
     items: [

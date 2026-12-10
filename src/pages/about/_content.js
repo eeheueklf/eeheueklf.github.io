@@ -132,7 +132,7 @@ export const AI_AUTOMATION = [
       '매일 직접 쓰며 불편한 점을 고쳐 4개월간 v1.16.0까지 배포',
     ],
     links: [
-      { label: 'GitHub ↗', href: 'https://github.com/eeheueklf/MARS-release' },
+      { label: 'GitHub ↗', href: 'https://github.com/eeheueklf/MARS' },
     ],
   },
 ];

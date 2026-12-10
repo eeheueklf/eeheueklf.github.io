@@ -1,7 +1,7 @@
 // /about 계열 페이지가 함께 쓰는 내용. 문장·수치는 여기 한 곳에만 둔다.
 import styles from './_content.module.css';
 
-export const TAGLINE = '누적 방문자 3.8만 명 규모의 게임 유틸리티 사이트를 Next.js로 혼자 기획·개발·운영하는 프론트엔드 개발자입니다. 결과가 맞아 보여도 측정하고 검증해 숨은 원인을 찾고, 고친 뒤 같은 지표로 다시 잽니다.';
+export const TAGLINE = '누적 방문자 3.8만 명 규모의 게임 유틸리티 사이트를 Next.js로 혼자 기획·개발·운영하는 프론트엔드 개발자입니다. 결과가 맞아 보여도 측정하고 검증해 숨은 원인을 찾고, 고친 뒤 같은 지표로 다시 잽니다. 계산기 추천 오류를 1,000건 검증으로 찾아 ILP로 바꿨고, 무료 한도 초과로 멈춘 서비스의 원인을 추적해 요청을 87% 줄였습니다.';
 
 function Ref({ href }) {
   return (
@@ -34,7 +34,7 @@ export const PROJECTS = [
       '1인 프로젝트로, 기획부터 UI 디자인, DB 설계, 개발, 배포·운영, 유저 문의 응대까지 모두 혼자 맡고 있습니다.',
     ],
     items: [
-      <>연립방정식 해를 내림·보정하던 휴리스틱에 2개 단위 제작·재료 공유 규칙을 예외 처리로 추가하면서 보유 재료를 넘는 조합까지 추천하게 되어, 규칙을 제약 조건으로 둔 정수계획법(ILP) 모델로 교체. <b>완전탐색 대비 최적값 일치율을 11.2%에서 100%로 개선</b></>,
+      <>연립방정식 해를 내림·보정하던 휴리스틱에 2개 단위 제작·재료 공유 규칙을 예외 처리로 추가하면서 보유 재료를 넘는 조합까지 추천하게 되어, 규칙을 제약 조건으로 둔 정수계획법(ILP) 모델로 교체. <b>무작위 입력 1,000건에서 완전탐색 최적값 일치율 11.2% → 100%</b></>,
       'Jest 회귀 테스트로 ILP 최적값이 완전탐색과 같은지, 해가 모든 제약 조건을 만족하는지 확인하고 PR마다 CI에서 자동 실행',
       <>Vercel 무료 한도 초과로 서비스가 멈추자 Observability로 정적 이미지 요청이 원인임을 확인한 뒤 이미지를 Cloudflare R2·CDN으로 옮겨 Edge Request를 <b>월 300만 건에서 약 39만 건으로 87% 줄이고</b> 무료 플랜으로 운영<Ref href="https://eeheueklf.github.io/blog/vercel-next-image" /></>,
       <>게임 속 달성 기록 인증의 신청·승인 흐름을 구축해 Supabase RLS로 신청은 본인 기록만, 승인·반려는 관리자만 할 수 있게 권한을 나누고 <b>5월부터 누적 493건 처리</b></>,
@@ -50,11 +50,11 @@ export const PROJECTS = [
     id: 'noiton',
     name: 'Noiton',
     image: { src: '/img/resume/noiton-home.webp', alt: 'Noiton 메인 화면' },
-    sub: '노션 템플릿 공유 서비스 · 개인 프로젝트 (기획/개발) · 2026.01 - 2026.03',
+    sub: '노션 템플릿 공유 서비스 · 개인 프로젝트 (기획/개발) · 2026.01 - 2026.03 (2026.12 성능 개선)',
     stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Supabase', 'NextAuth', 'TanStack Query'],
     desc: '노션 템플릿을 공유하고 카테고리별로 찾아보는 서비스입니다.',
     items: [
-      <>preload된 폰트 3개(884KB)가 높은 우선순위로 LCP 이미지 로딩을 늦춰 시스템 폰트와 SVG 로고로 교체. <b>LCP를 모바일 6.6s → 1.7s, 데스크톱 1.2s → 0.4s로 단축</b><Ref href="https://eeheueklf.github.io/docs/dev/noiton-lcp" /></>,
+      <>LCP 전 전송량의 76%(884KB)를 차지하던 preload 폰트 3개를 시스템 폰트와 SVG 로고로 교체해 <b>LCP를 모바일 6.6s → 1.7s, 데스크톱 1.2s → 0.4s로 단축</b><Ref href="https://eeheueklf.github.io/docs/dev/noiton-lcp" /></>,
       <>카테고리 페이지가 검색엔진에 개별 페이지로 색인되도록 <code>?category=</code> 쿼리스트링을 <code>/templates/a/b/c</code> 다단계 경로로 전환하고 목록과 브레드크럼은 서버 컴포넌트로 렌더링해 초기 HTML에 포함</>,
       '카드마다 보내던 좋아요 조회 요청을 id 목록 1회 조회로 통합하고 좋아요 토글은 TanStack Query 낙관적 업데이트로 클릭 즉시 반영한 뒤 실패하면 롤백',
     ],
@@ -75,7 +75,7 @@ export const PROJECTS = [
       <>빠르게 칠 때 <code>{'<audio>'}</code> 태그로는 소리가 밀리던 문제를 <code>AudioBuffer</code>에 효과음을 미리 디코딩해 키 입력마다 새로 재생하는 방식으로 해결</>,
       <>정확도·타수 계산을 순수 함수로 분리하고 겹받침·쌍자음·0으로 나누기 케이스를 포함한 Jest 테스트를 작성해 <b>계산 모듈 라인 커버리지 100% 달성</b></>,
       <>타이머가 100ms마다 갱신될 때 전체 문장의 자모 분리도 매번 다시 실행되어 <code>useMemo</code>로 입력이나 문장이 바뀔 때만 계산하도록 변경</>,
-      '기능마다 이슈를 하나씩 만들고 PR과 연결해 작업 단위와 변경 이력을 함께 관리',
+      <><code>{'<audio>'}</code>로는 빠르게 칠 때 소리가 밀려 효과음을 <code>AudioBuffer</code>에 미리 디코딩해 키마다 새로 재생하고, autoplay 정책으로 빠지던 첫 키 소리는 <code>AudioContext</code>를 resume한 뒤 재생하도록 수정</>,
     ],
     links: [
       { label: 'GitHub ↗', href: 'https://github.com/eeheueklf/typinggame' },

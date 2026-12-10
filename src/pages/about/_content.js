@@ -39,7 +39,7 @@ export const PROJECTS = [
       <>Vercel 무료 한도 초과로 서비스가 멈추자 Observability로 정적 이미지 요청이 원인임을 확인하고, 이미지를 Cloudflare R2·CDN으로 옮겨 Edge Request를 <b>월 300만 건에서 약 39만 건으로 87% 줄여</b> 무료 플랜으로 운영<Ref href="https://eeheueklf.github.io/blog/vercel-next-image" /></>,
       <>게임 속 달성 기록 인증의 신청·승인 흐름을 구축해 <b>5월부터 누적 493건을 처리</b>하고, Supabase RLS로 신청은 본인 기록만, 승인·반려는 관리자만 할 수 있도록 권한 분리</>,
       '스킬트리 저장 요청에 1500ms debounce를 적용해 연속 입력을 한 번의 저장으로 묶고, 저장 대기 중 페이지를 떠날 때는 keepalive 요청으로 마지막 변경 사항을 전송해 유실을 방지',
-      '즐겨찾기 → 최근 방문 → 주력 직업별 기본값 순으로 슬롯을 채우는 Quick Access 패널을 홈에 구현해 첫 방문 유저도 빈 칸 없이 계산기를 바로 열 수 있도록 구성',
+      '홈에 즐겨찾기 → 최근 방문 → 주력 직업별 기본값 순으로 슬롯을 채우는 Quick Access 패널을 만들어, 내비게이션 없이 자기 직업의 계산기로 바로 이동하도록 구현',
     ],
     links: [
       { label: 'GitHub ↗', href: 'https://github.com/eeheueklf/ddingtown-showcase' },

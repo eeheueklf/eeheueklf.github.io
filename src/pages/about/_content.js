@@ -131,7 +131,7 @@ export const AI_AUTOMATION = [
     items: [
       '할 일·일기 데이터를 JSON 파일로 관리해 Claude Code에 "MARS에 넣어 줘"라고만 해도 할 일이 옮겨지도록 설계',
       <>Claude Code 대화 기록에서 사람이 보낸 글만 골라 작업 구간으로 묶고 로컬 <code>claude -p</code>로 이름을 붙여 플래너 시간 블록으로 제안, 날짜별 토큰 사용량은 달력에 표시</>,
-      '매일 직접 쓰며 불편한 점을 고쳐 4개월간 13회 배포',
+      '매일 직접 쓰며 불편한 점을 고쳐 4개월간 v1.16.0까지 배포',
     ],
     links: [
       { label: 'GitHub ↗', href: 'https://github.com/eeheueklf/MARS-release' },

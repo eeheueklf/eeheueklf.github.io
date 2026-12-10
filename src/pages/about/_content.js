@@ -36,10 +36,10 @@ export const PROJECTS = [
     items: [
       <>연립방정식 해를 내림·보정하던 휴리스틱에 2개 단위 제작·재료 공유 규칙을 예외 처리로 추가하면서 보유 재료를 넘는 조합까지 추천하게 되어, 규칙을 제약 조건으로 둔 정수계획법(ILP) 모델로 교체. <b>완전탐색 대비 최적값 일치율을 11.2%에서 100%로 개선</b>(무작위 입력 1,000건)</>,
       'Jest 회귀 테스트(무작위 입력 500건)로 ILP 최적값이 완전탐색과 같은지, 해가 모든 제약 조건을 만족하는지 확인하고 PR마다 CI에서 자동 실행',
-      <>Vercel 무료 한도 초과로 서비스가 멈추자 Observability로 정적 이미지 요청이 원인임을 확인하고, 이미지를 Cloudflare R2·CDN으로 옮겨 Edge Request를 <b>월 300만 건에서 약 39만 건으로 87% 줄여</b> 무료 플랜으로 운영<Ref href="https://eeheueklf.github.io/blog/vercel-next-image" /></>,
-      <>게임 속 달성 기록 인증의 신청·승인 흐름을 구축해 <b>5월부터 누적 493건을 처리</b>하고, Supabase RLS로 신청은 본인 기록만, 승인·반려는 관리자만 할 수 있도록 권한 분리</>,
-      '스킬트리 저장 요청에 1500ms debounce를 적용해 연속 입력을 한 번의 저장으로 묶고, 저장 대기 중 페이지를 떠날 때는 keepalive 요청으로 마지막 변경 사항을 전송해 유실을 방지',
-      '홈에 즐겨찾기 → 최근 방문 → 주력 직업별 기본값 순으로 슬롯을 채우는 Quick Access 패널을 만들어, 내비게이션 없이 자기 직업의 계산기로 바로 이동하도록 구현',
+      <>Vercel 무료 한도 초과로 서비스가 멈추자 Observability로 정적 이미지 요청이 원인임을 확인한 뒤 이미지를 Cloudflare R2·CDN으로 옮겨 Edge Request를 <b>월 300만 건에서 약 39만 건으로 87% 줄이고</b> 무료 플랜으로 운영<Ref href="https://eeheueklf.github.io/blog/vercel-next-image" /></>,
+      <>게임 속 달성 기록 인증의 신청·승인 흐름을 구축해 Supabase RLS로 신청은 본인 기록만, 승인·반려는 관리자만 할 수 있게 권한을 나누고 <b>5월부터 누적 493건 처리</b></>,
+      '스킬트리 저장 요청에 1500ms debounce를 적용해 연속 입력을 한 번의 저장으로 묶고 저장 대기 중 페이지를 떠날 때는 keepalive 요청으로 마지막 변경 사항을 전송해 유실 방지',
+      '홈의 Quick Access 패널은 즐겨찾기 → 최근 방문 → 주력 직업별 기본값 순으로 슬롯을 채워 내비게이션 없이 자기 직업의 계산기로 바로 이동하도록 구현',
     ],
     links: [
       { label: 'GitHub ↗', href: 'https://github.com/eeheueklf/ddingtown-showcase' },

@@ -62,7 +62,26 @@ function Tech({ items }) {
   return <span className={styles.tech}>{items.join(', ')}</span>;
 }
 
-// 주제 절: "제목 | 쓴 기술" → 그림 · 굵은 글머리와 문단 · 코드
+// 글머리 아래 표: 첫 줄은 열 제목, 각 줄의 첫 칸은 행 제목
+function PointTable({ table }) {
+  return (
+    <table className={styles.pointTable}>
+      <thead>
+        <tr>{table.head.map((h, i) => <th key={i} scope="col">{h}</th>)}</tr>
+      </thead>
+      <tbody>
+        {table.rows.map(([label, ...cells], i) => (
+          <tr key={i}>
+            <th scope="row">{label}</th>
+            {cells.map((cell, j) => <td key={j}>{cell}</td>)}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+// 주제 절: "제목 | 쓴 기술" → 그림 · 굵은 글머리와 (표,) 문단 · 코드
 function Topic({ topic }) {
   const { withBaseUrl } = useBaseUrlUtils();
   return (
@@ -85,6 +104,7 @@ function Topic({ topic }) {
         return (
           <div key={i} className={styles.point}>
             <h4 className={styles.pointHead}>{c.head}</h4>
+            {c.table && <PointTable table={c.table} />}
             <p>{c.body}</p>
           </div>
         );

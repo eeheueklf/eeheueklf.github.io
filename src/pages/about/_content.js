@@ -54,9 +54,9 @@ export const PROJECTS = [
     stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Supabase', 'NextAuth', 'TanStack Query'],
     desc: '노션 템플릿을 공유하고 카테고리별로 찾아보는 서비스입니다.',
     items: [
-      <>High 우선순위로 preload되어 LCP 이미지 로딩을 늦추던 폰트 3개(884KB)를 시스템 폰트·SVG 로고로 교체, <b>LCP를 모바일 6.6s에서 1.7s, 데스크톱 1.2s에서 0.4s까지 단축</b><Ref href="https://eeheueklf.github.io/docs/dev/noiton-lcp" /></>,
-      <>검색엔진이 카테고리 페이지를 개별 인식하도록 <code>?category=</code> 쿼리스트링을 <code>/templates/a/b/c</code> 다단계 경로로 전환하고 서버 컴포넌트가 경로를 읽어 목록·브레드크럼을 HTML로 렌더링</>,
-      '카드마다 보내던 좋아요 조회 요청을 id 목록 1회 조회로 통합하고 토글에 TanStack Query 낙관적 업데이트를 적용해 즉시 반영·실패 시 롤백',
+      <>preload된 폰트 3개(884KB)가 높은 우선순위로 LCP 이미지 로딩을 늦춰 시스템 폰트와 SVG 로고로 교체. <b>LCP를 모바일 6.6s → 1.7s, 데스크톱 1.2s → 0.4s로 단축</b><Ref href="https://eeheueklf.github.io/docs/dev/noiton-lcp" /></>,
+      <>카테고리 페이지가 검색엔진에 개별 페이지로 색인되도록 <code>?category=</code> 쿼리스트링을 <code>/templates/a/b/c</code> 다단계 경로로 전환하고 목록과 브레드크럼은 서버 컴포넌트로 렌더링해 초기 HTML에 포함</>,
+      '카드마다 보내던 좋아요 조회 요청을 id 목록 1회 조회로 통합하고 좋아요 토글은 TanStack Query 낙관적 업데이트로 클릭 즉시 반영한 뒤 실패하면 롤백',
     ],
     links: [
       { label: 'GitHub ↗', href: 'https://github.com/eeheueklf/noiton' },

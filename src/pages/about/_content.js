@@ -129,7 +129,7 @@ export const AI_AUTOMATION = [
     stack: ['Electron', 'React', 'TypeScript', 'electron-updater'],
     items: [
       <>Claude Code 대화 기록에서 사람이 보낸 글만 골라 작업 구간으로 묶고 로컬 <code>claude -p</code>로 이름을 붙여 플래너 시간 블록으로 제안, 날짜별 토큰 사용량은 달력에 표시</>,
-      '매일 직접 쓰며 불편한 점을 고쳐 4개월간 v1.16.0까지 배포',
+      '매일 직접 쓰며 불편한 점을 고쳐 4개월간 꾸준히 배포',
     ],
     links: [
       { label: 'GitHub ↗', href: 'https://github.com/eeheueklf/MARS' },

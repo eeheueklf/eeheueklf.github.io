@@ -26,7 +26,14 @@ function firstLine(body) {
     .trim();
 }
 
-// MARS GitHub 릴리스: 이름이 버전 숫자뿐이라 v{버전} 뒤에 본문 첫 줄을 붙인다
+// MARS 릴리스 제목: v{버전} 뒤에 설명을 붙인다. 설명은 릴리스 이름에서 버전을 뗀 나머지, 없으면 본문 첫 줄
+function marsTitle({ tag_name, name, body }) {
+  const version = tag_name.replace(/^v/i, '');
+  const named = (name ?? '').trim().replace(/^v/i, '');
+  const rest = named.startsWith(version) ? named.slice(version.length).trim() : named;
+  return [`v${version}`, rest || firstLine(body)].filter(Boolean).join(' ');
+}
+
 const fetchMars = () =>
   getJson('https://api.github.com/repos/eeheueklf/MARS/releases').then(data =>
     data.filter(r => !r.draft && !r.prerelease && r.published_at).map(r => ({
@@ -34,7 +41,7 @@ const fetchMars = () =>
       project: 'MARS',
       type: 'update',
       date: toKstDate(r.published_at),
-      title: [`v${(r.name || r.tag_name).replace(/^v/i, '')}`, firstLine(r.body)].filter(Boolean).join(' '),
+      title: marsTitle(r),
       href: r.html_url,
     })));
 

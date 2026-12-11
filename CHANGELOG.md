@@ -2,3 +2,9 @@
 
 버전마다 `## v버전 한 줄 요약` 을 적는다. 이 제목이 GitHub 릴리스의 제목이 되고, 요약과 그 아래 줄들이 설명이 된다.
 쓰는 법과 릴리스 시점은 [RELEASING.md](RELEASING.md).
+
+## v1.0.0 About 프로젝트 업데이트에 MARS 릴리스
+
+- About 의 Project update 카드에 MARS 릴리스를 함께 보여 줌
+- MARS 릴리스는 태그 버전과 릴리스 설명 한 줄로 표시
+- MARS 배포 문장 변경

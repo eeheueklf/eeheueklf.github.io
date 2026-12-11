@@ -109,7 +109,11 @@ function Topic({ topic }) {
           </div>
         );
       })}
-      {topic.ref && <p className={styles.topicRef}><ExtLink href={topic.ref}>관련 글 ↗</ExtLink></p>}
+      {topic.refs && (
+        <p className={styles.topicRef}>
+          {topic.refs.map((r, i) => <span key={r.href}>{i > 0 && ' · '}<ExtLink href={r.href}>{r.label}</ExtLink></span>)}
+        </p>
+      )}
     </section>
   );
 }

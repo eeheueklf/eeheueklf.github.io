@@ -1,29 +1,84 @@
 // 업데이트 카드와 GitHub 잔디. 겉모습은 styles 로 받은 클래스가 정한다.
 import { useEffect, useState } from 'react';
 
+import { ExtLink } from './_Shell';
+
 const TYPE_LABEL = { notice: '공지', update: '업데이트' };
+const UPDATE_COUNT = 3;
+
+const getJson = url => fetch(url).then(r => (r.ok ? r.json() : Promise.reject(new Error(r.status))));
+
+// 띵타운 공지: { id, type, date(YYYY-MM-DD), title }
+const fetchDdingtown = () =>
+  getJson('https://ddingtown.vercel.app/api/notices').then(data =>
+    data.map(n => ({ id: `ddingtown-${n.id}`, project: '띵타운', type: n.type, date: n.date, title: n.title })));
+
+// 릴리스 시각(UTC)을 띵타운 date 와 같은 한국 날짜 YYYY-MM-DD 로 바꾼다
+const toKstDate = iso => new Date(Date.parse(iso) + 9 * 3600 * 1000).toISOString().slice(0, 10);
+
+// 릴리스 본문의 첫 줄에서 마크다운 기호를 뗀다
+function firstLine(body) {
+  const line = (body ?? '').split('\n').map(l => l.trim()).find(Boolean) ?? '';
+  return line
+    .replace(/^(#{1,6}|[-*+>]|\d+\.)\s+/, '')
+    .replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/[*_`~]/g, '')
+    .trim();
+}
+
+// MARS 릴리스 제목: v{버전} 뒤에 설명을 붙인다. 설명은 릴리스 이름에서 버전을 뗀 나머지, 없으면 본문 첫 줄
+function marsTitle({ tag_name, name, body }) {
+  const version = tag_name.replace(/^v/i, '');
+  const named = (name ?? '').trim().replace(/^v/i, '');
+  const rest = named.startsWith(version) ? named.slice(version.length).trim() : named;
+  return [`v${version}`, rest || firstLine(body)].filter(Boolean).join(' ');
+}
+
+const fetchMars = () =>
+  getJson('https://api.github.com/repos/eeheueklf/MARS/releases').then(data =>
+    data.filter(r => !r.draft && !r.prerelease && r.published_at).map(r => ({
+      id: `mars-${r.id}`,
+      project: 'MARS',
+      type: 'update',
+      date: toKstDate(r.published_at),
+      title: marsTitle(r),
+      href: r.html_url,
+    })));
+
+// 프로젝트별 목록을 날짜 내림차순으로 합쳐 최신 3개를 고르고, 거기서 빠진 프로젝트는 최신 1개를 더한다
+function pickUpdates(lists) {
+  const byDate = (a, b) => b.date.localeCompare(a.date);
+  const sorted = lists.map(list => [...list].sort(byDate));
+  const picked = sorted.flat().sort(byDate).slice(0, UPDATE_COUNT);
+  for (const [latest] of sorted) {
+    if (latest && !picked.some(u => u.project === latest.project)) picked.push(latest);
+  }
+  return picked.sort(byDate);
+}
 
 export function ProjectUpdateCard({ styles }) {
-  const [notices, setNotices] = useState([]);
+  const [updates, setUpdates] = useState(null); // null = 불러오는 중
   useEffect(() => {
-    fetch('https://ddingtown.vercel.app/api/notices')
-      .then(r => r.json())
-      .then(data => setNotices(data.slice(0, 3)))
-      .catch(() => {});
+    // 한쪽 요청이 실패해도 다른 쪽은 보여 준다
+    Promise.allSettled([fetchDdingtown(), fetchMars()]).then(results =>
+      setUpdates(pickUpdates(results.map(r => (r.status === 'fulfilled' ? r.value : [])))));
   }, []);
   return (
     <div className={styles.infoCard}>
       <span className={styles.infoCardTitle}>Project update</span>
-      {notices.length === 0 ? (
-        <span className={styles.updateLoading}>불러오는 중...</span>
+      {!updates?.length ? (
+        <span className={styles.updateLoading}>{updates ? '업데이트를 불러오지 못했습니다' : '불러오는 중...'}</span>
       ) : (
-        notices.map(n => (
-          <div key={n.id} className={styles.updateItem}>
+        updates.map(u => (
+          <div key={u.id} className={styles.updateItem}>
             <div className={styles.updateMeta}>
-              <span className={styles.updateType}>{TYPE_LABEL[n.type] ?? n.type}</span>
-              <span className={styles.updateDate}>{n.date}</span>
+              <span className={styles.updateProject}>{u.project}</span>
+              <span className={styles.updateType}>{TYPE_LABEL[u.type] ?? u.type}</span>
+              <span className={styles.updateDate}>{u.date}</span>
             </div>
-            <span className={styles.updateTitle}>{n.title}</span>
+            {u.href
+              ? <ExtLink href={u.href} className={styles.updateTitle}>{u.title}</ExtLink>
+              : <span className={styles.updateTitle}>{u.title}</span>}
           </div>
         ))
       )}

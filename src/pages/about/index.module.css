@@ -149,6 +149,10 @@
   flex: none;
   gap: 1.5mm;
 }
+.updateProject {
+  font-weight: 600;
+  color: var(--head);
+}
 .updateTitle {
   color: var(--tx);
 }

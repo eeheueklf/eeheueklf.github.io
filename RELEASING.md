@@ -30,7 +30,7 @@
 
 1. `dev` 로 가는 PR 하나로 릴리스를 준비한다. 담는 것은 둘뿐이다.
    - `package.json` 의 버전 (`npm version 1.1.0 --no-git-tag-version`)
-   - `CHANGELOG.md` 맨 위에 그 버전 항목
+   - `CHANGELOG.md` 의 `## 다음 릴리스` 칸 바로 아래에 그 버전 항목. 칸에 모아 둔 줄은 이 항목으로 옮기고 칸은 비워 둔다.
 2. `dev` → `main` 릴리스 PR 을 만든다. 제목은 `v1.1.0 한 줄 요약`.
    **병합 커밋으로** 병합한다 (Create a merge commit). 스쿼시하면 `dev` 와 `main` 이 갈라져 다음 릴리스 PR 이 충돌한다.
 3. 병합하면 배포 워크플로가 알아서 낸다: 검사 → 빌드 → 배포 → GitHub 릴리스 `v1.1.0` 생성 (제목·설명은 CHANGELOG 에서).

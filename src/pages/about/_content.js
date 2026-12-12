@@ -157,6 +157,8 @@ export const PORTFOLIO = [
     projectId: 'ddingtown',
     kind: '개인 프로젝트',
     page: 5,
+    // 프로젝트 제목 바로 아래, 칸 폭에 꽉 차게 놓는 대표 화면
+    screens: { src: '/img/resume/ddingtown-screens.webp', width: 2000, height: 607, alt: '띵타운 화면: 홈, 회석액 계산기, 각인석 시세' },
     topics: [
       {
         id: 'case-01',

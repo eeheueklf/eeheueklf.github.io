@@ -14,7 +14,7 @@ import styles from './styles.module.css';
 
 export default function DocItemLayout({children}: Props): JSX.Element {
   const homeHref = useBaseUrl('/');
-  const iconSrc = useBaseUrl('/img/logo.png');
+  const iconSrc = useBaseUrl('/img/logo.webp');
   const blogHref = useBaseUrl('/blog');
   const docsHref = useBaseUrl('/docs');
   const resumeHref = useBaseUrl('/about');

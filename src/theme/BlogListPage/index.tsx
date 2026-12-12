@@ -33,7 +33,7 @@ type SvgState = {
 function BlogListPageContent(props: Props): JSX.Element {
   const {metadata, items} = props;
   const homeHref = useBaseUrl('/');
-  const iconSrc = useBaseUrl('/img/logo.png');
+  const iconSrc = useBaseUrl('/img/logo.webp');
   const blogHref = useBaseUrl('/blog');
   const docsHref = useBaseUrl('/docs');
   const resumeHref = useBaseUrl('/about');

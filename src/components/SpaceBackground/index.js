@@ -132,7 +132,7 @@ export default function SpaceBackground() {
     };
 
     const bg = new Image();
-    bg.src = '/img/wallpaper.jpg';
+    bg.src = '/img/wallpaper.webp';
     bgImgRef.current = bg;
 
     charImgsRef.current = IMAGE_SRCS.map(src => {

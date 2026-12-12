@@ -7,6 +7,15 @@ const BLOG_DIR = path.join(__dirname, '../content/blog');
 
 const DATA_DIR = path.join(__dirname, '../src/data');
 
+// Docusaurus 규칙: 문서 slug 가 '/' 로 시작하지 않으면 그 문서가 있는 폴더 기준 상대 경로다.
+// 블로그 slug 는 언제나 블로그 루트 기준이다.
+function resolveSlug(baseRoute, relativePath, slug) {
+  if (slug.startsWith('/')) return slug.slice(1);
+  if (baseRoute !== 'docs') return slug;
+  const folder = path.posix.dirname(relativePath);
+  return folder === '.' ? slug : `${folder}/${slug}`;
+}
+
 function getItems(dir, baseRoute) {
   const fileList = [];
 
@@ -22,7 +31,10 @@ function getItems(dir, baseRoute) {
       } else if (file.endsWith('.md') || file.endsWith('.mdx')) {
         const content = fs.readFileSync(filePath, 'utf8');
         const { data } = matter(content);
-        
+
+        // 초안·비공개 글은 페이지가 없거나 숨겨져 있으니 목록에서 뺀다.
+        if (data.draft || data.unlisted) return;
+
         const fileName = file.replace(/\.(md|mdx)$/, '');
         const dateMatchLong = fileName.match(/^(\d{4}-\d{2}-\d{2})$/);
         const dateMatchShort = fileName.match(/^(\d{2})(\d{2})(\d{2})$/);
@@ -40,8 +52,7 @@ function getItems(dir, baseRoute) {
           .replace(/\\/g, '/');
 
         if (data.slug) {
-          const slug = data.slug.startsWith('/') ? data.slug.slice(1) : data.slug;
-          relativePath = slug;
+          relativePath = resolveSlug(baseRoute, relativePath, String(data.slug));
         }
 
         const formattedDate = new Date(finalDate).toISOString().split('T')[0];
@@ -50,6 +61,8 @@ function getItems(dir, baseRoute) {
           title: finalTitle,
           date: formattedDate,
           path: `/${baseRoute}/${relativePath}`,
+          // 홈 목록에 한 줄 설명으로 보인다. frontmatter 에 없으면 생략.
+          ...(data.description ? { description: String(data.description) } : {}),
         });
       }
     });
@@ -104,4 +117,6 @@ function generate() {
   fs.writeFileSync(path.join(DATA_DIR, 'doc-tags.json'), JSON.stringify(docMeta, null, 2));
 }
 
-generate();
+if (require.main === module) generate();
+
+module.exports = { getItems };

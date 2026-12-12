@@ -90,6 +90,8 @@ function generateDocMeta(dir) {
           .replace(/\\/g, '/');
         metaMap[docId] = {
           tags: data.tags ?? [],
+          // /docs 목록에 한 줄 설명으로 보인다. frontmatter 에 없으면 생략.
+          ...(data.description ? { description: String(data.description) } : {}),
           date: data.date ? new Date(data.date).toISOString().split('T')[0] : null,
         };
       }

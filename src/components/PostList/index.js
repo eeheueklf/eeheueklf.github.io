@@ -7,14 +7,14 @@ function formatDate(date) {
   return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}`;
 }
 
-// 홈의 최근 글 목록 한 묶음. items: [{ title, date, path, description? }]
+// 글 목록 한 묶음 (홈, /blog, /docs). items: [{ title, date, path, description? }]
 export default function PostList({ items }) {
   return (
     <ul className={styles.list}>
       {items.map(item => (
         <li key={item.path}>
           <Link to={item.path} className={styles.row}>
-            <time className={styles.date} dateTime={item.date}>{formatDate(item.date)}</time>
+            <time className={styles.date} dateTime={item.date}>{item.date ? formatDate(item.date) : ''}</time>
             <span className={styles.body}>
               <span className={styles.title}>{item.title}</span>
               {item.description && <span className={styles.desc}>{item.description}</span>}

@@ -1,0 +1,51 @@
+/* 홈의 최근 글 목록(src/pages/index.module.css .recent*)과 같은 모양 */
+
+.page {
+  min-height: 100vh;
+  background: var(--background-color);
+  color: #2b2f36;
+  word-break: keep-all;
+}
+
+main.inner {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 88px 16px 96px;
+  background: transparent;
+}
+
+.section {
+  margin-top: 56px;
+}
+
+.label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  margin: 0;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #2b2f36;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8a909a;
+}
+
+.aside {
+  font-family: 'Pretendard', -apple-system, sans-serif;
+  font-size: 13px;
+  color: #8a909a;
+  text-decoration: none;
+  text-transform: none;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+a.aside:hover {
+  color: #5d4e8a;
+  text-decoration: none;
+}

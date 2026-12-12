@@ -3,6 +3,8 @@ import Layout from '@theme/Layout';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import RecentLogs from '@site/src/components/RecentLogs';
+import RecentDocs from '@site/src/components/RecentDocs';
 import styles from './index.module.css';
 
 // ── Icons ─────────────────────────────────────────────────────────────────────
@@ -179,11 +181,10 @@ export default function Home() {
   const nebulaRef = useRef([]);
   const trailRef = useRef([]);
   const pressStartRef = useRef(null);
-
-  useEffect(() => {
-    document.documentElement.dataset.bg = 'space';
-    return () => { delete document.documentElement.dataset.bg; };
-  }, []);
+  const heroRef = useRef(null);
+  // 히어로가 화면에서 사라지면 캔버스 루프를 멈추고, 돌아오면 다시 돌린다.
+  const pausedRef = useRef(false);
+  const resumeRef = useRef(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -203,7 +204,7 @@ export default function Home() {
     };
 
     const bg = new Image();
-    bg.src = '/img/wallpaper.jpg';
+    bg.src = '/img/wallpaper.webp';
     bgImgRef.current = bg;
 
     charImgsRef.current = IMAGE_SRCS.map(src => {
@@ -622,15 +623,68 @@ export default function Home() {
 
       });
 
-      rafRef.current = requestAnimationFrame(tick);
+      rafRef.current = pausedRef.current ? null : requestAnimationFrame(tick);
+    };
+
+    resumeRef.current = () => {
+      if (rafRef.current == null) tick();
     };
 
     tick();
 
     return () => {
       _snapshot = { entities: entitiesRef.current, nebula: nebulaRef.current };
+      resumeRef.current = null;
       cancelAnimationFrame(rafRef.current);
       window.removeEventListener('resize', resize);
+    };
+  }, []);
+
+  // 스크롤하면 히어로가 흐려지며 사라지고, 아래 목록이 올라온다.
+  // 다 사라지면 캔버스 루프를 멈춘다. 움직임 줄이기 설정이면 흐려지지 않고 목록이 그대로 덮는다.
+  useEffect(() => {
+    const hero = heroRef.current;
+    const root = document.documentElement;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let frame = null;
+
+    const update = () => {
+      frame = null;
+      const vh = window.innerHeight || 1;
+      const end = reduceMotion.matches ? vh : vh * 0.85;
+      const progress = Math.min(1, Math.max(0, window.scrollY / end));
+      const fade = reduceMotion.matches ? 0 : progress;
+
+      hero.style.setProperty('--hero-fade', fade);
+      hero.toggleAttribute('data-fading', fade > 0);
+
+      const gone = progress >= 1;
+      hero.style.visibility = gone ? 'hidden' : '';
+      if (gone !== pausedRef.current) {
+        pausedRef.current = gone;
+        if (!gone && resumeRef.current) resumeRef.current();
+      }
+
+      if (progress < 0.5) root.dataset.bg = 'space';
+      else delete root.dataset.bg;
+    };
+
+    const schedule = () => {
+      if (frame == null) frame = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    reduceMotion.addEventListener('change', schedule);
+
+    return () => {
+      if (frame != null) cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      reduceMotion.removeEventListener('change', schedule);
+      pausedRef.current = false;
+      delete root.dataset.bg;
     };
   }, []);
 
@@ -725,14 +779,14 @@ export default function Home() {
   };
 
   const homeHref = useBaseUrl('/');
-  const iconSrc = useBaseUrl('/img/logo.png');
+  const iconSrc = useBaseUrl('/img/logo.webp');
   const blogHref = useBaseUrl('/blog');
   const docsHref = useBaseUrl('/docs');
   const resumeHref = useBaseUrl('/about');
 
   return (
     <Layout description="프론트엔드 개발블로그">
-      <div className={styles.root}>
+      <div ref={heroRef} className={styles.root}>
         <nav className={styles.topNav}>
           <Link href={homeHref} className={styles.topNavLogo}>
             <img src={iconSrc} alt="히리로그" className={styles.topNavLogoImg} />
@@ -755,6 +809,28 @@ export default function Home() {
           <h1 className={styles.title}>{siteConfig.title}</h1>
           <DiscordStatus />
         </div>
+      </div>
+      <div className={styles.heroSpacer} aria-hidden="true" />
+      <div className={styles.recent}>
+        <main className={styles.recentInner}>
+          <section className={styles.recentSection}>
+            <h2 className={styles.recentLabel}>
+              <span>Recent log</span>
+              <Link to="/blog" className={styles.recentMore}>전체 보기 →</Link>
+            </h2>
+            <RecentLogs />
+          </section>
+          <section className={styles.recentSection}>
+            <h2 className={styles.recentLabel}>
+              <span>Recent docs</span>
+              <Link to="/docs" className={styles.recentMore}>전체 보기 →</Link>
+            </h2>
+            <RecentDocs />
+          </section>
+          <p className={styles.recentAbout}>
+            화면 너머의 구조를 설계합니다. 더 알고 싶다면 <Link to="/about">about</Link>에서.
+          </p>
+        </main>
       </div>
     </Layout>
   );

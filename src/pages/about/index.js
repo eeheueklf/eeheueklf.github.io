@@ -109,13 +109,18 @@ function Topic({ topic }) {
           </div>
         );
       })}
-      {topic.ref && <p className={styles.topicRef}><ExtLink href={topic.ref}>관련 글 ↗</ExtLink></p>}
+      {topic.refs && (
+        <p className={styles.topicRef}>
+          {topic.refs.map((r, i) => <span key={r.href}>{i > 0 && ' · '}<ExtLink href={r.href}>{r.label}</ExtLink></span>)}
+        </p>
+      )}
     </section>
   );
 }
 
 // 포트폴리오: 목차 → 프로젝트(제목 → 메타 한 줄 → 소개 → 주제 절). 쪽은 흐르는 대로 나뉜다
 function Portfolio() {
+  const { withBaseUrl } = useBaseUrlUtils();
   const entries = PORTFOLIO.map(entry => ({ ...entry, project: PROJECTS.find(p => p.id === entry.projectId) }));
   return (
     <section className={styles.portfolio}>
@@ -132,7 +137,7 @@ function Portfolio() {
           </li>
         ))}
       </ol>
-      {entries.map(({ project, kind, topics }) => (
+      {entries.map(({ project, kind, screens, topics }) => (
         <article key={project.id} id={projectAnchor(project.id)} className={styles.pfProject}>
           <h2 className={styles.pfTitle}>{kind}: {project.name}</h2>
           <p className={styles.pfMeta}>
@@ -140,6 +145,9 @@ function Portfolio() {
             <span>{period(project)}</span>
             <Tech items={project.stack} />
           </p>
+          {screens && (
+            <img className={styles.pfScreens} src={withBaseUrl(screens.src)} alt={screens.alt} width={screens.width} height={screens.height} />
+          )}
           {(project.descLong ?? [project.desc]).map(text => <p key={text} className={styles.pfIntro}>{text}</p>)}
           {topics.map(t => <Topic key={t.id} topic={t} />)}
         </article>

@@ -96,6 +96,25 @@ const config = {
     ],
   ],
 
+  plugins: [
+    [
+      '@docusaurus/plugin-client-redirects',
+      {
+        // 옮기거나 합친 글의 옛 주소 (새 주소 -> 옛 주소들).
+        // 글은 blog-posts 저장소에 있어서 새 주소가 아직 없거나 옛 글이 아직 남아 있을 수 있다.
+        // createRedirects 는 실제로 있는 주소에만 불리고, 옛 주소에 글이 남아 있으면
+        // 플러그인이 경고만 내고 그 리다이렉트를 건너뛰므로 어느 쪽이든 빌드가 깨지지 않는다.
+        createRedirects(existingPath) {
+          const oldPaths = {
+            '/docs/programmers/retrospective': ['/blog/programmers'],
+            '/blog/blog-new-day': ['/blog/blog-docusaurus'],
+          };
+          return oldPaths[existingPath];
+        },
+      },
+    ],
+  ],
+
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({

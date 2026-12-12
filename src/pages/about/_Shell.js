@@ -22,7 +22,7 @@ export function ExtLink({ href, children, ...rest }) {
 
 // 사이트의 다른 페이지가 각자 그리는 상단 메뉴와 같은 것 (기본 내비게이션은 전역에서 숨겨져 있다)
 function SiteNav() {
-  const iconSrc = useBaseUrl('/img/logo.png');
+  const iconSrc = useBaseUrl('/img/logo.webp');
   return (
     <nav className={styles.topNav} aria-label="사이트 메뉴">
       <Link to="/" className={styles.topNavLogo}>

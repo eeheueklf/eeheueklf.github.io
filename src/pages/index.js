@@ -203,7 +203,7 @@ export default function Home() {
     };
 
     const bg = new Image();
-    bg.src = '/img/wallpaper.jpg';
+    bg.src = '/img/wallpaper.webp';
     bgImgRef.current = bg;
 
     charImgsRef.current = IMAGE_SRCS.map(src => {
@@ -725,7 +725,7 @@ export default function Home() {
   };
 
   const homeHref = useBaseUrl('/');
-  const iconSrc = useBaseUrl('/img/logo.png');
+  const iconSrc = useBaseUrl('/img/logo.webp');
   const blogHref = useBaseUrl('/blog');
   const docsHref = useBaseUrl('/docs');
   const resumeHref = useBaseUrl('/about');

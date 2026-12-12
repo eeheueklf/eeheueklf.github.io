@@ -163,7 +163,7 @@ export const PORTFOLIO = [
     topics: [
       {
         id: 'case-01',
-        title: '제작 계산기 최적해 보장: 실행 불가 계획 8.9% → 0%',
+        title: '제작 계산기 최적해 보장: 최적값 일치율 11.2% → 100%',
         tech: ['정수계획법(ILP)', 'javascript-lp-solver', 'Jest'],
         page: 5,
         refs: [{ label: '모델·벤치마크 코드 ↗', href: 'https://github.com/eeheueklf/ddingtown-showcase/tree/main/ilp' }],
@@ -236,7 +236,7 @@ export const PORTFOLIO = [
           {
             type: 'point',
             head: '결과',
-            body: <>Vercel 과금 요청을 <b>월 3,011,401건에서 392,196건으로 87% 줄였습니다.</b> 같은 기간 Amplitude 활성 사용자는 약 7,190명에서 약 6,220명으로 약 13.5% 줄었지만, 사용자 1명당 요청은 약 419건에서 약 63건으로 약 85% 줄어, 사용자 수가 줄어서가 아니라 1차 대응과 이미지 이전으로 요청이 줄었음을 확인했습니다. 7월에 Pro를 한 번 결제했고, 8월 대응 이후로는 무료 플랜으로 운영하고 있습니다.</>,
+            body: <>Vercel 과금 요청을 <b>월 3,011,401건에서 392,196건으로 87% 줄였습니다.</b> 1차 대응과 이미지를 Cloudflare R2·CDN으로 옮긴 효과로 요청이 줄었음을 확인했습니다. 7월에 Pro를 한 번 결제했고, 8월 대응 이후로는 무료 플랜으로 운영하고 있습니다.</>,
           },
         ],
       },
@@ -266,7 +266,7 @@ export const PORTFOLIO = [
           {
             type: 'point',
             head: '원인: 받아야 할 총량의 76%를 차지한 폰트',
-            body: <>리포트의 네트워크 요청을 다시 보니, <code>next/font/local</code>로 불러오던 폰트 3개(884KB)가 기본값 <code>preload: true</code> 때문에 High 우선순위로 먼저 받아지고 있었습니다. 배포 사이트 전체 전송량 1,165KB의 76%입니다. 반면 LCP 요소인 썸네일은 약 18KB에 Low 우선순위라, Lighthouse 모바일이 가정하는 약 1.5Mbps 네트워크에서는 폰트를 다 받을 때까지 뒤로 밀렸습니다. 썸네일의 <code>priority</code>를 바꿔도 대역폭을 폰트가 먼저 쓰고 있어 효과가 없었고, FCP는 1초대인데 LCP만 늦던 이유도 이것이었습니다.</>,
+            body: <>리포트의 네트워크 요청을 다시 보니, <code>next/font/local</code>로 불러오던 폰트 3개(884KB)가 기본값 <code>preload: true</code> 때문에 High 우선순위로 먼저 받아지고 있었습니다. LCP 전까지 받는 전송량 1,165KB의 76%입니다. 반면 LCP 요소인 썸네일은 약 18KB에 Low 우선순위라, Lighthouse 모바일이 가정하는 약 1.5Mbps 네트워크에서는 폰트를 다 받을 때까지 뒤로 밀렸습니다. 썸네일의 <code>priority</code>를 바꿔도 대역폭을 폰트가 먼저 쓰고 있어 효과가 없었고, FCP는 1초대인데 LCP만 늦던 이유도 이것이었습니다.</>,
           },
           {
             type: 'point',

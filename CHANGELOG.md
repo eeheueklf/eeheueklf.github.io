@@ -5,6 +5,12 @@
 
 ## 다음 릴리스
 
+## v1.2.0 About 띵타운·Noiton 상세 확정
+
+- 띵타운 제목 아래에 화면 이미지 3개 추가
+- 띵타운·Noiton 프로젝트 상세 문장 확정본 반영
+- About 문장 3곳 다듬기
+
 ## v1.1.0 옛 블로그 주소 연결, 이미지 webp
 
 - 옮기거나 합친 블로그 글의 옛 주소(`/blog/programmers`, `/blog/blog-docusaurus`)를 새 주소로 연결

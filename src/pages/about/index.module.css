@@ -480,6 +480,14 @@
   flex: 1 1 60mm;
   min-width: 0;
 }
+/* 대표 화면: 칸 폭에 꽉 차게. 그림 파일에 회색 바탕(둥근 모서리)이 있고 종이는 늘 흰색이라 틀을 두르지 않는다 */
+.pfScreens {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 5mm;
+  break-inside: avoid;
+}
 .pfIntro {
   margin-top: 4mm;
 }

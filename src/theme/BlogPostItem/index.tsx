@@ -28,7 +28,7 @@ export default function BlogPostItem({
 }: Props): JSX.Element {
   const containerClassName = useContainerClassName();
   const homeHref = useBaseUrl('/');
-  const iconSrc = useBaseUrl('/img/logo.png');
+  const iconSrc = useBaseUrl('/img/logo.webp');
   const blogHref = useBaseUrl('/blog');
   const docsHref = useBaseUrl('/docs');
   const resumeHref = useBaseUrl('/about');

@@ -229,8 +229,8 @@ export const PORTFOLIO = [
           {
             type: 'figures',
             images: [
-              { src: '/img/resume/ddingtown-edge-requests-before.png', width: 1183, height: 1004, caption: '이전 전 · Edge Requests 3,011,401건 (약 7월 19일 ~ 8월 18일 결제 주기)' },
-              { src: '/img/resume/ddingtown-edge-requests-after.png', width: 1337, height: 1029, caption: '이전 후 · CDN Requests 392,196건 (11월 7일 ~ 12월 7일 결제 주기). 그 사이 Vercel 화면에서 지표 이름이 바뀌었습니다.' },
+              { src: '/img/resume/ddingtown-edge-requests-before.webp', width: 1183, height: 1004, caption: '이전 전 · Edge Requests 3,011,401건 (약 7월 19일 ~ 8월 18일 결제 주기)' },
+              { src: '/img/resume/ddingtown-edge-requests-after.webp', width: 1337, height: 1029, caption: '이전 후 · CDN Requests 392,196건 (11월 7일 ~ 12월 7일 결제 주기). 그 사이 Vercel 화면에서 지표 이름이 바뀌었습니다.' },
             ],
           },
           {

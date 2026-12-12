@@ -11,9 +11,9 @@ const TECH_ICONS = {
   'TypeScript': 'https://lh8zlkkhlslw0zyz.public.blob.vercel-storage.com/skills/typescript-50YJFG5dzDLgPyvDvGxy6XZ6oMqjKi.png',
   'Redux': 'https://lh8zlkkhlslw0zyz.public.blob.vercel-storage.com/skills/Redux-OPRBQPUl3kg0BnNpys48ZbhxE3zWJO.png',
   'Figma': 'https://lh8zlkkhlslw0zyz.public.blob.vercel-storage.com/skills/figma-IiFO7yrdgnjBSjpxsCokIusUg6AoGO.png',
-  'TailwindCSS' : '/img/tailwind.png',
+  'TailwindCSS' : '/img/tailwind.webp',
   'Next.js': 'https://cdn.worldvectorlogo.com/logos/next-js.svg',
-  'Jest': '/img/jest.png',
+  'Jest': '/img/jest.webp',
   'Supabase': 'https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/supabase.svg',
   'Vercel': 'https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/vercel.svg',
 };

@@ -5,6 +5,9 @@
 
 ## 다음 릴리스
 
+## v1.1.0 옛 블로그 주소 연결, 이미지 webp
+
+- 옮기거나 합친 블로그 글의 옛 주소(`/blog/programmers`, `/blog/blog-docusaurus`)를 새 주소로 연결
 - 사이트 이미지(로고·배경 등) webp 변환
 
 ## v1.0.0 About 프로젝트 업데이트에 MARS 릴리스

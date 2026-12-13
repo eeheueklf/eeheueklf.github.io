@@ -11,7 +11,6 @@ import { useBlogPost } from '@docusaurus/theme-common/internal';
 import BlogPostItemContainer from '@theme/BlogPostItem/Container';
 import BlogPostItemHeader from '@theme/BlogPostItem/Header';
 import BlogPostItemContent from '@theme/BlogPostItem/Content';
-import BlogPostItemFooter from '@theme/BlogPostItem/Footer';
 import type { Props } from '@theme/BlogPostItem';
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
@@ -30,7 +29,6 @@ export default function BlogPostItem({
   const homeHref = useBaseUrl('/');
   const iconSrc = useBaseUrl('/img/logo.webp');
   const blogHref = useBaseUrl('/blog');
-  const docsHref = useBaseUrl('/docs');
   const resumeHref = useBaseUrl('/about');
 
   return (
@@ -41,7 +39,6 @@ export default function BlogPostItem({
         </Link>
         <span className={styles.topNavDivider} />
         <Link href={blogHref} className={styles.topNavLink}>log</Link>
-        <Link href={docsHref} className={styles.topNavLink}>docs</Link>
         <Link href={resumeHref} className={styles.topNavLink}>about</Link>
       </nav>
       <main>

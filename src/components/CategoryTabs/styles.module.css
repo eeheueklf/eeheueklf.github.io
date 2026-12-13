@@ -1,0 +1,35 @@
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin: -16px 0 40px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tab {
+  flex: none;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #f1f2f4;
+  font-size: 15px;
+  line-height: 1.4;
+  color: #5b616b;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.tab:hover {
+  background: #e6e7ea;
+  color: #2b2f36;
+  text-decoration: none;
+}
+
+.tab[aria-current='page'] {
+  background: #2b2f36;
+  color: #fcfcfc;
+}

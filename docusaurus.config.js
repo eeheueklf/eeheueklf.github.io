@@ -5,31 +5,6 @@
 // See: https://docusaurus.io/docs/api/docusaurus-config
 
 import { themes as prismThemes } from 'prism-react-renderer';
-const fs = require("fs");
-const path = require("path");
-
-function countDocs(dir) {
-  let count = 0;
-  function walk(folder) {
-    const files = fs.readdirSync(folder);
-    for (const file of files) {
-      const fullPath = path.join(folder, file);
-      const stat = fs.statSync(fullPath);
-      if (stat.isDirectory()) {
-        walk(fullPath);
-      } else if (file.endsWith('.md') || file.endsWith('.mdx')) {
-        count++;
-      }
-    }
-  }
-  walk(dir);
-  return count;
-}
-
-const docsCount = countDocs(path.join(__dirname, 'content/docs'));
-const blogCount = countDocs(path.join(__dirname, 'content/blog'));
-
-const totalCount = docsCount + blogCount;
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
@@ -64,20 +39,11 @@ const config = {
       'classic',
       /** @type {import('@docusaurus/preset-classic').Options} */
       ({
-        docs: {
-          path: 'content/docs',
-          sidebarPath: './sidebars.js',
-          routeBasePath: 'docs',
-        },
+        docs: false,
         blog: {
           path: 'content/blog',
           routeBasePath: 'blog',
           postsPerPage: 'ALL',
-          blogSidebarCount: 'ALL',
-          blogSidebarTitle: 'All Posts',
-          editUrl:
-            'https://github.com/eeheueklf/eeheueklf.github.io/tree/main/',
-
         },
         theme: {
           customCss: './src/css/custom.css',
@@ -104,11 +70,15 @@ const config = {
         // 글은 blog-posts 저장소에 있어서 새 주소가 아직 없거나 옛 글이 아직 남아 있을 수 있다.
         // createRedirects 는 실제로 있는 주소에만 불리고, 옛 주소에 글이 남아 있으면
         // 플러그인이 경고만 내고 그 리다이렉트를 건너뛰므로 어느 쪽이든 빌드가 깨지지 않는다.
+        // docs 는 log 로 합쳤다: /docs/<폴더>/<글> → /blog/<폴더>/<글>, 문서 목록 페이지들 → /blog.
         createRedirects(existingPath) {
           const oldPaths = {
             '/docs/programmers/retrospective': ['/blog/programmers'],
             '/blog/blog-new-day': ['/blog/blog-docusaurus'],
+            '/blog': ['/docs', '/docs/dev', '/docs/fe-roadmap', '/docs/framework', '/docs/js-deep-dive', '/docs/programmers'],
           };
+          const movedDoc = existingPath.match(/^\/blog(\/(?:dev|dev-log|fe-roadmap|framework|js-deep-dive|programmers)\/.+)$/);
+          if (movedDoc) return [`/docs${movedDoc[1]}`];
           return oldPaths[existingPath];
         },
       },
@@ -128,11 +98,6 @@ const config = {
         darkTheme: prismThemes.dracula,
       },
     }),
-  customFields: {
-    blogCount,
-    docsCount,
-    totalCount,
-  },
 };
 
 export default config;

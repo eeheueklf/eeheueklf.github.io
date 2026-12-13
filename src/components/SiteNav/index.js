@@ -5,12 +5,11 @@ import styles from './styles.module.css';
 
 const LINKS = [
   { key: 'blog', to: '/blog', label: 'log' },
-  { key: 'docs', to: '/docs', label: 'docs' },
   { key: 'about', to: '/about', label: 'about' },
 ];
 
 // 밝은 바탕 페이지의 상단 메뉴 (기본 내비게이션은 전역에서 숨겨져 있다).
-// current: 'blog' | 'docs' | 'about' — 지금 있는 메뉴를 진하게.
+// current: 'blog' | 'about' — 지금 있는 메뉴를 진하게.
 export default function SiteNav({ current }) {
   const iconSrc = useBaseUrl('/img/logo.webp');
   return (

@@ -33,10 +33,6 @@ main.inner {
   color: #5b616b;
 }
 
-.header + .section {
-  margin-top: 0;
-}
-
 @media (max-width: 520px) {
   main.inner {
     padding-top: 104px;
@@ -45,40 +41,4 @@ main.inner {
   .title {
     font-size: 30px;
   }
-}
-
-.section {
-  margin-top: 56px;
-}
-
-.label {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 16px;
-  margin: 0;
-  padding-bottom: 8px;
-  border-bottom: 1px solid #2b2f36;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 1.5;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #8a909a;
-}
-
-.aside {
-  font-family: 'Pretendard', -apple-system, sans-serif;
-  font-size: 13px;
-  color: #8a909a;
-  text-decoration: none;
-  text-transform: none;
-  letter-spacing: 0;
-  white-space: nowrap;
-}
-
-a.aside:hover {
-  color: #5d4e8a;
-  text-decoration: none;
 }

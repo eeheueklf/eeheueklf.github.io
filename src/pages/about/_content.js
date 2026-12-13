@@ -55,7 +55,7 @@ export const PROJECTS = [
     desc: '노션 템플릿을 공유하고 카테고리별로 찾아보는 서비스입니다.',
     descLong: ['노션 템플릿을 공유하고 카테고리별로 찾아보는 서비스입니다. 1인 프로젝트입니다.'],
     items: [
-      <>LCP 전 전송량의 76%(884KB)를 차지하던 preload 폰트 3개를 시스템 폰트와 SVG 로고로 교체해 <b>LCP를 모바일 6.6s → 1.7s, 데스크톱 1.2s → 0.4s로 단축</b><Ref href="https://eeheueklf.github.io/docs/dev/noiton-lcp" /></>,
+      <>LCP 전 전송량의 76%(884KB)를 차지하던 preload 폰트 3개를 시스템 폰트와 SVG 로고로 교체해 <b>LCP를 모바일 6.6s → 1.7s, 데스크톱 1.2s → 0.4s로 단축</b><Ref href="https://eeheueklf.github.io/blog/dev/noiton-lcp" /></>,
       <>카테고리 페이지가 검색엔진에 개별 페이지로 색인되도록 <code>?category=</code> 쿼리스트링을 <code>/templates/a/b/c</code> 다단계 경로로 전환하고 목록과 브레드크럼은 서버 컴포넌트로 렌더링해 초기 HTML에 포함</>,
       '카드마다 보내던 좋아요 조회 요청을 id 목록 1회 조회로 통합하고 좋아요 토글은 TanStack Query 낙관적 업데이트로 클릭 즉시 반영한 뒤 실패하면 롤백',
     ],
@@ -253,7 +253,7 @@ export const PORTFOLIO = [
         tech: ['Lighthouse', 'next/font'],
         page: 8,
         refs: [
-          { label: '관련 글 ↗', href: 'https://eeheueklf.github.io/docs/dev/noiton-lcp' },
+          { label: '관련 글 ↗', href: 'https://eeheueklf.github.io/blog/dev/noiton-lcp' },
           { label: '측정 기록 ↗', href: 'https://github.com/eeheueklf/noiton/blob/main/docs/perf/README.md' },
         ],
         content: [

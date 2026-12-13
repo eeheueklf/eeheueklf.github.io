@@ -27,6 +27,3 @@ yarn-error.log*
 
 # Private content
 /content
-src/data/recent-blogs.json
-src/data/recent-docs.json
-src/data/doc-tags.json

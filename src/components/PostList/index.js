@@ -23,7 +23,7 @@ function Thumb({ image }) {
   );
 }
 
-// 글 목록 한 묶음 (/blog, /docs). items: [{ title, date?, path, description?, image?, readingTime? }]
+// 글 목록 한 묶음 (/blog). items: [{ title, date?, path, description?, image?, readingTime? }]
 // image 는 이미 baseUrl 이 붙은 주소. featured 면 첫 글을 크게.
 export default function PostList({ items, featured = false }) {
   return (

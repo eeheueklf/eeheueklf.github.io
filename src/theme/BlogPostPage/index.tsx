@@ -9,30 +9,13 @@ import React, {type ReactNode} from 'react';
 import clsx from 'clsx';
 import {HtmlClassNameProvider, ThemeClassNames} from '@docusaurus/theme-common';
 import {BlogPostProvider, useBlogPost} from '@docusaurus/theme-common/internal';
-import BlogLayout from '@theme/BlogLayout';
 import Layout from '@theme/Layout';
 import BlogPostItem from '@theme/BlogPostItem';
-import BlogPostPaginator from '@theme/BlogPostPaginator';
-import BlogPostPageMetadata from '@theme/BlogPostPage/Metadata';
-import TOC from '@theme/TOC';
 import type {Props} from '@theme/BlogPostPage';
 import Unlisted from '@theme/Unlisted';
-import type {BlogSidebar} from '@docusaurus/plugin-content-blog';
 
-function BlogPostPageContent({
-  sidebar,
-  children,
-}: {
-  sidebar: BlogSidebar;
-  children: ReactNode;
-}): JSX.Element {
-  const {metadata, toc} = useBlogPost();
-  const {nextItem, prevItem, frontMatter, unlisted} = metadata;
-  const {
-    hide_table_of_contents: hideTableOfContents,
-    toc_min_heading_level: tocMinHeadingLevel,
-    toc_max_heading_level: tocMaxHeadingLevel,
-  } = frontMatter;
+function BlogPostPageContent({children}: {children: ReactNode}): JSX.Element {
+  const {unlisted} = useBlogPost().metadata;
   return (
     <Layout>
       {unlisted && <Unlisted />}
@@ -50,8 +33,7 @@ export default function BlogPostPage(props: Props): JSX.Element {
           ThemeClassNames.wrapper.blogPages,
           ThemeClassNames.page.blogPostPage,
         )}>
-        {/* <BlogPostPageMetadata /> */}
-        <BlogPostPageContent sidebar={props.sidebar}>
+        <BlogPostPageContent>
           <BlogPostContent />
         </BlogPostPageContent>
       </HtmlClassNameProvider>

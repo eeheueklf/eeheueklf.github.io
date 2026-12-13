@@ -109,7 +109,6 @@ function DiscordStatus() {
 
 const ROUTES = [
   { path: '/blog', label: 'log' },
-  { path: '/docs', label: 'docs' },
   { path: '/about', label: 'about' },
 ];
 
@@ -730,7 +729,6 @@ export default function Home() {
   const homeHref = useBaseUrl('/');
   const iconSrc = useBaseUrl('/img/logo.webp');
   const blogHref = useBaseUrl('/blog');
-  const docsHref = useBaseUrl('/docs');
   const resumeHref = useBaseUrl('/about');
 
   return (
@@ -742,7 +740,6 @@ export default function Home() {
           </Link>
           <span className={styles.topNavDivider} />
           <Link href={blogHref} className={styles.topNavLink}>log</Link>
-          <Link href={docsHref} className={styles.topNavLink}>docs</Link>
           <Link href={resumeHref} className={styles.topNavLink}>about</Link>
         </nav>
         <canvas

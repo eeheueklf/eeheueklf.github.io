@@ -7,7 +7,6 @@
 
 import React from 'react';
 import clsx from 'clsx';
-import Translate from '@docusaurus/Translate';
 import type {Props} from '@theme/Admonition/Type/Note';
 import AdmonitionLayout from '@theme/Admonition/Layout';
 import IconNote from '@theme/Admonition/Icon/Note';

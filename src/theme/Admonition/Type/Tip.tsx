@@ -7,10 +7,8 @@
 
 import React from 'react';
 import clsx from 'clsx';
-import Translate from '@docusaurus/Translate';
 import type {Props} from '@theme/Admonition/Type/Tip';
 import AdmonitionLayout from '@theme/Admonition/Layout';
-import IconTip from '@theme/Admonition/Icon/Tip';
 
 const infimaClassName = 'alert alert--success';
 

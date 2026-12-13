@@ -2,8 +2,8 @@
 
 .siteRoot {
   flex: 1;
-  padding-top: 84px; /* fixed 메뉴(위 24px + 높이 46px) 아래에서 본문이 시작 */
-  background: #e9ebee; /* 종이가 놓인 책상 색. index.module.css 의 .desk 와 같은 값 */
+  padding-top: 32px;
+  background: #e8e8e6; /* 종이가 놓인 책상 색. index.module.css 의 .desk 와 같은 값 */
   color-scheme: light;
 }
 

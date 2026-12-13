@@ -1,22 +1,3 @@
-/* ── 텍스트 요소 (각각 독립 fixed) ──────────────────── */
-
-.stardate {
-  position: fixed;
-  bottom: 44px;
-  left: 20px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  color: rgba(0, 0, 0, 0.4);
-  pointer-events: none;
-  user-select: none;
-  z-index: 9998;
-}
-
-:global(html[data-bg='space']) .stardate {
-  color: rgba(255, 255, 255, 0.45);
-}
-
 /* ── 스크롤 진행바 ───────────────────────────────────── */
 
 .progressBar {

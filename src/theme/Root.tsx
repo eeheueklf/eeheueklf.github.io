@@ -1,23 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useLocation } from '@docusaurus/router';
 import styles from './Root.module.css';
-
-function getStarDate(): string {
-  const now = new Date();
-  const doy = Math.floor(
-    (now.getTime() - new Date(now.getFullYear(), 0, 0).getTime()) / 86400000
-  );
-  return `STARDATE ${now.getFullYear()}.${String(doy).padStart(3, '0')}`;
-}
-
-
-function StarDate() {
-  const [label, setLabel] = useState('');
-  const { pathname } = useLocation();
-  useEffect(() => { setLabel(getStarDate()); }, []);
-  if (!label || pathname.replace(/\/$/, '') === '/about') return null;
-  return <div className={styles.stardate}>{label}</div>;
-}
 
 function ScrollProgress() {
   const [pct, setPct] = useState(0);
@@ -105,7 +87,6 @@ export default function Root({ children }: { children: React.ReactNode }) {
       <LoadingBar />
       <ScrollProgress />
 
-      <StarDate />
       <ClickRipple />
       <LinkPreview />
     </>

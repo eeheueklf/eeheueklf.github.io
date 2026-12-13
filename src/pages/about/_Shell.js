@@ -1,6 +1,5 @@
 import Layout from '@theme/Layout';
 import Head from '@docusaurus/Head';
-import SiteNav from '@site/src/components/SiteNav';
 
 import styles from './_shell.module.css';
 
@@ -19,7 +18,7 @@ export function ExtLink({ href, children, ...rest }) {
   );
 }
 
-// /about 의 틀: 사이트 레이아웃 + 상단 메뉴(fixed)
+// /about 의 틀: 사이트 레이아웃
 export default function Shell({ children }) {
   return (
     <Layout title="Portfolio" description="하유경 Portfolio">
@@ -27,7 +26,6 @@ export default function Shell({ children }) {
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
       </Head>
       <div className={styles.siteRoot}>
-        <SiteNav current="about" />
         {children}
       </div>
     </Layout>

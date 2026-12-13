@@ -10,7 +10,7 @@
   --gap: 8mm;
   page: portfolio;
   padding: 6mm 0 16mm;
-  background: #e9ebee;
+  background: #e8e8e6;
   color: var(--tx);
   font-family: 'Pretendard', 'Malgun Gothic', sans-serif;
   font-size: 10.5pt;
@@ -64,18 +64,32 @@
   font-size: 13px;
   line-height: 20px;
 }
+.back {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 12px;
+  color: #141414;
+  text-decoration: none;
+}
+.back:hover {
+  text-decoration: underline;
+}
 .printButton {
-  font: inherit;
-  font-weight: 600;
-  color: #fff;
-  background: #1c1e21;
-  border: 0;
-  border-radius: 6px;
-  padding: 6px 14px;
+  margin-left: auto;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: #141414;
+  background: #fff;
+  border: 1px solid #141414;
+  border-radius: 4px;
+  padding: 4px 12px;
   cursor: pointer;
 }
+.printButton:hover {
+  background: #ffff02;
+}
 .printButton:focus-visible {
-  outline: 2px solid #1c1e21;
+  outline: 2px solid #141414;
   outline-offset: 2px;
 }
 
@@ -86,9 +100,18 @@
   margin: 0 auto;
   padding: 18mm;
   background: #fff;
-  border: 1px solid #d0d4d9;
+  border: 1px solid #141414;
   --px: 18mm; /* 종이 여백. 사례 쪽 사이의 띠가 이 값만큼 밖으로 나간다 */
   --py: 18mm;
+}
+
+/* 홈 서류철 미리보기: 책상 여백·배경 없이 종이만 */
+.preview {
+  padding: 0;
+  background: none;
+}
+.preview .paper {
+  border: 0;
 }
 
 /* 머리말 */
@@ -448,7 +471,7 @@
   margin-top: 9mm;
   padding-top: 9mm;
   border-top: 0.75pt dashed var(--line);
-  scroll-margin-top: 84px; /* fixed 메뉴 아래에서 멈추게 */
+  scroll-margin-top: 24px;
 }
 .pfTitle {
   font-size: 17pt;
@@ -658,8 +681,9 @@
 }
 
 /* 좁은 화면에서는 종이 폭을 화면에 맞춘다 (인쇄에는 영향 없음) */
+/* 좁은 화면에서 종이를 화면 폭에 맞춘다 — /about 에만(.fluid). 홈의 미리보기는 A4 그대로 */
 @media screen and (max-width: 840px) {
-  .paper {
+  .fluid .paper {
     --px: 16px;
     --py: 20px;
     width: auto;
@@ -667,50 +691,50 @@
     margin: 0 12px;
     padding: 20px 16px;
   }
-  .toolbar {
+  .fluid .toolbar {
     width: auto;
     margin: 0 12px 12px;
   }
-  .entry {
+  .fluid .entry {
     padding-left: 0;
   }
-  .side {
+  .fluid .side {
     position: static;
     width: auto;
     margin-bottom: 3mm;
   }
-  .row {
+  .fluid .row {
     grid-template-columns: 1fr;
   }
-  .row {
+  .fluid .row {
     gap: 0;
   }
-  .figures {
+  .fluid .figures {
     flex-direction: column;
     align-items: stretch;
   }
-  .figuresPair {
+  .fluid .figuresPair {
     padding-left: 0;
   }
-  .figuresPair .figure {
+  .fluid .figuresPair .figure {
     flex: none;
     max-width: none;
   }
   /* 기술 목록은 제목 아래 줄로 내리고, 목차에서는 뺀다 */
-  .pfMeta .tech,
-  .topicTitle .tech {
+  .fluid .pfMeta .tech,
+  .fluid .topicTitle .tech {
     flex-basis: 100%;
     margin: 0;
     padding: 0;
     border: 0;
   }
-  .toc .tech {
+  .fluid .toc .tech {
     display: none;
   }
-  .codeBlock {
+  .fluid .codeBlock {
     margin-left: 0;
   }
-  .calendar {
+  .fluid .calendar {
     --cal-gap: 1px;
   }
 }

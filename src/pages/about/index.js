@@ -2,6 +2,7 @@
 // 글 중심: 이름 → 정보·기간 → 소개 → 스택 → 항목 → 링크. 쪽은 손으로 나누지 않고 흐르는 대로 나뉜다
 // (항목 하나는 갈라지지 않고, 제목은 바로 아래 내용과 붙어 다닌다).
 import { useBaseUrlUtils } from '@docusaurus/useBaseUrl';
+import Link from '@docusaurus/Link';
 import Shell, { CONTACTS, ExtLink } from './_Shell';
 import { TAGLINE, SKILLS, PROJECTS, AI_AUTOMATION, EDUCATION, ACTIVITIES, PORTFOLIO } from './_content';
 import { ProjectUpdateCard, GitHubCalendar } from './_widgets';
@@ -165,18 +166,9 @@ function Rows({ items }) {
   ));
 }
 
-export default function About() {
-  // 웹폰트가 다 뜬 뒤에 인쇄해야 PDF 에 Pretendard 가 들어간다
-  const print = async () => {
-    await document.fonts.ready;
-    window.print();
-  };
+// live: 실시간으로 불러오는 요소(최근 업데이트·잔디)까지 그릴지. 홈의 미리보기는 PDF 처럼 빼고 그린다
+function ResumePaper({ live }) {
   return (
-    <Shell>
-      <div className={styles.desk}>
-        <div className={styles.toolbar}>
-          <button type="button" className={styles.printButton} onClick={print}>PDF로 저장</button>
-        </div>
         <div className={styles.paper}>
           <header className={styles.header}>
             <h1 className={styles.name}>하유경 <small>Frontend Developer</small></h1>
@@ -186,10 +178,12 @@ export default function About() {
             </p>
           </header>
           {/* 실시간으로 불러오는 요소라 화면에서만 보인다 (인쇄·PDF 에는 없음) */}
-          <div className={styles.status}>
-            <ProjectUpdateCard styles={styles} />
-            <GitHubCalendar styles={styles} />
-          </div>
+          {live && (
+            <div className={styles.status}>
+              <ProjectUpdateCard styles={styles} />
+              <GitHubCalendar styles={styles} />
+            </div>
+          )}
           <Section title="Skills" label="기술 스택" short>
             <Rows items={SKILLS.map(s => ({ date: s.label, content: s.items.join(', ') }))} />
           </Section>
@@ -207,6 +201,32 @@ export default function About() {
           </Section>
           <Portfolio />
         </div>
+  );
+}
+
+// 홈 서류철의 '이력서' 칸: 좁은 화면에서도 A4 배치 그대로(fluid 없음)
+export function ResumePreview() {
+  return (
+    <div className={`${styles.desk} ${styles.preview}`}>
+      <ResumePaper live={false} />
+    </div>
+  );
+}
+
+export default function About() {
+  // 웹폰트가 다 뜬 뒤에 인쇄해야 PDF 에 Pretendard 가 들어간다
+  const print = async () => {
+    await document.fonts.ready;
+    window.print();
+  };
+  return (
+    <Shell>
+      <div className={`${styles.desk} ${styles.fluid}`}>
+        <div className={styles.toolbar}>
+          <Link to="/" className={styles.back}>← files</Link>
+          <button type="button" className={styles.printButton} onClick={print}>PDF로 저장</button>
+        </div>
+        <ResumePaper live />
       </div>
     </Shell>
   );

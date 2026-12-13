@@ -28,7 +28,6 @@ export default function BlogPostItem({
   const containerClassName = useContainerClassName();
   const homeHref = useBaseUrl('/');
   const iconSrc = useBaseUrl('/img/logo.webp');
-  const blogHref = useBaseUrl('/blog');
   const resumeHref = useBaseUrl('/about');
 
   return (
@@ -38,7 +37,6 @@ export default function BlogPostItem({
           <img src={iconSrc} alt="히리로그" className={styles.topNavLogoImg} />
         </Link>
         <span className={styles.topNavDivider} />
-        <Link href={blogHref} className={styles.topNavLink}>log</Link>
         <Link href={resumeHref} className={styles.topNavLink}>about</Link>
       </nav>
       <main>

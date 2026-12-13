@@ -4,11 +4,14 @@
   padding: 0;
 }
 
+/* 글 한 줄: 왼쪽 글, 오른쪽 썸네일 */
 .row {
   display: grid;
-  grid-template-columns: 76px minmax(0, 1fr);
-  gap: 16px;
-  padding: 18px 0;
+  grid-template-columns: minmax(0, 1fr) 168px;
+  grid-template-areas: 'body thumb';
+  align-items: center;
+  gap: 32px;
+  padding: 28px 0;
   border-bottom: 1px solid #ececef;
   color: inherit;
   text-decoration: none;
@@ -19,14 +22,38 @@
   text-decoration: none;
 }
 
-.date {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 13px;
-  color: #8a909a;
-  padding-top: 3px;
+.thumb {
+  grid-area: thumb;
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #f1f1f4;
+}
+
+.thumbImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.placeholder {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 28%;
+  transform: translate(-50%, -50%);
+  opacity: 0.25;
+}
+
+.row:hover .thumbImg {
+  transform: scale(1.04);
 }
 
 .body {
+  grid-area: body;
   display: block;
   min-width: 0;
 }
@@ -34,9 +61,9 @@
 .title {
   display: block;
   font-family: 'PretendardSemiBold', 'Pretendard', -apple-system, sans-serif;
-  font-size: 17px;
+  font-size: 19px;
   font-weight: 600;
-  line-height: 1.5;
+  line-height: 1.45;
   color: #2b2f36;
   word-break: keep-all;
   overflow-wrap: anywhere;
@@ -49,18 +76,79 @@
 }
 
 .desc {
-  display: block;
-  margin-top: 4px;
+  display: -webkit-box;
+  margin-top: 6px;
   font-size: 15px;
   line-height: 1.6;
   color: #5b616b;
   word-break: keep-all;
   overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.meta {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 13px;
+  color: #8a909a;
+}
+
+.meta > * + *::before {
+  content: '·';
+  margin-right: 8px;
+}
+
+/* 맨 위 글: 큰 썸네일 아래에 글 */
+.featured {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'thumb' 'body';
+  gap: 20px;
+  padding: 0 0 40px;
+}
+
+.featured .thumb {
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+}
+
+.featured .placeholder {
+  width: 14%;
+}
+
+.featured .title {
+  font-size: 26px;
+  line-height: 1.35;
+}
+
+.featured .desc {
+  margin-top: 8px;
+  font-size: 16px;
 }
 
 @media (max-width: 520px) {
   .row {
+    grid-template-columns: minmax(0, 1fr) 96px;
+    gap: 16px;
+    padding: 20px 0;
+  }
+
+  .thumb {
+    border-radius: 8px;
+  }
+
+  .title {
+    font-size: 17px;
+  }
+
+  .featured {
     grid-template-columns: minmax(0, 1fr);
-    gap: 4px;
+    padding-bottom: 28px;
+  }
+
+  .featured .title {
+    font-size: 21px;
   }
 }

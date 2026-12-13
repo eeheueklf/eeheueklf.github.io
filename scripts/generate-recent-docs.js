@@ -92,6 +92,8 @@ function generateDocMeta(dir) {
           tags: data.tags ?? [],
           // /docs 목록에 한 줄 설명으로 보인다. frontmatter 에 없으면 생략.
           ...(data.description ? { description: String(data.description) } : {}),
+          // /docs 목록의 썸네일. static 기준 절대 경로(/img/...)나 외부 주소만 — 상대 경로는 이 JSON 으로 해석할 수 없다.
+          ...(/^(\/|https?:\/\/)/.test(data.image ?? '') ? { image: String(data.image) } : {}),
           date: data.date ? new Date(data.date).toISOString().split('T')[0] : null,
         };
       }

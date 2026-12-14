@@ -18,11 +18,6 @@ export async function getPosts(): Promise<Post[]> {
     .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 }
 
-// 글의 redirect_from (옮기기 전 주소) → 지금 주소
-export async function getRedirects() {
-  return (await getPosts()).flatMap(post => post.data.redirect_from.map(from => ({ from, to: permalink(post) })));
-}
-
 export const fileNumber = (index: number, total: number) => `No.${String(total - index).padStart(3, '0')}`;
 
 // 본문 첫 문단을 요약으로 (메타 description·RSS)

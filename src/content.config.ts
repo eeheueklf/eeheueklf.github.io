@@ -17,8 +17,6 @@ const blog = defineCollection({
     tags: z.array(z.string()).default([]),
     status: z.string().optional(),
     draft: z.boolean().default(false),
-    // 옮기기 전 주소 (/blog/ 뒤 부분). /blog/<옛 주소>, /docs/<옛 주소> 가 이 글로 넘어온다
-    redirect_from: z.array(z.string()).default([]),
   }),
 });
 

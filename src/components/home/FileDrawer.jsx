@@ -267,17 +267,13 @@ export default function FileDrawer({ posts }) {
           <div
             key={sel}
             ref={el => { paperRefs.current[0] = el; }}
-            role="link"
-            tabIndex={0}
-            aria-label="이력서 전체 보기"
             className={clsx(styles.paper, styles.docPaper, entered > 0 && styles.in)}
             style={{ zIndex: 10 + sel * 100 + 1 }}
-            onClick={() => location.assign('/about')}
-            onKeyDown={e => { if (e.key === 'Enter') location.assign('/about'); }}
           >
             <div className={styles.docScale} aria-hidden="true" inert="">
               <ResumePreview />
             </div>
+            <a href="/about" className={styles.docLink} aria-label="이력서 전체 보기" />
           </div>
         )}
         <div ref={coverRef} className={styles.cover} onClick={() => openPocket(-1)}>
@@ -285,7 +281,7 @@ export default function FileDrawer({ posts }) {
           <span className={styles.btn} />
           <span className={styles.str} />
           <span className={styles.btn2} />
-          <span className={clsx(styles.lbl, styles.mono)}>HIRI.LOG</span>
+          <h1 className={clsx(styles.lbl, styles.mono)}>HIRI.LOG</h1>
           <div className={clsx(styles.idx, styles.mono)}>
             <span className={styles.role}>프론트엔드 개발자</span><br />
             {files.length} files<br />{Math.min(...years)} — {Math.max(...years)}
@@ -300,7 +296,7 @@ export default function FileDrawer({ posts }) {
                 ? '이력서 칸 · 종이를 누르면 전체 이력서로 이동해요.'
                 : cats[sel].c === 'apps'
                   ? 'apps 칸 · 종이를 누르면 사이트가 열려요.'
-                  : `${cats[sel].ps.at(-1).side.slice(0, 7)} — ${cats[sel].ps[0].side.slice(0, 7)}`}
+                  : `${cats[sel].c} · ${cats[sel].ps.at(-1).side.slice(0, 7)} — ${cats[sel].ps[0].side.slice(0, 7)}`}
           </div>
       </div>
     </section>

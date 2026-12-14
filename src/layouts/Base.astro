@@ -7,9 +7,11 @@ interface Props {
   bodyClass?: string;
   /** 홈·about 만 Pretendard 전체 굵기를 불러온다. 글 본문은 global.css 의 Light 만 쓴다 */
   fullPretendard?: boolean;
+  /** 검색 결과에 안 나오게 (about 은 개인정보라) */
+  noindex?: boolean;
 }
 
-const { title, description, bodyClass, fullPretendard = false } = Astro.props;
+const { title, description, bodyClass, fullPretendard = false, noindex = false } = Astro.props;
 const siteName = '히리로그';
 const fullTitle = title ? `${title} | ${siteName}` : siteName;
 // build.format 'file' 이라 빌드 때 경로가 /blog/x.html 로 들어온다. 실제 주소(/blog/x)로
@@ -23,6 +25,7 @@ const canonical = new URL(Astro.url.pathname.replace(/(\/index)?\.html$/, '') ||
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     {description && <meta name="description" content={description} />}
+    {noindex && <meta name="robots" content="noindex" />}
     <meta property="og:title" content={fullTitle} />
     {description && <meta property="og:description" content={description} />}
     <meta property="og:url" content={canonical} />

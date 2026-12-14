@@ -1,0 +1,13 @@
+---
+// 옛 docs 글 주소 /docs/<폴더>/<글> → /blog/<폴더>/<글> (2026-12 docs 를 log 로 합침)
+import { getPosts, permalink } from '@/src/lib/posts';
+
+export async function getStaticPaths() {
+  const moved = /^(?:dev|dev-log|fe-roadmap|framework|js-deep-dive|programmers)\//;
+  return (await getPosts())
+    .filter(post => moved.test(post.id))
+    .map(post => ({ params: { path: post.id }, props: { to: permalink(post) } }));
+}
+
+return Astro.redirect(Astro.props.to, 301);
+---

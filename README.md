@@ -1,41 +1,32 @@
-# Website
+# 히리로그
 
-This website is built using [Docusaurus](https://docusaurus.io/), a modern static website generator.
+프론트엔드 개발 블로그 — https://eeheueklf.github.io
 
-### Installation
+[Astro](https://astro.build/) 로 만든 정적 사이트. 글은 비공개 `blog-posts` 저장소에 있고 `content/` 에 체크아웃해서 빌드한다.
+
+### 설치
 
 ```
 $ yarn
 ```
 
-### Local Development
+Node 22.24 이상 (`.github/workflows` 와 같은 버전).
+
+### 개발 서버
 
 ```
-$ yarn start
+$ yarn dev
 ```
 
-This command starts a local development server and opens up a browser window. Most changes are reflected live without having to restart the server.
+`draft: true` 글도 보인다.
 
-### Build
-
-```
-$ yarn build
-```
-
-This command generates static content into the `build` directory and can be served using any static contents hosting service.
-
-### Deployment
-
-Using SSH:
+### 빌드
 
 ```
-$ USE_SSH=true yarn deploy
+$ yarn build     # build/ 에 정적 파일
+$ yarn preview   # 빌드 결과를 로컬에서 보기
 ```
 
-Not using SSH:
+### 배포
 
-```
-$ GIT_USER=<Your GitHub username> yarn deploy
-```
-
-If you are using GitHub pages for hosting, this command is a convenient way to build the website and push to the `gh-pages` branch.
+main 에 릴리스 PR 이 합쳐지면 GitHub Actions 가 빌드해서 gh-pages 로 올린다. [RELEASING.md](RELEASING.md) 참고.

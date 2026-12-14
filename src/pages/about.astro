@@ -1,0 +1,29 @@
+---
+// /about — 화면에서는 A4 폭의 종이, Ctrl+P('PDF로 저장')로 그대로 A4 PDF. 이력서는 서버에서 HTML 로만 그리고 실시간 요소만 섬으로 붙인다.
+import Base from '@/src/layouts/Base.astro';
+import { ResumePaper, styles } from '@/src/components/about/Resume.jsx';
+import LiveStatus from '@/src/components/about/LiveStatus.jsx';
+import shell from '@/src/components/about/shell.module.css';
+---
+
+<Base title="Portfolio" description="하유경 Portfolio" fullPretendard>
+  <div class={shell.siteRoot}>
+    <div class:list={[styles.desk, styles.fluid]}>
+      <div class={styles.toolbar}>
+        <a href="/" class={styles.back}>← files</a>
+        <button type="button" class={styles.printButton} data-print>PDF로 저장</button>
+      </div>
+      <ResumePaper>
+        <LiveStatus client:visible />
+      </ResumePaper>
+    </div>
+  </div>
+</Base>
+
+<script>
+  // 웹폰트가 다 뜬 뒤에 인쇄해야 PDF 에 Pretendard 가 들어간다
+  document.querySelector('[data-print]')?.addEventListener('click', async () => {
+    await document.fonts.ready;
+    window.print();
+  });
+</script>

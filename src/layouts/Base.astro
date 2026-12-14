@@ -1,0 +1,93 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  bodyClass?: string;
+  /** 홈·about 만 Pretendard 전체 굵기를 불러온다. 글 본문은 global.css 의 Light 만 쓴다 */
+  fullPretendard?: boolean;
+}
+
+const { title, description, bodyClass, fullPretendard = false } = Astro.props;
+const siteName = '히리로그';
+const fullTitle = title ? `${title} | ${siteName}` : siteName;
+// build.format 'file' 이라 빌드 때 경로가 /blog/x.html 로 들어온다. 실제 주소(/blog/x)로
+const canonical = new URL(Astro.url.pathname.replace(/(\/index)?\.html$/, '') || '/', Astro.site).href;
+---
+
+<!doctype html>
+<html lang="ko" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    {description && <meta name="description" content={description} />}
+    <meta property="og:title" content={fullTitle} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="ko" />
+    <meta name="google-site-verification" content="fhdIMfm7eKRtHRKiRQ5quuM9xGeD5qNnWKm-hnjb-Qc" />
+    <link rel="icon" href="/img/icon.png" />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" type="application/rss+xml" href="/blog/rss.xml" title="히리로그 RSS Feed" />
+    <link rel="alternate" type="application/atom+xml" href="/blog/atom.xml" title="히리로그 Atom Feed" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap" />
+    {fullPretendard && <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />}
+    {import.meta.env.PROD && (
+      <>
+        <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-NE35MDLPZW"></script>
+        <script is:inline>
+          window.dataLayer = window.dataLayer || [];
+          function gtag() { dataLayer.push(arguments); }
+          gtag('js', new Date());
+          gtag('config', 'G-NE35MDLPZW', { anonymize_ip: true });
+        </script>
+      </>
+    )}
+  </head>
+  <body class={bodyClass}>
+    <slot />
+    <div class="loadingBar" hidden></div>
+    <div class="progressBar"><div class="progressFill"></div></div>
+    <div class="linkPreview"></div>
+    <script>
+      // 모든 페이지 공통: 링크 누르면 위쪽 로딩 막대, 스크롤 진행 막대, 클릭 물결(홈 제외), 링크 주소 미리보기
+      const loading = document.querySelector<HTMLElement>('.loadingBar')!;
+      const fill = document.querySelector<HTMLElement>('.progressFill')!;
+      const preview = document.querySelector<HTMLElement>('.linkPreview')!;
+      const linkOf = (target: EventTarget | null) =>
+        target instanceof Element ? target.closest<HTMLAnchorElement>('a[href]') : null;
+
+      document.addEventListener('click', e => {
+        if (linkOf(e.target)) {
+          loading.hidden = false;
+          loading.style.animation = 'none';
+          void loading.offsetWidth;
+          loading.style.animation = '';
+        }
+        if (location.pathname === '/') return;
+        const ripple = document.createElement('div');
+        ripple.className = 'ripple';
+        ripple.style.left = `${e.clientX}px`;
+        ripple.style.top = `${e.clientY}px`;
+        document.body.append(ripple);
+        setTimeout(() => ripple.remove(), 700);
+      });
+
+      const updateProgress = () => {
+        const total = document.documentElement.scrollHeight - window.innerHeight;
+        fill.style.width = `${total > 0 ? (window.scrollY / total) * 100 : 0}%`;
+      };
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      updateProgress();
+
+      document.addEventListener('mouseover', e => {
+        const href = linkOf(e.target)?.getAttribute('href') ?? '';
+        preview.textContent = href;
+        preview.classList.toggle('linkPreviewVisible', href !== '');
+      });
+      document.addEventListener('mouseout', () => preview.classList.remove('linkPreviewVisible'));
+    </script>
+  </body>
+</html>

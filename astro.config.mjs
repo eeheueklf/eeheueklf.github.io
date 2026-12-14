@@ -5,7 +5,7 @@ import { transformerMetaHighlight } from '@shikijs/transformers';
 import remarkDirective from 'remark-directive';
 import remarkAdmonitions from './src/lib/remark-admonitions.mjs';
 
-// 옛 목록 주소(목록·보관함·태그, docs 목록)는 홈 서류철로. 옛 docs 글 주소는 src/pages/docs/[...path].astro 가 맡는다.
+// 옛 목록 주소(목록·보관함·태그, docs 목록)는 홈 서류철로. 옛 글 주소는 글의 redirect_from 으로 src/pages/blog·docs/[...].astro 가 넘긴다.
 const toHome = ['/blog', '/blog/archive', '/blog/tags', '/docs', '/docs/dev', '/docs/fe-roadmap', '/docs/framework', '/docs/js-deep-dive', '/docs/programmers'];
 
 // 코드 블록은 거의 단색: 글자 #3e3e3e, 주석만 옅은 기울임 (Docusaurus 때 custom.css 의 .token 규칙과 같은 모양)
@@ -27,9 +27,6 @@ export default defineConfig({
   integrations: [react()],
   redirects: {
     ...Object.fromEntries(toHome.map(from => [from, '/'])),
-    // 옮기거나 합친 글의 옛 주소
-    '/blog/blog-docusaurus': '/blog/blog-new-day',
-    '/blog/programmers': '/blog/programmers/retrospective',
   },
   markdown: {
     shikiConfig: { theme: codeTheme, langAlias: { TypeScript: 'typescript' }, transformers: [transformerMetaHighlight()] },

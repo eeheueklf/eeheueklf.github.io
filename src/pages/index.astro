@@ -2,13 +2,13 @@
 import Base from '@/src/layouts/Base.astro';
 import FileDrawer from '@/src/components/home/FileDrawer.jsx';
 import styles from '@/src/components/home/FileDrawer.module.css';
-import { getPosts, permalink } from '@/src/lib/posts';
+import { getPosts, permalink, categoryOf } from '@/src/lib/posts';
 
 const posts = (await getPosts()).map(post => ({
   title: post.data.title,
   permalink: permalink(post),
   date: post.data.date.toISOString(),
-  tags: post.data.tags,
+  category: categoryOf(post),
 }));
 ---
 

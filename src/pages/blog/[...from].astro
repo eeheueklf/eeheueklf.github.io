@@ -1,0 +1,12 @@
+---
+// 옮긴 글의 옛 주소 /blog/<옛 주소> → 지금 주소 (2026-12 폴더를 카테고리로 정리)
+import { getRedirects } from '@/src/lib/posts';
+
+export async function getStaticPaths() {
+  return (await getRedirects())
+    .filter(({ from, to }) => `/blog/${from}` !== to)
+    .map(({ from, to }) => ({ params: { from }, props: { to } }));
+}
+
+return Astro.redirect(Astro.props.to, 301);
+---

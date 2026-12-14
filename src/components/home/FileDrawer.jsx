@@ -53,24 +53,24 @@ const APPS = PROJECTS.flatMap(project => {
 
 // 서류철: 칸 탭을 누르면 앞쪽 칸과 앞표지가 부드럽게 밀려나며 그 칸의 글이 올라온다.
 // 위치는 매 프레임 계산해 style 에 바로 쓴다(React 상태로 두면 프레임마다 다시 그려야 해서).
-// posts: 최신순 [{ title, permalink, date, tags }] — index.astro 가 글 모음에서 만들어 넘긴다. 홈의 유일한 섬(client:load).
+// posts: 최신순 [{ title, permalink, date, category }] — index.astro 가 글 모음에서 만들어 넘긴다. 홈의 유일한 섬(client:load).
 export default function FileDrawer({ posts }) {
   const files = posts.map((post, i) => ({
     key: post.permalink,
     num: `No.${pad3(posts.length - i)}`,
     title: post.title,
     side: formatDate(post.date),
-    tags: post.tags,
+    category: post.category,
     to: post.permalink,
     fresh: Date.now() - new Date(post.date).getTime() < NEW_DAYS * 864e5,
   }));
   const cats = [
     { c: 'apps', ps: APPS },
-    ...CATEGORIES.map(c => ({ c, ps: files.filter(file => file.tags.includes(c)) })),
+    ...CATEGORIES.map(({ name }) => ({ c: name, ps: files.filter(file => file.category === name) })),
     { c: '이력서', doc: true, ps: [] },
   ].filter(cat => cat.doc || cat.ps.length > 0);
   const N = cats.length;
-  const newest = files.find(file => file.tags.some(tag => CATEGORIES.includes(tag)));
+  const newest = files.find(file => file.category);
   const latest = Math.max(0, cats.findIndex(cat => cat.ps.includes(newest)));
   const years = posts.map(post => new Date(post.date).getFullYear());
 

@@ -1,12 +1,12 @@
 ---
-// 옛 docs 글 주소 /docs/<폴더>/<글> → /blog/<폴더>/<글> (2026-12 docs 를 log 로 합침)
-import { getPosts, permalink } from '@/src/lib/posts';
+// 옛 docs 글 주소 /docs/<폴더>/<글> → 지금 주소 (2026-12 docs 를 log 로 합침)
+import { getRedirects } from '@/src/lib/posts';
 
 export async function getStaticPaths() {
-  const moved = /^(?:dev|dev-log|fe-roadmap|framework|js-deep-dive|programmers)\//;
-  return (await getPosts())
-    .filter(post => moved.test(post.id))
-    .map(post => ({ params: { path: post.id }, props: { to: permalink(post) } }));
+  const fromDocs = /^(?:dev|dev-log|fe-roadmap|framework|js-deep-dive|programmers)\//;
+  return (await getRedirects())
+    .filter(({ from }) => fromDocs.test(from))
+    .map(({ from, to }) => ({ params: { path: from }, props: { to } }));
 }
 
 return Astro.redirect(Astro.props.to, 301);

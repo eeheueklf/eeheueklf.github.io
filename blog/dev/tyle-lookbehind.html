@@ -1,31 +1,29 @@
-<!DOCTYPE html><html lang="ko" data-theme="light"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>타자 연습용 한 줄로 분리하는 법 Lookbehind | 히리로그</title><meta name="description" content="지금 개발중인 타자 연습 서비스 TYLE에는 여느 타자 연습과 마찬가지로 한 줄 씩 치는 긴 글 연습 기능이 있다."><meta property="og:title" content="타자 연습용 한 줄로 분리하는 법 Lookbehind | 히리로그"><meta property="og:description" content="지금 개발중인 타자 연습 서비스 TYLE에는 여느 타자 연습과 마찬가지로 한 줄 씩 치는 긴 글 연습 기능이 있다."><meta property="og:url" content="https://eeheueklf.github.io/blog/dev/tyle-lookbehind"><meta property="og:locale" content="ko"><meta name="google-site-verification" content="fhdIMfm7eKRtHRKiRQ5quuM9xGeD5qNnWKm-hnjb-Qc"><link rel="icon" href="/img/icon.png"><link rel="canonical" href="https://eeheueklf.github.io/blog/dev/tyle-lookbehind"><link rel="alternate" type="application/rss+xml" href="/blog/rss.xml" title="히리로그 RSS Feed"><link rel="alternate" type="application/atom+xml" href="/blog/atom.xml" title="히리로그 Atom Feed"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap"><script async src="https://www.googletagmanager.com/gtag/js?id=G-NE35MDLPZW"></script><script>
+<!DOCTYPE html><html lang="ko" data-theme="light"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>타자 연습용 한 줄로 분리하는 법 Lookbehind | 히리로그</title><meta name="description" content="지금 만들고 있는 타자 연습 서비스 TYLE에는 여느 타자 연습처럼 한 줄씩 치는 긴 글 연습 기능이 있다."><meta property="og:title" content="타자 연습용 한 줄로 분리하는 법 Lookbehind | 히리로그"><meta property="og:description" content="지금 만들고 있는 타자 연습 서비스 TYLE에는 여느 타자 연습처럼 한 줄씩 치는 긴 글 연습 기능이 있다."><meta property="og:url" content="https://eeheueklf.github.io/blog/dev/tyle-lookbehind"><meta property="og:locale" content="ko"><meta name="google-site-verification" content="fhdIMfm7eKRtHRKiRQ5quuM9xGeD5qNnWKm-hnjb-Qc"><link rel="icon" href="/img/icon.png"><link rel="canonical" href="https://eeheueklf.github.io/blog/dev/tyle-lookbehind"><link rel="alternate" type="application/rss+xml" href="/blog/rss.xml" title="히리로그 RSS Feed"><link rel="alternate" type="application/atom+xml" href="/blog/atom.xml" title="히리로그 Atom Feed"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap"><script async src="https://www.googletagmanager.com/gtag/js?id=G-NE35MDLPZW"></script><script>
           window.dataLayer = window.dataLayer || [];
           function gtag() { dataLayer.push(arguments); }
           gtag('js', new Date());
           gtag('config', 'G-NE35MDLPZW', { anonymize_ip: true });
         </script><link rel="stylesheet" href="/_astro/Base.COWTYXBe.css"><style>._top_1sccq_2{width:100%;max-width:var(--ifm-container-width);padding:24px var(--ifm-spacing-horizontal) 0;font-feature-settings:"tnum";color:#0006;justify-content:space-between;align-items:center;gap:16px;margin:0 auto;font-family:JetBrains Mono,ui-monospace,monospace;font-size:12px;display:flex}._top_1sccq_2 a{color:#0009;text-decoration:none}._top_1sccq_2 a:hover{color:#000000d9;text-underline-offset:3px;text-decoration:underline}@media print{._top_1sccq_2{display:none}}._footer_1sccq_34{text-align:center;padding:48px 0 40px}._footerText_1sccq_39{color:#00000040;letter-spacing:.06em;font-family:Pretendard,sans-serif;font-size:.78rem}._header_1n10v_1{padding:2rem 0 0}._ticket_1n10v_5{background:#f7f7f7;border:1px solid #0000001a;border-radius:14px;margin-bottom:2rem;padding:1.4rem 1.8rem 1.6rem}._tabbed_1n10v_13{border-top-left-radius:0}._tab_1n10v_13{z-index:1;color:#3a3a3a;background:#f7f7f7;border:1px solid #0000001a;border-bottom:0;border-radius:7px 7px 0 0;align-items:center;gap:10px;width:fit-content;height:23px;margin-bottom:-1px;padding:0 10px;font-family:Pretendard,sans-serif;font-size:11px;display:flex;position:relative}._tab_1n10v_13:before{content:"";background:#8cff3c;border:1px solid #00000040;border-radius:50%;width:6px;height:6px;margin-right:-4px}._tabNum_1n10v_46{font-feature-settings:"tnum";color:#0000004d;font-family:JetBrains Mono,monospace;font-size:10.5px}._ticketTop_1n10v_53{justify-content:space-between;align-items:center;margin-bottom:.8rem;display:flex}._readTime_1n10v_60{letter-spacing:.06em;color:#00000059;font-family:Pretendard,sans-serif;font-size:.68rem}._ticketDate_1n10v_67{letter-spacing:.1em;color:#0000004d;font-family:JetBrains Mono,monospace;font-size:.68rem}._header_1n10v_1 h1:after{content:"_";opacity:.45;margin-left:2px;animation:1.1s step-end infinite _cursorBlink_1n10v_84}@keyframes _cursorBlink_1n10v_84{0%,to{opacity:.45}50%{opacity:0}}._meta_93j22_1{border-top:1px solid #00000012;flex-wrap:wrap;gap:0 2rem;margin:.8rem 0 0;padding:.6rem 0 0;display:flex}._metaItem_93j22_10{align-items:baseline;gap:.5rem;font-size:.78rem;line-height:1.8;display:flex}._metaLabel_93j22_18{letter-spacing:.14em;text-transform:uppercase;opacity:.38;white-space:nowrap;font-family:JetBrains Mono,monospace;font-size:.62rem}._metaValue_93j22_27{color:#3a3a3a;font-family:Pretendard,sans-serif}._tagList_93j22_32{flex-wrap:wrap;gap:.3rem;margin:0;padding:0;list-style:none;display:flex}._tag_93j22_32{color:#555;border:1px solid #0000002e;border-radius:3px;padding:0 5px;font-family:JetBrains Mono,monospace;font-size:.62rem}
 </style></head><body><div class="page-wrapper"><nav class="_top_1sccq_2" aria-label="사이트 메뉴"><a href="/#%EA%B0%9C%EB%B0%9C%EA%B8%B0">← files</a></nav><main><article class="container"><header class="_header_1n10v_1"><div class="_tab_1n10v_13"><span>개발기</span><span class="_tabNum_1n10v_46">No.048</span></div><div class="_ticket_1n10v_5 _tabbed_1n10v_13"><div class="_ticketTop_1n10v_53"><time class="_ticketDate_1n10v_67" datetime="2025-09-25T00:00:00.000Z">2025.09.25</time><span class="_readTime_1n10v_60">약 4분</span></div><h1 class="hanna-text">타자 연습용 한 줄로 분리하는 법 Lookbehind</h1></div></header><div class="markdown"><h2 id="들어가며">들어가며..</h2>
-<p>지금 개발중인 타자 연습 서비스 <a href="https://github.com/eeheueklf/typinggame">TYLE</a>에는 여느 타자 연습과 마찬가지로 한 줄 씩 치는 <strong>긴 글 연습</strong> 기능이 있다.</p>
-<p>기능을 구현하면서 서버에서 애국가 같은 한 줄이 짧은 시/가사 형태의 글도 들어오고</p>
-<p>메밀꽃 필 무렵 같은 소설도 불러온다.</p>
+<p>지금 만들고 있는 타자 연습 서비스 <a href="https://github.com/eeheueklf/typinggame">TYLE</a>에는 여느 타자 연습처럼 한 줄씩 치는 <strong>긴 글 연습</strong> 기능이 있다.</p>
+<p>그런데 서버에서는 애국가처럼 한 줄이 짧은 시/가사도 들어오고, 메밀꽃 필 무렵 같은 소설도 들어온다.</p>
 <pre class="astro-code hiri-mono" style="background-color:#fcfcfc;color:#3e3e3e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>동해물과 백두산이 마르고 닳도록\n하느님이 보우하사 우리나라 만세\n무궁화 삼천리 화려 강산\n대한 사람 대한으로 길이 보전하세</span></span>
 <span class="line"><span></span></span>
 <span class="line"><span>여름 장이란 애시당초에 글러서, 해는 아직 중천에 있건만 장판은 벌써 쓸쓸하고 더운 햇발이 벌여놓은 전 휘장 밑으로 등줄기를 훅훅 볶는다.마을 사람들은 거지반 돌아간 뒤요, 팔리지 못한 나뭇군패가 길거리에 궁싯거리고들 있으나 석윳병이나 받고 고깃마리나 사면 족할 이 축들을 바라고 언제까지든지 버티고 있을 법은 없다. 춥춥스럽게 날아드는 파리떼도 장난군 각다귀들도 귀치않다.얽둑배기요 왼손잡이인 드팀전의 허생원은 기어코 동업의 조선달에게 낚아보았다.</span></span></code></pre>
-<p>초기에는 줄바꿈(\n)으로 <code>split</code> 하여 문장을 잘라냈지만</p>
-<p>소설같은 경우는 줄바꿈 없이 문장이 길게 이어지기 때문에 다시 <code>width</code>에 맞게 최대 길이를 설정하고 분리했다.</p>
-<p>하지만 단순하게 길이로 문장을 나눌 시 문맥이 깨지거나 줄 끝에 공백이 생기고</p>
-<p>사용자가 문장의 끝을 파악하기 어려워 2차적인 문제가 생겼다.</p>
+<h2 id="문제">문제</h2>
+<p>처음에는 줄바꿈(\n)으로 <code>split</code>해서 문장을 잘랐지만, 소설은 줄바꿈 없이 문장이 길게 이어져서 <code>width</code>에 맞게 최대 길이를 정하고 한 번 더 잘랐다.</p>
+<p>하지만 길이로만 자르니 문맥이 깨지거나 줄 끝에 공백이 생겼고, 사용자가 문장이 어디서 끝나는지 알기도 어려웠다.</p>
 <pre class="astro-code hiri-mono" style="background-color:#fcfcfc;color:#3e3e3e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>여름 장이란 애시당초에 글러서, 해는 아직 중천에 있건만 장판은 벌써 쓸쓸하고 더운 햇발이 벌여놓은 전 휘장 밑으로 등줄기를 훅훅 볶는다.마을 </span></span>
 <span class="line"><span></span></span>
 <span class="line"><span>사람들은 거지반 돌아간 뒤요, 팔리지 못한 나뭇군패가 길거리에 궁싯거리고들 있으나 석윳병이나 받고 고깃마리나 사면 족할 이 축들을 바라고 언제까</span></span>
 <span class="line"><span></span></span>
 <span class="line"><span>지든지 버티고 있을 법은 없다. 춥춥스럽게 날아드는 파리떼도 장난군 각다귀들도 귀치않다.얽둑배기요 왼손잡이인 드팀전의 허생원은 기어코 동업의 </span></span>
 <span class="line"><span>조선달에게 낚아보았다.</span></span></code></pre>
-<hr>
-<h2 id="lookbehind">Lookbehind</h2>
-<p>단순히 <code>split(”.”)</code>를 하면 마침표가 사라져버리지만</p>
-<p><a href="https://ko.javascript.info/regexp-lookahead-lookbehind">Positive Lookbehind</a>를 활용하면 마침표나 물음표 같은 종결 기호를 유지하면서 잘라낼 수 있다.</p>
-<p>한국 수필/소설은 대부분 <code>-다.</code>, <code>?"</code> ,<code>."</code>로 문장이 끝나는 점을 고려하여 문장 단위 <code>split</code>을 구현하였다.</p>
+<h2 id="개념">개념</h2>
+<p><strong>Lookbehind</strong>(<code>(?&#x3C;=...)</code>)는 앞에 특정 패턴이 있는 위치를 찾는 정규식이다.</p>
+<p>그냥 <code>split(”.”)</code>을 하면 마침표가 사라지지만, <a href="https://ko.javascript.info/regexp-lookahead-lookbehind">Positive Lookbehind</a>를 쓰면 마침표나 물음표 같은 종결 기호를 남긴 채로 자를 수 있다.</p>
+<h2 id="해결">해결</h2>
+<p>한국 수필/소설은 대부분 <code>-다.</code>, <code>?"</code> ,<code>."</code>로 문장이 끝나서, 이걸 기준으로 문장 단위 <code>split</code>을 만들었다.</p>
 <p>분리 기준 :</p>
 <ul>
 <li><code>\n</code></li>
@@ -33,9 +31,9 @@
 <li><code>(?&#x3C;=\.\")</code></li>
 <li><code>(?&#x3C;=\?\")</code></li>
 </ul>
-<p>추가 고려 사항</p>
+<p>추가로 챙긴 것</p>
 <ul>
-<li><code>split</code> 하였을때 발생하는 공백을 <code>trim()</code>으로 제거</li>
+<li><code>split</code>하면 생기는 공백은 <code>trim()</code>으로 제거</li>
 <li>길이가 0인 줄은 제거</li>
 <li>maxLength보다 긴 문장은 반복문으로 잘라서 배열에 추가</li>
 </ul>
@@ -70,10 +68,9 @@
 <span class="line"><span>언제까지든지 버티고 있을 법은 없다.</span></span></code></pre>
 <p><img alt=".과 maxLength가 적용된 결과" loading="lazy" decoding="async" width="650" height="283" src="/_astro/tyle-lookbehind-2.BBMB8dMm_mkTkI.webp"></p>
 <h2 id="알게된-점">알게된 점</h2>
-<p><code>(?&#x3C;=...)</code> 형태의 정규식 <code>lookbehind</code>는 앞에 특정 패턴이 있을 때의 위치를 찾는다.</p>
-<p><code>lookbehind</code>는 구형 브라우저에서는 지원되지 않다고 하니, 필요시 <code>split</code>으로 대체할 수 있다.<br>
+<p><code>lookbehind</code>는 구형 브라우저에서는 지원되지 않는다고 하니, 필요하면 <code>split</code>으로 대신할 수 있다.<br>
 (최신 Chrome, Edge 등에서는 정상 동작 확인)</p>
-<p>정규식 이 녀석이 참 안 들어오는데, <code>replaceAll</code>없이도 <code>replace + /g</code>를 활용하면 문자열 전체에 적용이 된다는 사실!</p>
+<p>정규식 이 녀석이 참 머리에 안 들어오는데, <code>replaceAll</code> 없이도 <code>replace + /g</code>를 쓰면 문자열 전체에 적용된다는 사실!</p>
 <hr>
 <div class="theme-admonition theme-admonition-warning admonition alert alert--warning"><div class="admonitionContent"><ul>
 <li>관련 문법<br>

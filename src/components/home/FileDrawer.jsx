@@ -23,6 +23,16 @@ const NEW_DAYS = 14;
 
 const pad3 = n => String(n).padStart(3, '0');
 
+// 검색어 전체가 제목에 있으면 단어 수만큼 더 쳐준다. 0 이면 맞지 않는 글
+function scoreOf(title, query) {
+  const q = query.trim().toLowerCase();
+  if (!q) return 0;
+  const t = title.toLowerCase();
+  const terms = q.split(/\s+/);
+  const n = terms.filter(term => t.includes(term)).length;
+  return n && n + (t.includes(q) ? terms.length : 0);
+}
+
 const A4_WIDTH_PX = 210 * 96 / 25.4;
 const DOC_OPEN = 162;
 
@@ -67,6 +77,7 @@ export default function FileDrawer({ posts }) {
   const [sel, setSel] = useState(-1);
   const [entered, setEntered] = useState(0);
   const [page, setPage] = useState(0);
+  const [query, setQuery] = useState('');
   const stageRef = useRef(null);
   const svgRef = useRef(null);
   const coverRef = useRef(null);
@@ -182,6 +193,19 @@ export default function FileDrawer({ posts }) {
     history.replaceState(null, '', location.pathname + location.search + hash);
   }
 
+  // 가장 맞는 글이 있는 칸·쪽을 연다. 점수가 같으면 앞 칸, 같은 칸이면 최신 글
+  function search(value) {
+    setQuery(value);
+    let best = null;
+    cats.forEach((cat, k) => cat.ps.forEach((file, i) => {
+      const score = scoreOf(file.title, value);
+      if (score > (best ? best.score : 0)) best = { score, k, p: Math.floor(i / PAPERS_PER_PAGE) };
+    }));
+    if (!best) return;
+    if (best.k !== sel) openPocket(best.k);
+    if (best.k !== sel || best.p !== page) { setEntered(0); setPage(best.p); }
+  }
+
   function onKeyDown(e) {
     if (e.key === 'ArrowRight') { e.preventDefault(); openPocket(Math.min(N - 1, sel + 1)); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); openPocket(Math.max(0, sel - 1)); }
@@ -195,6 +219,11 @@ export default function FileDrawer({ posts }) {
   const papers = sel < 0 ? [] : cats[sel].ps.slice(from, from + PAPERS_PER_PAGE);
   const paged = total > PAPERS_PER_PAGE;
   const lastPage = from + papers.length >= total;
+  // 가장 높은 점수의 글만 강조한다 (흔한 단어 하나만 맞은 글까지 칠하지 않게)
+  const top = Math.max(0, ...cats.flatMap(cat => cat.ps.map(file => scoreOf(file.title, query))));
+  const isHit = file => top > 0 && scoreOf(file.title, query) === top;
+  const hitCount = cat => cat.ps.filter(isHit).length;
+  const hits = cats.reduce((sum, cat) => sum + hitCount(cat), 0);
 
   function turnPage() {
     setEntered(0);
@@ -205,7 +234,15 @@ export default function FileDrawer({ posts }) {
     <section className={styles.mock} aria-label="글 서류철">
       <div className={styles.top}>
         <span className={styles.mono}>{sel < 0 ? 'FILES / —' : isDoc ? `FILES / ${cats[sel].c} / A4` : `FILES / ${cats[sel].c} / ${pad3(total)}${paged ? ` · ${page + 1}쪽` : ''}`}</span>
-        <span className={styles.mono}>←→ 칸 이동 · Esc 닫기</span>
+        <span className={clsx(styles.hint, styles.mono)}>←→ 칸 이동 · Esc 닫기</span>
+        <input
+          type="search"
+          className={clsx(styles.search, styles.mono)}
+          placeholder="글 찾기"
+          aria-label="글 제목 검색"
+          value={query}
+          onChange={e => search(e.target.value)}
+        />
       </div>
       <div
         ref={stageRef}
@@ -224,16 +261,16 @@ export default function FileDrawer({ posts }) {
             style={{ zIndex: 10 + k * 100 }}
           >
             <div className={styles.body} />
-            <button type="button" className={styles.tab} onClick={() => openPocket(sel === k ? -1 : k)} aria-expanded={sel === k}>
+            <button type="button" className={clsx(styles.tab, query && !cat.doc && hitCount(cat) === 0 && styles.miss)} onClick={() => openPocket(sel === k ? -1 : k)} aria-expanded={sel === k}>
               <span>{cat.c}</span>
-              <span className={clsx(styles.count, styles.mono)}>{cat.doc ? 'A4' : String(cat.ps.length).padStart(2, '0')}</span>
+              <span className={clsx(styles.count, styles.mono)}>{cat.doc ? 'A4' : String(query ? hitCount(cat) : cat.ps.length).padStart(2, '0')}</span>
             </button>
           </div>
         ))}
         {papers.map((file, j) => {
           const props = {
             ref: el => { paperRefs.current[j] = el; },
-            className: clsx(styles.paper, j < entered && styles.in),
+            className: clsx(styles.paper, j < entered && styles.in, isHit(file) && styles.hit),
             style: { zIndex: 10 + sel * 100 + 1 + j },
             children: (
               <>
@@ -290,13 +327,15 @@ export default function FileDrawer({ posts }) {
       </div>
       <div className={styles.detail} aria-live="polite">
           <div className={styles.empty}>
-            {sel < 0
-              ? '칸의 탭을 누르면 서류철이 벌어지면서 그 칸의 파일이 올라와요.'
-              : isDoc
-                ? '이력서 칸 · 종이를 누르면 전체 이력서로 이동해요.'
-                : cats[sel].c === 'apps'
-                  ? 'apps 칸 · 종이를 누르면 사이트가 열려요.'
-                  : `${cats[sel].c} · ${cats[sel].ps.at(-1).side.slice(0, 7)} — ${cats[sel].ps[0].side.slice(0, 7)}`}
+            {query.trim()
+              ? hits ? `'${query.trim()}' · ${hits}편` : `'${query.trim()}' — 맞는 글이 없어요.`
+              : sel < 0
+                ? '칸의 탭을 누르면 서류철이 벌어지면서 그 칸의 파일이 올라와요.'
+                : isDoc
+                  ? '이력서 칸 · 종이를 누르면 전체 이력서로 이동해요.'
+                  : cats[sel].c === 'apps'
+                    ? 'apps 칸 · 종이를 누르면 사이트가 열려요.'
+                    : `${cats[sel].c} · ${cats[sel].ps.at(-1).side.slice(0, 7)} — ${cats[sel].ps[0].side.slice(0, 7)}`}
           </div>
       </div>
     </section>

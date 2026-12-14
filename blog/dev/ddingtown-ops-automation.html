@@ -25,13 +25,11 @@
 <h2 id="먼저-나눈-것">먼저 나눈 것</h2>
 <p>그래서 <code>Claude</code>로 자동화를 시작하기 전에, 자동화할 일과 내가 할 일부터 나눠 봤다.</p>
 <pre class="astro-code hiri-mono" style="background-color:#fcfcfc;color:#3e3e3e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>(유저) 신청 → 신청 승인/반려 → 배너용 승인 목록 뽑기·중복 제거 → 배너 만들기 → 배너 저장 → 배너 업로드</span></span></code></pre>
-<ul>
-<li><strong>1. 신청 승인/반려 (나)</strong>: 사진 속 수치는 내가 직접 확인한다</li>
-<li><strong>2. 배너용 승인 목록 뽑기 (자동)</strong></li>
-<li><strong>3. 배너 만들기 (자동 + 나)</strong>: 마크 스킨은 내보낼 수가 없어서 스킨만 직접 넣는다</li>
-<li><strong>4. 완성된 배너 저장 (자동 + 나)</strong>: 완성본을 보고 저장한다</li>
-<li><strong>5. 배너 업로드 (자동)</strong>: 매일 정해진 시간에 교체한다</li>
-</ul>
+<p>1. 신청 승인/반려 (나): 사진 속 수치는 내가 직접 확인한다<br>
+2. 배너용 승인 목록 뽑기 (자동)<br>
+3. 배너 만들기 (자동 + 나): 마크 스킨은 내보낼 수가 없어서 스킨만 직접 넣는다<br>
+4. 완성된 배너 저장 (자동 + 나): 완성본을 보고 저장한다<br>
+5. 배너 업로드 (자동): 매일 정해진 시간에 교체한다</p>
 <h2 id="1-신청-내역-승인반려">1. 신청 내역 승인/반려</h2>
 <p>유저가 명예의 전당에서 인증을 신청하면 사진은 <code>Supabase Storage</code>에 올라가고, 신청은 <code>대기(pending)</code> 상태로 DB에 저장된다.</p>
 <p>그러면 웹훅이 디스코드 채널로 새 신청 알림을 보낸다.</p>

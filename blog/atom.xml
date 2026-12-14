@@ -19,13 +19,11 @@
 &lt;h2 id=&quot;먼저-나눈-것&quot;&gt;먼저 나눈 것&lt;/h2&gt;
 &lt;p&gt;그래서 &lt;code&gt;Claude&lt;/code&gt;로 자동화를 시작하기 전에, 자동화할 일과 내가 할 일부터 나눠 봤다.&lt;/p&gt;
 &lt;pre class=&quot;astro-code hiri-mono&quot; style=&quot;background-color:#fcfcfc;color:#3e3e3e; overflow-x: auto;&quot; tabindex=&quot;0&quot; data-language=&quot;plaintext&quot;&gt;&lt;code&gt;&lt;span class=&quot;line&quot;&gt;&lt;span&gt;(유저) 신청 → 신청 승인/반려 → 배너용 승인 목록 뽑기·중복 제거 → 배너 만들기 → 배너 저장 → 배너 업로드&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;1. 신청 승인/반려 (나)&lt;/strong&gt;: 사진 속 수치는 내가 직접 확인한다&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;2. 배너용 승인 목록 뽑기 (자동)&lt;/strong&gt;&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;3. 배너 만들기 (자동 + 나)&lt;/strong&gt;: 마크 스킨은 내보낼 수가 없어서 스킨만 직접 넣는다&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;4. 완성된 배너 저장 (자동 + 나)&lt;/strong&gt;: 완성본을 보고 저장한다&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;5. 배너 업로드 (자동)&lt;/strong&gt;: 매일 정해진 시간에 교체한다&lt;/li&gt;
-&lt;/ul&gt;
+&lt;p&gt;1. 신청 승인/반려 (나): 사진 속 수치는 내가 직접 확인한다&lt;br&gt;
+2. 배너용 승인 목록 뽑기 (자동)&lt;br&gt;
+3. 배너 만들기 (자동 + 나): 마크 스킨은 내보낼 수가 없어서 스킨만 직접 넣는다&lt;br&gt;
+4. 완성된 배너 저장 (자동 + 나): 완성본을 보고 저장한다&lt;br&gt;
+5. 배너 업로드 (자동): 매일 정해진 시간에 교체한다&lt;/p&gt;
 &lt;h2 id=&quot;1-신청-내역-승인반려&quot;&gt;1. 신청 내역 승인/반려&lt;/h2&gt;
 &lt;p&gt;유저가 명예의 전당에서 인증을 신청하면 사진은 &lt;code&gt;Supabase Storage&lt;/code&gt;에 올라가고, 신청은 &lt;code&gt;대기(pending)&lt;/code&gt; 상태로 DB에 저장된다.&lt;/p&gt;
 &lt;p&gt;그러면 웹훅이 디스코드 채널로 새 신청 알림을 보낸다.&lt;/p&gt;

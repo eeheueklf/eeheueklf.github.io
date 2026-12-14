@@ -25,7 +25,12 @@ export default defineConfig({
   outDir: 'build',
   build: { format: 'file' },
   integrations: [react()],
-  redirects: Object.fromEntries(toHome.map(from => [from, '/'])),
+  redirects: {
+    ...Object.fromEntries(toHome.map(from => [from, '/'])),
+    // 옮기거나 합친 글의 옛 주소
+    '/blog/blog-docusaurus': '/blog/blog-new-day',
+    '/blog/programmers': '/blog/programmers/retrospective',
+  },
   markdown: {
     shikiConfig: { theme: codeTheme, langAlias: { TypeScript: 'typescript' }, transformers: [transformerMetaHighlight()] },
     // 따옴표를 둥근 따옴표로 바꾸지 않는다 (Docusaurus 때 본문과 같게)

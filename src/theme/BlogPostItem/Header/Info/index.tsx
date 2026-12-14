@@ -7,7 +7,6 @@
 
 import React from 'react';
 import clsx from 'clsx';
-import Link from '@docusaurus/Link';
 import {useBlogPost} from '@docusaurus/theme-common/internal';
 import type {Props} from '@theme/BlogPostItem/Header/Info';
 import styles from './styles.module.css';
@@ -30,10 +29,8 @@ export default function BlogPostItemHeaderInfo({
           <span className={styles.metaLabel}>TAGS</span>
           <ul className={styles.tagList}>
             {tags.map((tag) => (
-              <li key={tag.permalink}>
-                <Link to={tag.permalink} className={styles.tag}>
-                  {tag.label}
-                </Link>
+              <li key={tag.permalink} className={styles.tag}>
+                {tag.label}
               </li>
             ))}
           </ul>

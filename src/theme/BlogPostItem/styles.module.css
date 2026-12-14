@@ -1,61 +1,41 @@
-.topNav {
-  position: fixed;
-  top: 24px;
-  left: 50%;
-  transform: translateX(-50%);
+/* 홈 서류철 윗줄과 같은 말투의 한 줄. 본문을 방해하지 않게 옅게 */
+.top {
   display: flex;
-  gap: 2rem;
+  justify-content: space-between;
   align-items: center;
-  padding: 10px 32px;
-  border-radius: 50px;
-  background: rgba(252, 252, 252, 0.88);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(0, 0, 0, 0.1);
-  z-index: 10;
+  gap: 16px;
+  width: 100%;
+  max-width: var(--ifm-container-width);
+  margin: 0 auto;
+  padding: 24px var(--ifm-spacing-horizontal) 0;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-feature-settings: 'tnum';
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.4);
+  background-color: var(--background-color);
+}
+
+.top a {
+  color: rgba(0, 0, 0, 0.6);
+  text-decoration: none;
+}
+
+.top a:hover {
+  color: rgba(0, 0, 0, 0.85);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.top span {
+  overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.topNavLogo {
-  display: flex;
-  align-items: center;
-  text-decoration: none;
-  flex-shrink: 0;
-}
-
-.topNavLogoImg {
-  width: 24px;
-  height: 24px;
-  object-fit: contain;
-  border-radius: 4px;
-  opacity: 0.7;
-  transition: opacity 0.2s;
-}
-
-.topNavLogo:hover .topNavLogoImg {
-  opacity: 1;
-}
-
-.topNavDivider {
-  width: 1px;
-  height: 14px;
-  background: rgba(0, 0, 0, 0.12);
-  flex-shrink: 0;
-}
-
-.topNavLink {
-  font-family: 'Pretendard', sans-serif;
-  font-size: 0.82rem;
-  color: rgba(0, 0, 0, 0.4);
-  text-decoration: none;
-  letter-spacing: 0.12em;
-  text-transform: lowercase;
-  transition: color 0.2s;
-}
-
-.topNavLink:hover {
-  color: rgba(0, 0, 0, 0.85);
-  text-decoration: none;
+@media print {
+  .top {
+    display: none;
+  }
 }
 
 .footer {

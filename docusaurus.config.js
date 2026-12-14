@@ -7,7 +7,10 @@
 import { themes as prismThemes } from 'prism-react-renderer';
 import blogPlugin, { validateOptions as validateBlogOptions } from '@docusaurus/plugin-content-blog';
 
-// 기본 블로그 플러그인에 홈 글 서랍이 쓸 글 목록(전역 데이터)을 더하고, 목록 페이지(/blog)는 만들지 않는다(홈 서류철이 대신한다).
+// 기본 블로그 플러그인에 홈 글 서랍이 쓸 글 목록(전역 데이터)을 더하고, 글 페이지만 만든다.
+// 목록(/blog)·태그(/blog/tags/…) 페이지는 홈 서류철이 대신한다. 보관함은 archiveBasePath: null 로 끈다.
+const SKIPPED_PAGES = ['@theme/BlogListPage', '@theme/BlogTagsListPage', '@theme/BlogTagsPostsPage'];
+
 async function blogWithPostList(context, options) {
   const plugin = await blogPlugin(context, options);
   return {
@@ -18,7 +21,7 @@ async function blogWithPostList(context, options) {
         ...args,
         actions: {
           ...args.actions,
-          addRoute: route => { if (route.component !== '@theme/BlogListPage') addRoute(route); },
+          addRoute: route => { if (!SKIPPED_PAGES.includes(route.component)) addRoute(route); },
         },
       });
       args.actions.setGlobalData({
@@ -95,6 +98,7 @@ const config = {
       {
         path: 'content/blog',
         routeBasePath: 'blog',
+        archiveBasePath: null,
         postsPerPage: 'ALL',
       },
     ],
@@ -110,7 +114,7 @@ const config = {
           const oldPaths = {
             '/docs/programmers/retrospective': ['/blog/programmers'],
             '/blog/blog-new-day': ['/blog/blog-docusaurus'],
-            '/': ['/blog', '/docs', '/docs/dev', '/docs/fe-roadmap', '/docs/framework', '/docs/js-deep-dive', '/docs/programmers'],
+            '/': ['/blog', '/blog/archive', '/blog/tags', '/docs', '/docs/dev', '/docs/fe-roadmap', '/docs/framework', '/docs/js-deep-dive', '/docs/programmers'],
           };
           const movedDoc = existingPath.match(/^\/blog(\/(?:dev|dev-log|fe-roadmap|framework|js-deep-dive|programmers)\/.+)$/);
           if (movedDoc) return [`/docs${movedDoc[1]}`];

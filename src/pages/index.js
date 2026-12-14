@@ -5,12 +5,10 @@ import Link from '@docusaurus/Link';
 import Head from '@docusaurus/Head';
 import { useHistory } from '@docusaurus/router';
 import { usePluginData } from '@docusaurus/useGlobalData';
+import { CATEGORIES } from '@site/src/data/categories';
 import { PROJECTS } from './about/_content';
 import { ResumePreview } from './about';
 import styles from './index.module.css';
-
-// 글 frontmatter tags 중 이 이름이 카테고리. 서류철 칸 순서도 이 순서.
-const CATEGORIES = ['개발기', '회고', '공부 노트', '알고리즘'];
 
 const pad = n => String(n).padStart(2, '0');
 

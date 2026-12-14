@@ -5,12 +5,12 @@
 /* You can override the default Infima variables here. */
 @font-face {
   font-family: 'Pretendard';
-  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Light.woff2') format('woff2');
-  font-weight: 300;
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Regular.woff2') format('woff2');
+  font-weight: 400;
   font-display: swap;
 }
 
-/* strong 이 Light 를 가짜로 두껍게 그리지 않도록. 400 은 없어서 본문은 계속 Light 로 그려진다. */
+/* strong 이 Regular 를 가짜로 두껍게 그리지 않도록 */
 @font-face {
   font-family: 'Pretendard';
   src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-SemiBold.woff2') format('woff2');
@@ -113,8 +113,7 @@
   --ifm-code-border-radius: 10px;
 
   /* 마크 */
-  --mark-highlight-shadow: #fcf3d9;
-  --mark-highlight-shadow: #d63d2c2e;
+  --mark-highlight-shadow: #8cff3c80;
 
   /* 하이퍼링크 */
   --ifm-link-color: #1e90ff;
@@ -142,13 +141,21 @@ a {
 
 .markdown p,
 .markdown li {
+  font-size: 17px;
   line-height: 1.8;
 }
 
 .markdown a {
+  color: inherit;
   text-decoration: underline;
+  text-decoration-color: #b0b8c1;
   text-underline-offset: 3px;
   text-decoration-thickness: 1px;
+}
+
+.markdown a:hover {
+  color: inherit;
+  text-decoration-color: currentColor;
 }
 
 /* main */
@@ -278,7 +285,7 @@ details {
 mark {
   background-color: inherit;
   padding: 0 3px;
-  box-shadow: inset 0 -10px 0 var(--mark-highlight-shadow);
+  box-shadow: inset 0 -0.55em 0 var(--mark-highlight-shadow);
   color: inherit;
 }
 

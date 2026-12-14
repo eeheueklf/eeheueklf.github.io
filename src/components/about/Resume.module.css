@@ -86,7 +86,7 @@
   cursor: pointer;
 }
 .printButton:hover {
-  background: #ffff02;
+  background: #8cff3c;
 }
 .printButton:focus-visible {
   outline: 2px solid #141414;

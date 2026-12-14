@@ -20,7 +20,7 @@
   --ink: #141414;
   --sub: #6f6f6f;
   --hair: #c4c4c0;
-  --yel: #ffff02;
+  --yel: #8cff3c;
   --bg: #e8e8e6;
   position: relative;
   overflow: hidden;
@@ -173,6 +173,16 @@
   letter-spacing: -0.01em;
 }
 
+.fresh {
+  flex: none;
+  padding: 0 5px;
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  background: var(--yel);
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+}
+
 .paperDate {
   font-size: 10.5px;
   color: var(--sub);
@@ -255,26 +265,6 @@
   letter-spacing: 0.06em;
 }
 
-.about {
-  position: absolute;
-  left: 28px;
-  bottom: 26px;
-  font-size: 11px;
-  color: var(--ink);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.about:hover {
-  color: var(--ink);
-  text-decoration-thickness: 2px;
-}
-
-.about:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 2px;
-}
-
 .role {
   font-family: Pretendard, system-ui, sans-serif;
   color: var(--ink);
@@ -311,18 +301,14 @@
     padding: 16px 12px 14px;
   }
 
-  .lbl,
-  .about {
+  .lbl {
     left: 14px;
+    padding: 3px 8px;
+    font-size: 11px;
   }
 
   .idx {
     right: 14px;
-  }
-
-  .lbl {
-    padding: 3px 8px;
-    font-size: 11px;
   }
 }
 

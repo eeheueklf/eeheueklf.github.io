@@ -14,7 +14,8 @@ export async function getStaticPaths() {
 const { post, index, total } = Astro.props;
 const { Content } = await render(post);
 const { title, date, tags, status } = post.data;
-const path = ['FILES', categoryOf(post), fileNumber(index, total)].filter(Boolean).join(' / ');
+const category = categoryOf(post);
+const path = ['FILES', category, fileNumber(index, total)].filter(Boolean).join(' / ');
 const statusClass: Record<string, string> = {
   '비행 중': header.statusFlying,
   '순항 중': header.statusCruising,
@@ -25,7 +26,7 @@ const statusClass: Record<string, string> = {
 <Base title={title} description={excerpt(post)}>
   <div class="page-wrapper">
     <nav class={frame.top} aria-label="사이트 메뉴">
-      <a href="/">← files</a>
+      <a href={category ? `/#${encodeURIComponent(category)}` : '/'}>← files</a>
       <span>{path}</span>
     </nav>
     <main>

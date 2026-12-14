@@ -19,6 +19,7 @@ const PAPER_STEP = 34;
 const BASE_TOP = 34;
 const PAPERS_PER_PAGE = 8;
 const POCKET_GAP = 20;
+const NEW_DAYS = 14;
 
 const pad3 = n => String(n).padStart(3, '0');
 
@@ -51,6 +52,7 @@ export default function FileDrawer({ posts }) {
     side: formatDate(post.date),
     tags: post.tags,
     to: post.permalink,
+    fresh: Date.now() - new Date(post.date).getTime() < NEW_DAYS * 864e5,
   }));
   const cats = [
     { c: 'apps', ps: APPS },
@@ -58,6 +60,8 @@ export default function FileDrawer({ posts }) {
     { c: '이력서', doc: true, ps: [] },
   ].filter(cat => cat.doc || cat.ps.length > 0);
   const N = cats.length;
+  const newest = files.find(file => file.tags.some(tag => CATEGORIES.includes(tag)));
+  const latest = Math.max(0, cats.findIndex(cat => cat.ps.includes(newest)));
   const years = posts.map(post => new Date(post.date).getFullYear());
 
   const [sel, setSel] = useState(-1);
@@ -142,7 +146,9 @@ export default function FileDrawer({ posts }) {
     a.place();
     const onResize = () => a.place();
     window.addEventListener('resize', onResize);
-    const first = setTimeout(() => openPocket(0), 700);
+    let fromHash = -1;
+    try { fromHash = cats.findIndex(cat => cat.c === decodeURIComponent(location.hash.slice(1))); } catch {}
+    const first = setTimeout(() => openPocket(fromHash < 0 ? latest : fromHash), 700);
     return () => {
       window.removeEventListener('resize', onResize);
       clearTimeout(first);
@@ -171,6 +177,9 @@ export default function FileDrawer({ posts }) {
     setEntered(0);
     setPage(0);
     setSel(k);
+    // 연 칸을 주소에 남겨, 글에서 뒤로 오면 그 칸이 다시 열린다. 최근 글 칸은 기본값이라 주소를 비운다
+    const hash = k >= 0 && k !== latest ? `#${encodeURIComponent(cats[k].c)}` : '';
+    history.replaceState(null, '', location.pathname + location.search + hash);
   }
 
   function onKeyDown(e) {
@@ -230,6 +239,7 @@ export default function FileDrawer({ posts }) {
               <>
                 <span className={clsx(styles.paperNum, styles.mono)}>{file.num}</span>
                 <span className={styles.paperTitle}>{file.title}</span>
+                {file.fresh && <span className={clsx(styles.fresh, styles.mono)}>NEW</span>}
                 <span className={clsx(styles.paperDate, styles.mono)}>{file.side}</span>
               </>
             ),
@@ -275,8 +285,7 @@ export default function FileDrawer({ posts }) {
           <span className={styles.btn} />
           <span className={styles.str} />
           <span className={styles.btn2} />
-          <span className={clsx(styles.lbl, styles.mono)}>HIRI'S FILES</span>
-          <a href="/about" className={clsx(styles.about, styles.mono)} onClick={e => e.stopPropagation()}>about →</a>
+          <span className={clsx(styles.lbl, styles.mono)}>HIRI.LOG</span>
           <div className={clsx(styles.idx, styles.mono)}>
             <span className={styles.role}>프론트엔드 개발자</span><br />
             {files.length} files<br />{Math.min(...years)} — {Math.max(...years)}
@@ -289,7 +298,9 @@ export default function FileDrawer({ posts }) {
               ? '칸의 탭을 누르면 서류철이 벌어지면서 그 칸의 파일이 올라와요.'
               : isDoc
                 ? '이력서 칸 · 종이를 누르면 전체 이력서로 이동해요.'
-                : `${cats[sel].c} 칸 · 파일 ${cats[sel].ps.length}개. 종이를 누르면 ${cats[sel].c === 'apps' ? '사이트가 열려요' : '글로 이동해요'}.`}
+                : cats[sel].c === 'apps'
+                  ? 'apps 칸 · 종이를 누르면 사이트가 열려요.'
+                  : `${cats[sel].ps.at(-1).side.slice(0, 7)} — ${cats[sel].ps[0].side.slice(0, 7)}`}
           </div>
       </div>
     </section>

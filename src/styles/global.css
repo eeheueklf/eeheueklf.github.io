@@ -141,8 +141,8 @@ a {
 
 .markdown p,
 .markdown li {
-  font-size: 17px;
-  line-height: 1.8;
+  font-size: 15px;
+  line-height: 1.6;
 }
 
 .markdown a {
@@ -181,27 +181,6 @@ main {
   line-height: 1.5;
 }
 
-.markdown>h2 {
-  font-size: 1.5rem;
-  ;
-  margin-top: 4rem;
-  margin-bottom: 0.8em;
-  font-family: 'A2z';
-}
-
-.markdown>h3 {
-  font-size: 1.25em;
-  font-weight: 500;
-  margin-top: 2.5em;
-}
-
-.markdown>h3::before {
-  content: '# ';
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.85em;
-  opacity: 0.35;
-}
-
 .hash-link {
   display: none !important;
 }
@@ -232,16 +211,6 @@ strong {
 }
 
 /* 목차 */
-.theme-admonition-info {
-  border-radius: 0;
-  background-color: #f9f9f9;
-  padding: 1rem 1rem;
-  font-size: 14px;
-  line-height: 2.2;
-  min-width: 300px;
-  margin-bottom: 50px !important;
-}
-
 .theme-admonition-info ul {
   list-style: none;
   padding-left: 10px;
@@ -270,6 +239,7 @@ details {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  background-color: var(--background-color);
 }
 
 /* 헤더 없앰 */
@@ -440,26 +410,7 @@ table td {
   margin-top: 0rem !important;
 }
 
-:root {
-  --doc-card-bg: #ffffff;
-  --doc-border: #d8dee4;
-  --doc-code-bg: #eff2f5;
-  --doc-muted: #656d76;
-}
-
-[data-theme='dark'] {
-  --doc-card-bg: #161b22;
-  --doc-border: #30363d;
-  --doc-code-bg: #1f2630;
-  --doc-muted: #8d96a0;
-}
-
 /* 제목 — 블로그 글·문서 본문 공통 (toss.tech 글 본문 값) */
-.markdown h1 {
-  font-size: 1.75rem;
-  margin: 0 0 8px;
-}
-
 .markdown > h2,
 .markdown > h3,
 .markdown > h4 {
@@ -467,7 +418,7 @@ table td {
 }
 
 .markdown > h2 {
-  font-size: 30px;
+  font-size: 26px;
   font-weight: 700;
   line-height: 1.55;
   color: #191f28;
@@ -476,7 +427,7 @@ table td {
 }
 
 .markdown > h3 {
-  font-size: 24px;
+  font-size: 21px;
   font-weight: 700;
   line-height: 1.6;
   color: #191f28;
@@ -484,78 +435,70 @@ table td {
 }
 
 .markdown > h4 {
-  font-size: 19px;
+  font-size: 17px;
   font-weight: 700;
   line-height: 1.6;
   color: #191f28;
   margin: 24px 0 24px;
 }
 
-.markdown > h3::before {
-  content: none;
+/* 표 — toss.tech 글의 표 값: 모든 칸에 회색 1px 선, 머리줄도 같은 모양 */
+.markdown table {
+  display: table;
+  width: 100%;
+  margin: 24px 0 8px;
+  border-collapse: collapse;
+  font-size: 15px;
+  color: #333d4b;
 }
 
-/* 표 — docs 본문 한정 */
-.markdown table {
-  width: 100%;
-  border-collapse: collapse;
-  background: var(--doc-card-bg);
-  border: 1px solid var(--doc-border);
-  border-radius: 10px;
-  overflow: hidden;
-  margin: 12px 0;
-  display: table;
-  font-size: 0.92rem;
+.markdown tr,
+.markdown tr:nth-child(2n) {
+  border: 0;
+  background: none;
 }
 
 .markdown th,
 .markdown td {
-  padding: 11px 14px;
+  padding: 7px 9px;
+  border: 1px solid #d1d6db;
+  background: none;
   text-align: left;
   vertical-align: top;
-  border-bottom: 1px solid var(--doc-border);
 }
 
 .markdown th {
-  background: var(--doc-code-bg);
-  font-size: 0.88rem;
-  color: var(--doc-muted);
   font-weight: 600;
 }
+/* ── 상자 (:::note 등) — src/lib/remark-admonitions.mjs 가 만드는 구조.
+   toss.tech 글의 상자 값: 종류와 상관없이 테두리 없는 회색 상자 (종류는 아이콘으로만 구분) ── */
 
-.markdown tr:last-child td {
-  border-bottom: none;
-}
-/* ── 상자 (:::note 등) — src/lib/remark-admonitions.mjs 가 만드는 구조 ── */
-
-.admonition {
-  margin-bottom: 1em;
+.markdown .admonition {
+  margin: 24px 0 8px;
+  padding: 20px 24px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 16px;
+  background: #f7f7f7;
+  box-shadow: none;
+  color: #333d4b;
+  font-family: 'Pretendard', sans-serif;
+  font-size: 15px;
 }
 
 .admonitionHeading {
-  font: var(--ifm-heading-font-weight) var(--ifm-h5-font-size) / var(--ifm-heading-line-height) var(--ifm-heading-font-family);
-  text-transform: uppercase;
+  font-weight: 700;
+  line-height: 1.6;
+  color: #191f28;
+}
+
+@media (max-width: 768px) {
+  .markdown .admonition {
+    padding: 16px 18px;
+  }
 }
 
 .admonitionHeading:not(:last-child) {
   margin-bottom: 0.3rem;
-}
-
-.admonitionHeading code {
-  text-transform: none;
-}
-
-.admonitionIcon {
-  display: inline-block;
-  margin-right: 0.4em;
-  vertical-align: middle;
-}
-
-.admonitionIcon svg {
-  display: inline-block;
-  width: 1.6em;
-  height: 1.6em;
-  fill: var(--ifm-alert-foreground-color);
 }
 
 /* 코드 블록(.markdown pre.astro-code)의 아래 여백보다 우선하도록 .admonition 을 붙인다 */

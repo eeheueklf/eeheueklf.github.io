@@ -27,5 +27,11 @@ export function excerpt(post: Post) {
   return first.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 }
 
+// 한국어 1분에 500자쯤 읽는다고 보고, 태그·공백을 뺀 본문 글자 수로 잰다
+export function readingMinutes(post: Post) {
+  const text = (post.rendered?.html ?? '').replace(/<[^>]+>/g, '').replace(/\s+/g, '');
+  return Math.max(1, Math.round(text.length / 500));
+}
+
 const pad = (n: number) => String(n).padStart(2, '0');
 export const formatDate = (date: Date) => `${date.getFullYear()}.${pad(date.getMonth() + 1)}.${pad(date.getDate())}`;

@@ -26,12 +26,6 @@
   text-underline-offset: 3px;
 }
 
-.top span {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
 @media print {
   .top {
     display: none;

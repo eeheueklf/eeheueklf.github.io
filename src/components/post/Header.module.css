@@ -6,8 +6,48 @@
   padding: 1.4rem 1.8rem 1.6rem;
   border: 1px solid rgba(0, 0, 0, 0.1);
   border-radius: 14px;
-  background: rgba(0, 0, 0, 0.018);
+  background: #f7f7f7;
   margin-bottom: 2rem;
+}
+
+.tabbed {
+  border-top-left-radius: 0;
+}
+
+.tab {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  height: 23px;
+  margin-bottom: -1px;
+  padding: 0 10px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-bottom: 0;
+  border-radius: 7px 7px 0 0;
+  background: #f7f7f7;
+  font-family: 'Pretendard', sans-serif;
+  font-size: 11px;
+  color: #3a3a3a;
+}
+
+.tab::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  margin-right: -4px;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  border-radius: 50%;
+  background: #8cff3c;
+}
+
+.tabNum {
+  font-family: 'JetBrains Mono', monospace;
+  font-feature-settings: 'tnum';
+  font-size: 10.5px;
+  color: rgba(0, 0, 0, 0.3);
 }
 
 .ticketTop {
@@ -17,16 +57,12 @@
   margin-bottom: 0.8rem;
 }
 
-.statusTag {
+.readTime {
   font-family: 'Pretendard', sans-serif;
   font-size: 0.68rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.06em;
+  color: rgba(0, 0, 0, 0.35);
 }
-
-.statusFlying   { color: rgba(217, 119, 6, 0.9); }   /* 비행 중 — amber */
-.statusCruising { color: rgba(2, 132, 199, 0.85); }  /* 순항 중 — sky blue */
-.statusLanded   { color: rgba(100, 116, 139, 0.75); } /* 착륙 완료 — slate */
 
 .ticketDate {
   font-family: 'JetBrains Mono', monospace;

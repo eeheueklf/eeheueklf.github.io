@@ -1,7 +1,7 @@
 ---
 import { render } from 'astro:content';
 import Base from '@/src/layouts/Base.astro';
-import { getPosts, categoryOf, fileNumber, formatDate, excerpt } from '@/src/lib/posts';
+import { getPosts, categoryOf, fileNumber, formatDate, excerpt, readingMinutes } from '@/src/lib/posts';
 import frame from '@/src/components/post/Post.module.css';
 import header from '@/src/components/post/Header.module.css';
 import info from '@/src/components/post/Info.module.css';
@@ -13,29 +13,29 @@ export async function getStaticPaths() {
 
 const { post, index, total } = Astro.props;
 const { Content } = await render(post);
-const { title, date, tags, status } = post.data;
+const { title, date, tags } = post.data;
 const category = categoryOf(post);
-const path = ['FILES', category, fileNumber(index, total)].filter(Boolean).join(' / ');
-const statusClass: Record<string, string> = {
-  '비행 중': header.statusFlying,
-  '순항 중': header.statusCruising,
-  '착륙 완료': header.statusLanded,
-};
+const number = fileNumber(index, total);
 ---
 
 <Base title={title} description={excerpt(post)}>
   <div class="page-wrapper">
     <nav class={frame.top} aria-label="사이트 메뉴">
       <a href={category ? `/#${encodeURIComponent(category)}` : '/'}>← files</a>
-      <span>{path}</span>
     </nav>
     <main>
       <article class="container">
         <header class={header.header}>
-          <div class={header.ticket}>
+          {category && (
+            <div class={header.tab}>
+              <span>{category}</span>
+              <span class={header.tabNum}>{number}</span>
+            </div>
+          )}
+          <div class:list={[header.ticket, category && header.tabbed]}>
             <div class={header.ticketTop}>
-              {status ? <span class:list={[header.statusTag, statusClass[status]]}>● {status}</span> : <span />}
               <time class={header.ticketDate} datetime={date.toISOString()}>{formatDate(date)}</time>
+              <span class={header.readTime}>약 {readingMinutes(post)}분</span>
             </div>
             <h1 class="hanna-text">{title}</h1>
             {tags.length > 0 && (

@@ -29,4 +29,4 @@ $ yarn preview   # 빌드 결과를 로컬에서 보기
 
 ### 배포
 
-main 에 릴리스 PR 이 합쳐지면 GitHub Actions 가 빌드해서 gh-pages 로 올린다. [RELEASING.md](RELEASING.md) 참고.
+main 에 올라가면(직접 push 든 PR 이든) GitHub Actions 가 빌드해서 gh-pages 로 올린다. 글 저장소가 바뀌어도(`posts-updated`) 다시 배포한다.

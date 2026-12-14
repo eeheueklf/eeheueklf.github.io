@@ -10,7 +10,6 @@ on:
 
 permissions:
   contents: write
-  pull-requests: read
 
 jobs:
   deploy:
@@ -18,13 +17,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-      - name: Check release PR
-        run: node scripts/release.js check
-        env:
-          GH_TOKEN: ${{ github.token }}
 
       - name: Checkout posts
         uses: actions/checkout@v4
@@ -51,8 +43,3 @@ jobs:
           publish_dir: ./build
           user_name: github-actions[bot]
           user_email: 41898282+github-actions[bot]@users.noreply.github.com
-
-      - name: Publish GitHub release
-        run: node scripts/release.js publish
-        env:
-          GH_TOKEN: ${{ github.token }}

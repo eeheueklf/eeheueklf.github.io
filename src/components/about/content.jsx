@@ -123,7 +123,7 @@ export const AI_AUTOMATION = [
     sub: 'Claude Code로 일한 시간을 채워 주는 Windows 달력 · 개인 프로젝트 · 2026.08 - 운영 중',
     stack: ['Electron', 'React', 'TypeScript', 'electron-updater'],
     items: [
-      <>Claude Code 대화 기록에서 사람이 보낸 글만 골라 작업 구간으로 묶고 로컬 <code>claude -p</code>로 이름을 붙여 플래너 시간 블록으로 제안, 날짜별 토큰 사용량은 달력에 표시</>,
+      'Claude Code 대화 기록에서 사람이 보낸 글만 골라 작업 구간으로 묶고, 세션 제목·커밋 제목으로 PC 안에서 이름을 붙여 시간 블록으로 제안, 날짜별 토큰 사용량은 달력에 표시',
       '매일 직접 쓰며 불편한 점을 고쳐 4개월간 꾸준히 배포',
     ],
     links: [

@@ -108,7 +108,8 @@
   /* 코드 */
   /* --code-area-bg :var(--background-color); */
   --ifm-code-font-size: 14px;
-  --ifm-code-padding-horizontal: 0em;
+  --ifm-code-padding-vertical: 0.1em;
+  --ifm-code-padding-horizontal: 0.4em;
   --ifm-global-shadow-lw: none;
   --ifm-code-border-radius: 10px;
 
@@ -265,13 +266,23 @@ code {
   color: var(--code-text-color);
   /* border: 1px solid #e1e4e8;   */
   border: none;
-  background-color: inherit;
+  background-color: rgba(0, 0, 0, 0.07);
+  border-radius: 5px;
+  font-family: Consolas, ui-monospace, SFMono-Regular, Menlo, 'Pretendard', monospace;
+  font-size: 0.9em;
   vertical-align: 0.01em;
-  letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.markdown a code {
+  color: inherit;
 }
 
 pre code {
   background-color: var(--background-color);
+  font-family: inherit;
 }
 
 .token {
@@ -308,17 +319,6 @@ pre code {
 table {
   font-size: 12px;
   text-align: left;
-}
-
-table code {
-  font-size: 12px;
-  background-color: rgb(238, 238, 238);
-  color: #d63624;
-  padding: 2px 6px;
-}
-
-table code:hover {
-  background-color: rgb(255, 255, 255);
 }
 
 table td {

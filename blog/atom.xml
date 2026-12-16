@@ -1,11 +1,15 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ko"><title>히리로그 Blog</title><id>https://eeheueklf.github.io/blog</id><link href="https://eeheueklf.github.io/blog"/><link rel="self" href="https://eeheueklf.github.io/blog/atom.xml"/><updated>2026-12-16T00:00:00.000Z</updated><entry><title>연금 계산기를 ILP로 다시 짠 기록 (최적 일치 11.2% → 1,000/1,000)🐚</title><id>https://eeheueklf.github.io/blog/dev/ddingtown-calculator-ilp</id><link href="https://eeheueklf.github.io/blog/dev/ddingtown-calculator-ilp"/><updated>2026-12-16T00:00:00.000Z</updated><summary>띵타운 성장 기록!!</summary><content type="html">&lt;p&gt;&lt;em&gt;&lt;a href=&quot;https://ddingtown.vercel.app&quot;&gt;띵타운&lt;/a&gt; 성장 기록!!&lt;/em&gt;&lt;/p&gt;
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ko"><title>히리로그 Blog</title><id>https://eeheueklf.github.io/blog</id><link href="https://eeheueklf.github.io/blog"/><link rel="self" href="https://eeheueklf.github.io/blog/atom.xml"/><updated>2026-12-16T00:00:00.000Z</updated><entry><title>거의 맞던 게임 계산기가 최적을 찾기까지</title><id>https://eeheueklf.github.io/blog/dev/ddingtown-calculator-ilp</id><link href="https://eeheueklf.github.io/blog/dev/ddingtown-calculator-ilp"/><updated>2026-12-16T00:00:00.000Z</updated><summary>띵타운 성장 기록!!</summary><content type="html">&lt;p&gt;&lt;em&gt;&lt;a href=&quot;https://ddingtown.vercel.app&quot;&gt;띵타운&lt;/a&gt; 성장 기록!!&lt;/em&gt;&lt;/p&gt;
 &lt;h2 id=&quot;들어가며&quot;&gt;들어가며&lt;/h2&gt;
+&lt;p&gt;&lt;img __ASTRO_IMAGE_=&quot;{&amp;#x22;src&amp;#x22;:&amp;#x22;img/irasutoya-calculator.webp&amp;#x22;,&amp;#x22;alt&amp;#x22;:&amp;#x22;icon&amp;#x22;,&amp;#x22;index&amp;#x22;:0}&quot;&gt;&lt;/p&gt;
 &lt;p&gt;&lt;a href=&quot;https://ddingtown.vercel.app/&quot;&gt;띵타운&lt;/a&gt;에는 어패류 재고를 넣으면 무엇을 몇 개 만들지 알려 주는 해양 연금 계산기가 있다.&lt;/p&gt;
-&lt;p&gt;예전 계산기는 규칙을 여러 개 붙인 휴리스틱이었는데, 무작위 재고 1,000건으로 돌려 보니 가장 많이 버는 답을 그대로 맞힌 건 &lt;strong&gt;11.2%&lt;/strong&gt; 뿐이었다. 그래서 정수 선형 계획법(&lt;code&gt;ILP&lt;/code&gt;)으로 다시 짰고, 이 글은 모델을 어떻게 세웠는지, 라이브러리를 열어 보고 무엇을 막았는지, 결과를 어떻게 검증했는지 적은 기록이다.&lt;/p&gt;
+&lt;p&gt;예전 계산기는 규칙을 여러 개 붙인 휴리스틱이었는데, 구조상 한계가 있었고 테스트로 확인해보니
+답을 그대로 맞힌 건 &lt;strong&gt;11.2%&lt;/strong&gt; 뿐이었다. 최적해 **100%**를 위해 문제 제약을 고려해서 정수 선형 계획법으로 다시 짜봤고, 사이트에 성공적으로 이식을 완료했다 🥳&lt;/p&gt;
+&lt;p&gt;이 글은 모델을 어떻게 세웠는지, 라이브러리를 열어 보고 무엇을 막았는지, 결과를 어떻게 검증했는지 적은 기록이다.&lt;/p&gt;
 &lt;p&gt;&lt;img __ASTRO_IMAGE_=&quot;{&amp;#x22;src&amp;#x22;:&amp;#x22;img/261104-1.webp&amp;#x22;,&amp;#x22;alt&amp;#x22;:&amp;#x22;&amp;#x22;,&amp;#x22;index&amp;#x22;:0}&quot;&gt;&lt;/p&gt;
 &lt;p&gt;&lt;em&gt;(이 글의 숫자는 띵타운 저장소의 &lt;code&gt;scripts/bench/results&lt;/code&gt;와, 2026-12-15에 &lt;code&gt;solveSeafoodIlp&lt;/code&gt;를 실제로 실행한 값이다. 코드는 비공개 저장소라 필요한 부분만 옮겼다.)&lt;/em&gt;&lt;/p&gt;
 &lt;h2 id=&quot;문제&quot;&gt;문제&lt;/h2&gt;
 &lt;h3 id=&quot;비싼-것부터-만들면&quot;&gt;비싼 것부터 만들면&lt;/h3&gt;
+&lt;p&gt;&lt;img __ASTRO_IMAGE_=&quot;{&amp;#x22;src&amp;#x22;:&amp;#x22;img/irasutoya-octopus.webp&amp;#x22;,&amp;#x22;alt&amp;#x22;:&amp;#x22;icon&amp;#x22;,&amp;#x22;index&amp;#x22;:0}&quot;&gt;&lt;/p&gt;
 &lt;p&gt;3성 어패류만 있다고 해 보자. 재고는 굴 7, 소라 5, 문어 4, 미역 6, 성게 5개다.&lt;/p&gt;
 &lt;table&gt;
 &lt;thead&gt;
@@ -36,6 +40,7 @@
 &lt;p&gt;제일 비싼 무저부터 최대한 만들면 무저 2 + 아쿠아 1로 &lt;strong&gt;66,287&lt;/strong&gt;이다. 그런데 같은 재고로 아쿠아 1 + 나우틸러스 2 + 무저 1을 만들면 &lt;strong&gt;88,236&lt;/strong&gt;이 나온다.&lt;/p&gt;
 &lt;p&gt;무저가 문어 4개를 다 가져가서 나우틸러스를 하나도 못 만든 거였다. 완성품끼리 같은 재료를 나눠 쓰니까 하나씩 욕심내는 방식으로는 최적이 안 나온다.&lt;/p&gt;
 &lt;h3 id=&quot;예전-계산기의-성적&quot;&gt;예전 계산기의 성적&lt;/h3&gt;
+&lt;p&gt;&lt;img __ASTRO_IMAGE_=&quot;{&amp;#x22;src&amp;#x22;:&amp;#x22;img/irasutoya-worried.webp&amp;#x22;,&amp;#x22;alt&amp;#x22;:&amp;#x22;icon&amp;#x22;,&amp;#x22;index&amp;#x22;:0}&quot;&gt;&lt;/p&gt;
 &lt;p&gt;예전 휴리스틱을 무작위 1,000건(seed 7, 어패류 총량 5,000 이하)으로 돌려 본 결과다. &lt;em&gt;(accuracy.json)&lt;/em&gt;&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;최적해와 일치: &lt;strong&gt;11.2%&lt;/strong&gt;&lt;/li&gt;
@@ -95,7 +100,7 @@
 &lt;p&gt;&lt;strong&gt;흐름 보존 &lt;code&gt;bal_*&lt;/code&gt;&lt;/strong&gt; 는 만든 것과 원래 가진 것보다 많이 못 쓰게 한다.&lt;/p&gt;
 &lt;pre class=&quot;astro-code hiri-mono&quot; style=&quot;background-color:#fcfcfc;color:#3e3e3e; overflow-x: auto;&quot; tabindex=&quot;0&quot; data-language=&quot;plaintext&quot;&gt;&lt;code&gt;&lt;span class=&quot;line&quot;&gt;&lt;span&gt;bal_타락 침식의 영약:  x[타락 침식의 영약] − x[무저의 척추]  ≥  −보유량&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
 &lt;p&gt;하한에 &lt;code&gt;−보유 중간재&lt;/code&gt;가 들어가서, 영약을 3개 들고 있으면 직접 만든 것보다 3개 더 쓸 수 있다. 목적함수는 각 변수의 &lt;code&gt;profit&lt;/code&gt; 칸 합을 최대로 하는 것이다.&lt;/p&gt;
-&lt;details&gt;
+&lt;details class=&quot;orca-details&quot;&gt;
 &lt;summary&gt;수식으로 보면: 기호 정리와 읽는 법&lt;/summary&gt;
 &lt;p&gt;계산기에는 부재료 가격 칸이 있지만, 실제로는 비워 두고 쓰는 사용자가 훨씬 많다. 그래서 여기서는 부재료비를 0으로 두고 적었다.&lt;/p&gt;
 &lt;table&gt;
@@ -169,6 +174,7 @@
 &lt;p&gt;완성품은 0.4개를 팔 수 없으니 항상 정수다. 중간재는 부재료비가 있을 때만 정수로 묶었는데, 정수 변수가 적을수록 분기 탐색이 가벼워지기 때문이다.&lt;/p&gt;
 &lt;p&gt;중간재를 반 번(0.5회) 만든 답이 나와도 올림하면 비용은 같고, 어패류 상한도 이미 정수라 제약을 어기지 않는다. 다만 상위 중간재까지 줄줄이 올림해도 늘 맞는다는 보장은 모델 안에 없다. 그래서 답에서 완성품 개수만 꺼내 쓰고(&lt;code&gt;addProductCounts&lt;/code&gt;), 마지막에 &lt;code&gt;simulatePlan&lt;/code&gt;이 게임 규칙대로 다시 만들어 보게 했다. 실행할 수 없는 계획이면 빈 계획으로 바꾼다.&lt;/p&gt;
 &lt;h3 id=&quot;라이브러리를-열어-보니&quot;&gt;라이브러리를 열어 보니&lt;/h3&gt;
+&lt;p&gt;&lt;img __ASTRO_IMAGE_=&quot;{&amp;#x22;src&amp;#x22;:&amp;#x22;img/irasutoya-magnifier.webp&amp;#x22;,&amp;#x22;alt&amp;#x22;:&amp;#x22;icon&amp;#x22;,&amp;#x22;index&amp;#x22;:0}&quot;&gt;&lt;/p&gt;
 &lt;p&gt;&lt;code&gt;javascript-lp-solver&lt;/code&gt; 1.0.3의 &lt;code&gt;dist/index.cjs&lt;/code&gt;를 직접 읽다가 에러 없이 틀리는 곳 세 군데를 찾았다.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;1. 없는 이름의 칸은 조용히 무시된다.&lt;/strong&gt; &lt;code&gt;Model.loadJson&lt;/code&gt;은 변수에 적힌 칸마다 같은 이름의 제약식을 찾아 항을 붙이는데, 식이 없으면 아무 일도 하지 않는다.&lt;/p&gt;
 &lt;pre class=&quot;astro-code hiri-mono&quot; style=&quot;background-color:#fcfcfc;color:#3e3e3e; overflow-x: auto;&quot; tabindex=&quot;0&quot; data-language=&quot;js&quot;&gt;&lt;code&gt;&lt;span class=&quot;line&quot;&gt;&lt;span style=&quot;color:#999999;font-style:italic&quot;&gt;// index.cjs:2808&lt;/span&gt;&lt;/span&gt;
@@ -177,6 +183,7 @@
 &lt;span class=&quot;line&quot;&gt;&lt;span style=&quot;color:#3E3E3E&quot;&gt;const constraintMax = constraintsMax[constraintName];&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;line&quot;&gt;&lt;span style=&quot;color:#3E3E3E&quot;&gt;if (constraintMax !== undefined) constraintMax.addTerm(coefficient, variable);&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
 &lt;p&gt;오타 하나로 제약 하나가 사라질 수 있어서, &lt;code&gt;buildModel&lt;/code&gt;은 칸을 쓸 때(70, 80행) 같은 이름의 제약식도 항상 같이 만든다(71, 81행).&lt;/p&gt;
+&lt;p&gt;&lt;img __ASTRO_IMAGE_=&quot;{&amp;#x22;src&amp;#x22;:&amp;#x22;img/irasutoya-deadline.webp&amp;#x22;,&amp;#x22;alt&amp;#x22;:&amp;#x22;icon&amp;#x22;,&amp;#x22;index&amp;#x22;:0}&quot;&gt;&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;2. 시간이 다 되면 소수 해를 그대로 돌려준다.&lt;/strong&gt; 정수 변수가 있으면 분기 한정(&lt;code&gt;branchAndCut&lt;/code&gt;)으로 푸는데, 루프 조건에 시간이 들어 있다.&lt;/p&gt;
 &lt;pre class=&quot;astro-code hiri-mono&quot; style=&quot;background-color:#fcfcfc;color:#3e3e3e; overflow-x: auto;&quot; tabindex=&quot;0&quot; data-language=&quot;js&quot;&gt;&lt;code&gt;&lt;span class=&quot;line&quot;&gt;&lt;span style=&quot;color:#999999;font-style:italic&quot;&gt;// index.cjs:202&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;line&quot;&gt;&lt;span style=&quot;color:#3E3E3E&quot;&gt;while (!branches.isEmpty() &amp;#x26;&amp;#x26; toleranceFlag &amp;#x26;&amp;#x26; Date.now() &amp;#x3C; terminalTime) {&lt;/span&gt;&lt;/span&gt;
@@ -187,6 +194,7 @@
 &lt;p&gt;재고를 전부 1개씩 넣으면 정수 조건을 뺀 해는 아쿠아 0.2, 나우틸러스 0.2, 무저 0.4로 &lt;strong&gt;17,675&lt;/strong&gt;인데, 진짜 답은 아무것도 못 만드는 &lt;strong&gt;0&lt;/strong&gt;이다. 소수 해를 그대로 썼다면 이만큼 틀린 계획이 나갔을 거다.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;3. 값이 0인 변수는 결과에 키가 없다.&lt;/strong&gt; &lt;code&gt;buildSimplifiedResult&lt;/code&gt;(4482행)가 0이 아닌 값만 넣어서, 꺼내 쓸 때 &lt;code&gt;typeof value !== &quot;number&quot;&lt;/code&gt;부터 확인한다(104, 110행).&lt;/p&gt;
 &lt;h3 id=&quot;희석액-하나가-세-라인을-묶는다&quot;&gt;희석액 하나가 세 라인을 묶는다&lt;/h3&gt;
+&lt;p&gt;&lt;img __ASTRO_IMAGE_=&quot;{&amp;#x22;src&amp;#x22;:&amp;#x22;img/irasutoya-potion.webp&amp;#x22;,&amp;#x22;alt&amp;#x22;:&amp;#x22;icon&amp;#x22;,&amp;#x22;index&amp;#x22;:0}&quot;&gt;&lt;/p&gt;
 &lt;p&gt;1·2·3성 라인은 원래 재료를 나눠 쓰지 않는다. 그런데 &lt;strong&gt;추출된 희석액&lt;/strong&gt;은 침식 방어의 핵 3개, 방어 오염의 결정 2개, 타락 침식의 영약 1개를 먹어서 세 라인을 하나로 묶는다.&lt;/p&gt;
 &lt;p&gt;이러면 분기 갈래 수가 1성 × 2성 × 3성으로 곱해진다. 대부분은 1ms 안에 끝났는데, 2026-12-08 브라우저 측정에서 1,000건 중 1건이 앱의 제한 시간 250ms를 넘겼다. &lt;em&gt;(ilp-browser/summary.json)&lt;/em&gt;&lt;/p&gt;
 &lt;p&gt;그래서 희석액 개수 &lt;code&gt;t&lt;/code&gt;를 먼저 정해 두고, 희석액이 먹을 중간재를 &lt;code&gt;bal_*&lt;/code&gt; 하한에 미리 예약했다(&lt;code&gt;tonicCount&lt;/code&gt;, 71행).&lt;/p&gt;
@@ -217,6 +225,7 @@
 &lt;/ul&gt;
 &lt;p&gt;이 넷은 직접 구현해서 재 보지 않았고, 고를 때 따져 본 내용이다.&lt;/p&gt;
 &lt;h2 id=&quot;결과&quot;&gt;결과&lt;/h2&gt;
+&lt;p&gt;&lt;img __ASTRO_IMAGE_=&quot;{&amp;#x22;src&amp;#x22;:&amp;#x22;img/irasutoya-yay.webp&amp;#x22;,&amp;#x22;alt&amp;#x22;:&amp;#x22;icon&amp;#x22;,&amp;#x22;index&amp;#x22;:0}&quot;&gt;&lt;/p&gt;
 &lt;p&gt;정확도는 모든 조합을 세어 보는 완전탐색과 비교했다. 무작위 1,000건(보유 중간재 있음 500 + 없음 500)에서 &lt;strong&gt;1,000건 모두&lt;/strong&gt; 같은 최적값이 나왔다. &lt;em&gt;(bf-full/summary.json)&lt;/em&gt; 지금도 테스트가 무작위 500건으로 완전탐색과 최적값이 같은지, 계획이 실제로 실행되는지 확인한다(&lt;code&gt;solve-seafood-ilp.test.ts:37&lt;/code&gt;).&lt;/p&gt;
 &lt;table&gt;
 &lt;thead&gt;

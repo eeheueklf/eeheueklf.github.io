@@ -297,6 +297,13 @@ pre code {
   border-radius: 15px;
 }
 
+/* 작은 그림: ![icon](img/x.webp) 은 80px 로 가운데 */
+.markdown img[alt="icon"] {
+  width: 80px;
+  margin: 1.5rem auto;
+  border-radius: 0;
+}
+
 /* 테이블 */
 table {
   font-size: 12px;

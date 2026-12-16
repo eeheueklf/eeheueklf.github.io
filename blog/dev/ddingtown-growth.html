@@ -12,37 +12,36 @@
 <li><a href="/blog/dev/ddingtown-ops-automation">사이드 프로젝트 운영 자동화</a></li>
 <li><a href="/blog/dev/ddingtown-calculator-ilp">거의 맞던 게임 계산기가 최적을 찾기까지</a></li>
 </ol></div></div>
-<p><strong>v0.1부터 v2.28까지</strong></p>
-<p>띵타운은 마인크래프트 사설 서버 '띵타이쿤'의 팬사이트다.</p>
-<p>띵타이쿤을 한창 열심히 하던 두 달째쯤 개발을 시작했다.</p>
+<h2 id="시세를-한눈에-보고-싶어서">시세를 한눈에 보고 싶어서</h2>
+<p>띵타운은 마인크래프트 사설 서버 <strong>띵타이쿤</strong>의 팬사이트로, 띵타이쿤을 한창 열심히 하던 두 달째쯤 개발을 시작했다.</p>
 <p>그때 나는 광부에 푹 빠져 있어서, 열심히 모은 돈으로 돌 1틱 곡괭이를 사려고 했는데 얼마에 사야 하는지 알아보는 것부터 일이었다.<br>
 디스코드 판매 게시판을 계속 들락날락하면서 시세를 확인하는 것도 쉽지 않았다..</p>
 <p>~ 시세를 한눈에 볼 수 없을까? 라는 생각으로 띵타운 개발 시작 ~</p>
-<p>처음엔 거래소가 목적이었다.</p>
-<p>그런데 지금은 채광·재배·해양·사냥 직업별 계산기·정보 모음 사이트가 됐고, 버전도 v0.1에서 어느새 v2.28까지 왔다.</p>
-<p><img alt="alt text" loading="lazy" decoding="async" width="1200" height="362" src="/_astro/260928-3.BmwdDqoJ_2bnjlU.webp"></p>
+<p>처음엔 거래소가 목적이었는데, 지금은 채광·재배·해양·사냥 직업별 계산기·정보 모음 사이트가 됐고, 버전도 v0.1에서 어느새 v2.28까지 왔다.</p>
+<p><img alt="v0.3.0 업데이트 공지" loading="lazy" decoding="async" width="1200" height="362" src="/_astro/260928-3.BmwdDqoJ_2bnjlU.webp"></p>
 <p>기획부터 UI 디자인, DB 설계, 개발, 유저 문의 응대까지 전부 혼자 하고 있다 😅</p>
 <p> </p>
 <h2 id="v01부터-지금까지">v0.1부터 지금까지</h2>
+<p><img alt="띵타운 4월부터 9월까지 타임라인" loading="lazy" decoding="async" width="3144" height="1160" src="/_astro/ddingtown-growth-timeline.DTs52h8z_Z2knWe.webp"></p>
 <p><strong>4월</strong></p>
 <p>4월 23일에 첫 커밋을 했다. 광부인 내가 쓰려고 만든 거라 채광 기능부터 만들었다.</p>
 <p><strong>5월</strong></p>
 <p>5월 2일에 첫 공지를 올렸다. 지금 다시 읽어 보니 개발 시작 이유가 그대로 적혀 있다 😊</p>
 <p><img alt="첫 공지" loading="lazy" decoding="async" width="1200" height="537" src="/_astro/260928-6.8dJtJLRB_21kRVg.webp">
 <em>2026-05-02 첫 공지</em></p>
-<p>5월 4일에는 달성 기록 인증을 붙였다. 유저가 강화 기록 같은 걸 인증 신청하면 내가 확인하고 승인하는 기능이다.</p>
+<p>5월 4일에는 달성 기록 인증(지금의 명예의 전당)을 붙였다. 유저가 강화 기록 같은 걸 인증 신청하면 내가 확인하고 승인하는 기능이다.</p>
 <p>5월 10일부터는 제작 계산기를 만들었다. 가진 재료로 뭘 만들어야 제일 이득인지 계산해 주는 기능이다.</p>
-<p>그런데 처음엔 무작위로 여러 번 돌려 보는 방식이라 돌릴 때마다 결과가 달랐다.. 그래서 13일에 무작위 없이 계산하는 방식으로 바꿨다.</p>
+<p>그런데 처음엔 무작위로 여러 번 돌려 보는 방식이라 돌릴 때마다 결과가 달랐다.. 그래서 5월 13일에 무작위 없이 계산하는 방식으로 바꿨다.</p>
 <p>그리고 5월 21일, <strong>v1.0.0</strong>을 찍었다 🥳</p>
 <p><strong>6월</strong></p>
 <p>6월 5일에 스킬트리를 만들었다. 직업별 스킬을 찍어 보고 저장해 두는 기능이다.</p>
 <p>찍을 때마다 저장 요청이 가지 않게, 손을 멈추고 1.5초가 지나면 한 번에 저장한다.</p>
 <p>6월 21일에는 수익 영수증을 만들었다. 그날 번 걸 넣으면 영수증 모양으로 수익을 보여 준다.</p>
 <p><strong>7~8월</strong></p>
-<p>요청이 늘면서 사이트가 두 번이나 멈췄다.. 이 얘기는 다음 글에 따로 적었다.</p>
-<p>이때 잘 안 쓰던 거래 게시판 페이지도 지웠다. 그리고 8월 19일 v2.22.0에서 이미지를 전부 <code>Cloudflare R2</code>로 옮겼다.</p>
+<p>요청이 늘면서 사이트가 멈췄다.. 이 얘기는 <a href="/blog/dev/vercel-next-image">다음 글</a>에 따로 적었다.</p>
+<p>이때 잘 안 쓰던 거래 게시판 페이지도 지웠고, 8월 19일 v2.22.0에서는 이미지를 전부 <code>Cloudflare R2</code>로 옮겼다.</p>
 <p><strong>8월 말 ~ 9월</strong></p>
-<p>8월 31일 v2.24.0에서 플로리스트 영수증을, 9월 1일 v2.24.1에서 해양 영수증에 물고기를 추가했다.</p>
+<p>8월 31일 v2.24.0에서 플로리스트 영수증을 만들고, 9월 1일 v2.24.1에서는 해양 영수증에 물고기를 더했다.</p>
 <p><img alt="v2.24.1 업데이트 공지" loading="lazy" decoding="async" width="1200" height="675" src="/_astro/260928-5.McS08lM6_2syFP2.webp">
 <em>2026-09-01 v2.24.1 업데이트 공지</em></p>
 <p>그렇게 지금은 v2.28.0이다!</p>
@@ -50,22 +49,21 @@
 <em>v2.28.0 홈 화면</em></p>
 <p> </p>
 <h2 id="수치">수치</h2>
-<p>최근 3개월 동안 <strong>20,832명</strong> 방문 <em>(Vercel Analytics, 중복 포함)</em><br>
-<img alt="visitors" loading="lazy" decoding="async" width="1200" height="681" src="/_astro/260928-2.CsOlzN7m_2tKS1Q.webp"></p>
-<p>회원 수 <strong>999명</strong> <em>(Supabase Database)</em>
-<img alt="profiles" loading="lazy" decoding="async" width="1200" height="635" src="/_astro/260928-1.Dz3KWg5W_ZVVGnn.webp"></p>
-<p>요청 수는 5월엔 <strong>2,217</strong>건이었는데 6월엔 <strong>4,607</strong>건으로 한 달 만에 두 배가 넘었다. <em>(Vercel Analytics)</em><br>
-<img alt="total requests" loading="lazy" decoding="async" width="1240" height="319" src="/_astro/260928-0.Brmp3_ZF_Z1JENbY.webp"></p>
+<p>최근 3개월 동안 <strong>20,832명</strong> 방문 <em>(Vercel Analytics, 중복 포함)</em></p>
+<p><img alt="visitors" loading="lazy" decoding="async" width="1200" height="681" src="/_astro/260928-2.CsOlzN7m_2tKS1Q.webp"></p>
+<p>회원 수 <strong>999명</strong> <em>(Supabase Database)</em></p>
+<p><img alt="profiles" loading="lazy" decoding="async" width="1200" height="635" src="/_astro/260928-1.Dz3KWg5W_ZVVGnn.webp"></p>
+<p>요청 수는 5월엔 <strong>2,217건</strong>이었는데 6월엔 <strong>4,607건</strong>으로 한 달 만에 두 배가 넘었다. <em>(Vercel Analytics)</em></p>
+<p><img alt="total requests" loading="lazy" decoding="async" width="1240" height="319" src="/_astro/260928-0.Brmp3_ZF_Z1JENbY.webp"></p>
 <hr>
 <h2 id="여담">여담</h2>
 <p>내가 쓰려고 정말 편하게 만들어보자는 생각으로 만든 건데, 솔직히 이렇게 많은 분들이 써주실 줄은 몰랐다 ㅠ</p>
 <p>처음에 인증 한 건 올라올 때마다 확인했던 게 엊그제인데 벌써 1,000명 가까이 등록해 주신 게 놀랍다..</p>
 <p>사이트 특성상 게임 접속자 수만큼이 한계일 거라 생각했는데, 생각보다 많이 들어와서 신기하다.</p>
 <p>쓰는 사람이 생기니까 업데이트도 계속 하게 된다~!</p>
-<p><img alt="alt text" loading="lazy" decoding="async" width="1200" height="362" src="/_astro/260928-4.B1jZOc-u_Z1HrHoM.webp"></p>
-<p>내 주변 해양인 단 한 명의 연금 데이터로는 테스트가 잘 안돼서 디스코드에 테스터 모집글을 올렸던 적이 있었는데, 세 분이 연락을 주셨다.</p>
-<p>총 다섯 분이 의견과 피드백을 내주셨다. 덕분에 기능을 더 정확하고 편하게 완성했던 것 같다 🥹</p>
-<p>깃허브 Contributors 칸처럼 사이트에도 '도움주신분들' 칸을 만들어 두었다.</p>
+<p><img alt="연금 계산기 테스터 모집글" loading="lazy" decoding="async" width="1200" height="362" src="/_astro/260928-4.B1jZOc-u_Z1HrHoM.webp"></p>
+<p>내 주변 해양인 단 한 명의 연금(해양 직업 제작) 데이터로는 테스트가 잘 안돼서 디스코드에 테스터 모집글을 올렸던 적이 있었는데, 총 다섯 분이 의견과 피드백을 내주셨다. 덕분에 기능을 더 정확하고 편하게 완성했던 것 같다 🥹</p>
+<p><code>GitHub</code> Contributors 칸처럼 사이트에도 '도움주신분들' 칸을 만들어 두었다.</p>
 <p>띵타운이 여기까지 오기까지 의견을 주셨던 많은 분들이 떠오르는데,, 이 글을 빌려 다시 감사하다는 말씀을 전합니다!!🫶</p>
 <p> </p>
 <hr>

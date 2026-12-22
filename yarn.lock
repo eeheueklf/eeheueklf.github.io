@@ -1322,6 +1322,11 @@ fsevents@~2.3.3:
   resolved "https://registry.yarnpkg.com/fsevents/-/fsevents-2.3.3.tgz#cac6407785d03675a2a5e1a5305c697b347d90d6"
   integrity sha512-5xoDfX+fL7faATnagmWPpbFtwh/R77WmMMqqHGS65C3vvB0YHrgF+B1YmZ3441tMj5n63k0212XNoJwzlhffQw==
 
+galmuri@^2.40.3:
+  version "2.40.3"
+  resolved "https://registry.yarnpkg.com/galmuri/-/galmuri-2.40.3.tgz#8eaa5ee9761d19030807254c5cf357a08958c05e"
+  integrity sha512-eXflXih1AWy2J+jWeT5sGVj4PUCb1bMK7lnwKDKMzEd3lx+F6myuxqp6c0eZlD7EMXOicUYaM+FH7DAoQ7mWbw==
+
 get-tsconfig@5.0.0-beta.7:
   version "5.0.0-beta.7"
   resolved "https://registry.yarnpkg.com/get-tsconfig/-/get-tsconfig-5.0.0-beta.7.tgz#f49da08865073fbd1b4d87cb22de42a4f2854d5c"

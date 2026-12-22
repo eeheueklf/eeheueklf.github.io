@@ -1,7 +1,6 @@
 ---
 import Base from '@/src/layouts/Base.astro';
 import FileDrawer from '@/src/components/home/FileDrawer.jsx';
-import styles from '@/src/components/home/FileDrawer.module.css';
 import { getPosts, permalink, categoryOf } from '@/src/lib/posts';
 
 const posts = (await getPosts()).map(post => ({
@@ -13,9 +12,6 @@ const posts = (await getPosts()).map(post => ({
 ---
 
 <Base description="프론트엔드 개발블로그" fullPretendard>
-  <div class={styles.page}>
-    <main class={styles.main}>
-      <FileDrawer client:load posts={posts} />
-    </main>
-  </div>
+  <script is:inline>try{if(localStorage.getItem('home-view')==='folder')document.documentElement.dataset.homeView='folder'}catch{}</script>
+  <FileDrawer client:load posts={posts} />
 </Base>

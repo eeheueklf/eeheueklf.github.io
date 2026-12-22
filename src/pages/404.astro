@@ -4,10 +4,10 @@ import styles from '@/src/components/home/FileDrawer.module.css';
 ---
 
 <Base title="페이지를 찾을 수 없습니다">
-  <div class={styles.page}>
-    <main class={styles.main}>
-      <p class={styles.mono}>FILES / 404</p>
-      <p>찾는 파일이 서류철에 없어요. <a href="/">← files</a></p>
-    </main>
-  </div>
+  <main class={styles.fh}>
+    <div class={styles['fh-folder']}>
+      <p class={styles['fh-px']}>FILES / 404</p>
+      <p>찾는 파일이 서류철에 없어요. <a class={styles['fh-px']} href="/">← files</a></p>
+    </div>
+  </main>
 </Base>

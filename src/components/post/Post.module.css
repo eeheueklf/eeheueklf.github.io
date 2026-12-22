@@ -42,3 +42,15 @@
   color: rgba(0, 0, 0, 0.25);
   letter-spacing: 0.06em;
 }
+
+.comments {
+  max-width: var(--ifm-container-width);
+  margin: 0 auto;
+  padding: 48px var(--ifm-spacing-horizontal) 0;
+}
+
+@media print {
+  .comments {
+    display: none;
+  }
+}

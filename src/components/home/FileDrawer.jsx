@@ -35,6 +35,22 @@ function scoreOf(title, query) {
 
 const A4_WIDTH_PX = 210 * 96 / 25.4;
 const DOC_OPEN = 162;
+const STIFFNESS = 100;
+const DAMPING = 16;
+const SUBSTEP = 1 / 120;
+const FOLD_STEP = 4;
+const FOLDS = 3;
+
+const foldHeight = p => Math.min(p * PAPERS_PER_PAGE, FOLDS) * FOLD_STEP;
+
+function openGap(cat, p) {
+  if (cat.doc) return DOC_OPEN;
+  const n = cat.ps.length;
+  if (n <= PAPERS_PER_PAGE) return 46 + n * PAPER_STEP;
+  const left = Math.min(PAPERS_PER_PAGE, n - p * PAPERS_PER_PAGE);
+  const last = (p + 1) * PAPERS_PER_PAGE >= n;
+  return 46 + foldHeight(p) + (left + (last ? 0 : 1)) * PAPER_STEP;
+}
 
 // 데모(설치형은 릴리스)가 있는 프로젝트를 서류철 맨 앞 'apps' 칸의 종이로. 글처럼 최신 개발순, 번호는 오래된 것부터.
 const APPS = [...PROJECTS, ...AI_AUTOMATION].flatMap(project => {
@@ -75,28 +91,28 @@ export default function FileDrawer({ posts }) {
   const years = posts.map(post => new Date(post.date).getFullYear());
 
   const [sel, setSel] = useState(-1);
-  const [entered, setEntered] = useState(0);
   const [page, setPage] = useState(0);
   const [query, setQuery] = useState('');
   const stageRef = useRef(null);
   const svgRef = useRef(null);
   const coverRef = useRef(null);
   const pocketRefs = useRef([]);
-  const paperRefs = useRef([]);
   const anim = useRef(null);
+  const shownRef = useRef({ sel: -1, page: 0 });
   if (!anim.current) {
     anim.current = {
-      off: new Array(N + 1).fill(0), tgt: new Array(N + 1).fill(0),
-      breathe: 0, hovering: false, sel: -1, raf: null, place: () => {}, kick: () => {},
+      off: new Array(N + 1).fill(0), vel: new Array(N + 1).fill(0), tgt: new Array(N + 1).fill(0),
+      breathe: 0, hovering: false, sel: -1, reduce: false, last: 0, raf: null, place: () => {}, kick: () => {},
     };
   }
 
   useEffect(() => {
     const a = anim.current;
     const stage = stageRef.current;
-    const gap = POCKET_GAP + a.breathe;
+    a.reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     a.place = () => {
+      const gap = POCKET_GAP + a.breathe;
       const W = Math.min(540, stage.clientWidth - 70);
       const L = Math.round((stage.clientWidth - W) / 2);
       const y = [];
@@ -108,14 +124,10 @@ export default function FileDrawer({ posts }) {
       pocketRefs.current.forEach((el, k) => {
         if (!el) return;
         Object.assign(el.style, { left: `${L}px`, width: `${W}px`, top: `${y[k]}px`, height: `${coverBot - 8 - y[k]}px` });
-        el.firstChild.nextSibling.style.left = `${14 + k * ((W - 28 - TAB_W) / Math.max(1, N - 1))}px`;
+        el.style.setProperty('--scale', (W - 28) / A4_WIDTH_PX);
+        el.lastChild.style.left = `${14 + k * ((W - 28 - TAB_W) / Math.max(1, N - 1))}px`;
       });
       Object.assign(coverRef.current.style, { left: `${L - 6}px`, width: `${W + 12}px`, top: `${coverTop}px`, height: `${COVER_H}px` });
-      paperRefs.current.forEach((el, j) => {
-        if (!el || a.sel < 0) return;
-        Object.assign(el.style, { left: `${L + 14}px`, width: `${W - 28}px`, top: `${y[a.sel] + TAB + 14 + j * PAPER_STEP}px` });
-        el.style.setProperty('--scale', (W - 28) / A4_WIDTH_PX);
-      });
       const side = (x, dir) => {
         const pts = [[x, y[0] + TAB + 6]];
         for (let k = 0; k < N; k++) {
@@ -139,18 +151,28 @@ export default function FileDrawer({ posts }) {
       stage.dataset.ready = '';
     };
 
-    const step = () => {
+    const step = now => {
+      const dt = a.last ? Math.min(0.064, (now - a.last) / 1000) : 1 / 60;
+      a.last = now;
+      const ease = rate => (a.reduce ? 1 : 1 - (1 - rate) ** (dt * 60));
       let moving = false;
       for (let i = 0; i <= N; i++) {
-        a.off[i] += (a.tgt[i] - a.off[i]) * 0.2;
-        if (Math.abs(a.tgt[i] - a.off[i]) > 0.3) moving = true;
-        else a.off[i] = a.tgt[i];
+        if (!a.reduce) {
+          for (let t = 0; t < dt; t += SUBSTEP) {
+            const h = Math.min(SUBSTEP, dt - t);
+            a.vel[i] += (STIFFNESS * (a.tgt[i] - a.off[i]) - DAMPING * a.vel[i]) * h;
+            a.off[i] += a.vel[i] * h;
+          }
+        }
+        if (Math.abs(a.tgt[i] - a.off[i]) > 0.3 || Math.abs(a.vel[i]) > 5) moving = true;
+        else { a.off[i] = a.tgt[i]; a.vel[i] = 0; }
       }
       const breatheTo = a.hovering && a.sel < 0 ? 7 : 0;
-      if (Math.abs(breatheTo - a.breathe) > 0.1) { a.breathe += (breatheTo - a.breathe) * 0.25; moving = true; }
+      if (Math.abs(breatheTo - a.breathe) > 0.1) { a.breathe += (breatheTo - a.breathe) * ease(0.25); moving = true; }
       else a.breathe = breatheTo;
       a.place();
       a.raf = moving ? requestAnimationFrame(step) : null;
+      if (!moving) a.last = 0;
     };
     a.kick = () => { if (!a.raf) a.raf = requestAnimationFrame(step); };
 
@@ -171,21 +193,14 @@ export default function FileDrawer({ posts }) {
   useEffect(() => {
     const a = anim.current;
     a.sel = sel;
-    const doc = sel >= 0 && cats[sel].doc;
-    const total = sel < 0 ? 0 : cats[sel].ps.length;
-    const slots = Math.min(total, PAPERS_PER_PAGE) + (total > PAPERS_PER_PAGE ? 1 : 0);
-    const dy = sel < 0 ? 0 : doc ? DOC_OPEN : 46 + slots * PAPER_STEP;
+    const dy = sel < 0 ? 0 : openGap(cats[sel], page);
     for (let i = 0; i <= N; i++) a.tgt[i] = sel >= 0 && i > sel ? dy : 0;
-    a.place();
     a.kick();
-    const count = sel < 0 ? 0 : doc ? 1 : Math.min(PAPERS_PER_PAGE, total - page * PAPERS_PER_PAGE) + (total > PAPERS_PER_PAGE ? 1 : 0);
-    const timers = [];
-    for (let j = 0; j < count; j++) timers.push(setTimeout(() => setEntered(j + 1), 120 + j * 45));
-    return () => timers.forEach(clearTimeout);
   }, [sel, page]);
 
+  useEffect(() => { shownRef.current = { sel, page }; });
+
   function openPocket(k) {
-    setEntered(0);
     setPage(0);
     setSel(k);
     // 연 칸을 주소에 남겨, 글에서 뒤로 오면 그 칸이 다시 열린다. 최근 글 칸은 기본값이라 주소를 비운다
@@ -203,7 +218,7 @@ export default function FileDrawer({ posts }) {
     }));
     if (!best) return;
     if (best.k !== sel) openPocket(best.k);
-    if (best.k !== sel || best.p !== page) { setEntered(0); setPage(best.p); }
+    if (best.k !== sel || best.p !== page) setPage(best.p);
   }
 
   function onKeyDown(e) {
@@ -215,10 +230,7 @@ export default function FileDrawer({ posts }) {
   const hover = on => () => { anim.current.hovering = on; if (anim.current.sel < 0) anim.current.kick(); };
   const isDoc = sel >= 0 && cats[sel].doc;
   const total = sel < 0 ? 0 : cats[sel].ps.length;
-  const from = page * PAPERS_PER_PAGE;
-  const papers = sel < 0 ? [] : cats[sel].ps.slice(from, from + PAPERS_PER_PAGE);
   const paged = total > PAPERS_PER_PAGE;
-  const lastPage = from + papers.length >= total;
   // 가장 높은 점수의 글만 강조한다 (흔한 단어 하나만 맞은 글까지 칠하지 않게)
   const top = Math.max(0, ...cats.flatMap(cat => cat.ps.map(file => scoreOf(file.title, query))));
   const isHit = file => top > 0 && scoreOf(file.title, query) === top;
@@ -226,8 +238,88 @@ export default function FileDrawer({ posts }) {
   const hits = cats.reduce((sum, cat) => sum + hitCount(cat), 0);
 
   function turnPage() {
-    setEntered(0);
-    setPage(lastPage ? 0 : page + 1);
+    setPage(page + 1);
+  }
+
+  function tilt(e) {
+    const paper = e.target.closest(`.${styles.paper}`);
+    if (!paper) return;
+    const r = paper.getBoundingClientRect();
+    paper.style.setProperty('--tilt', ((e.clientX - r.left) / r.width) * 2 - 1);
+  }
+
+  function papersOf(cat, k) {
+    if (cat.doc) {
+      return (
+        <div className={clsx(styles.paper, styles.docPaper)} style={{ top: TAB + 14 }}>
+          <div className={styles.docScale} aria-hidden="true" inert="">
+            <ResumePreview />
+          </div>
+          <a href="/about" className={styles.docLink} aria-label="이력서 전체 보기" />
+        </div>
+      );
+    }
+    const n = cat.ps.length;
+    const p = sel === k ? page : 0;
+    const from = p * PAPERS_PER_PAGE;
+    const foldH = foldHeight(p);
+    const prevFrom = (shownRef.current.sel === k ? shownRef.current.page : 0) * PAPERS_PER_PAGE;
+    const back = from < prevFrom;
+    const onPage = (i, start) => i >= start && i < start + PAPERS_PER_PAGE;
+    const pageTop = TAB + 14 + foldH + PAPERS_PER_PAGE * PAPER_STEP;
+    const last = from + PAPERS_PER_PAGE >= n;
+    const topOf = i => {
+      if (i < from) return TAB + 14 + Math.max(0, i - from + FOLDS) * FOLD_STEP;
+      if (i < from + PAPERS_PER_PAGE) return TAB + 14 + foldH + (i - from) * PAPER_STEP;
+      return pageTop + 12;
+    };
+    return (
+      <>
+        {from > 0 && (
+          <button
+            type="button"
+            className={styles.foldBtn}
+            style={{ top: TAB + 4, height: foldH + 10 }}
+            onClick={() => setPage(p - 1)}
+            aria-label={`이전 쪽 (${from - PAPERS_PER_PAGE + 1}–${from})`}
+          />
+        )}
+        {cat.ps.map((file, i) => {
+          const away = i < from || i >= from + PAPERS_PER_PAGE;
+          const props = {
+            className: clsx(styles.paper, isHit(file) && styles.hit, i < from && styles.folded, i >= from + PAPERS_PER_PAGE && styles.after, back && onPage(i, prevFrom) && styles.leaving, !onPage(i, from) && !onPage(i, prevFrom) && styles.jump),
+            style: { top: topOf(i), '--d': `${back ? (PAPERS_PER_PAGE - 1 - (i % PAPERS_PER_PAGE)) * 6 : (i % PAPERS_PER_PAGE) * 18}ms` },
+            inert: away ? '' : undefined,
+            'aria-hidden': away || undefined,
+            children: (
+              <>
+                <span className={clsx(styles.paperNum, styles.mono)}>{file.num}</span>
+                <span className={styles.paperTitle}>{file.title}</span>
+                {file.fresh && <span className={clsx(styles.fresh, styles.mono)}>NEW</span>}
+                <span className={clsx(styles.paperDate, styles.mono)}>{file.side}</span>
+              </>
+            ),
+          };
+          return file.external
+            ? <a key={file.key} href={file.to} target="_blank" rel="noopener noreferrer" {...props} />
+            : <a key={file.key} href={file.to} {...props} />;
+        })}
+        {n > PAPERS_PER_PAGE && (
+          <button
+            type="button"
+            className={clsx(styles.paper, styles.bundle, last && styles.spent)}
+            style={{ top: pageTop }}
+            inert={last ? '' : undefined}
+            aria-hidden={last || undefined}
+            onClick={turnPage}
+          >
+            <span className={clsx(styles.paperNum, styles.mono)}>PAGE</span>
+            <span className={styles.paperTitle}>{`다음 ${Math.max(0, Math.min(PAPERS_PER_PAGE, n - from - PAPERS_PER_PAGE))}편 →`}</span>
+            <span className={clsx(styles.paperDate, styles.mono)}>{from + 1}–{Math.min(from + PAPERS_PER_PAGE, n)} / {n}</span>
+          </button>
+        )}
+      </>
+    );
   }
 
   return (
@@ -261,58 +353,15 @@ export default function FileDrawer({ posts }) {
             style={{ zIndex: 10 + k * 100 }}
           >
             <div className={styles.body} />
+            <div className={styles.papers} inert={sel === k ? undefined : ''} onPointerMove={tilt}>
+              {papersOf(cat, k)}
+            </div>
             <button type="button" className={clsx(styles.tab, query && !cat.doc && hitCount(cat) === 0 && styles.miss)} onClick={() => openPocket(sel === k ? -1 : k)} aria-expanded={sel === k}>
               <span>{cat.c}</span>
               <span className={clsx(styles.count, styles.mono)}>{cat.doc ? 'A4' : String(query ? hitCount(cat) : cat.ps.length).padStart(2, '0')}</span>
             </button>
           </div>
         ))}
-        {papers.map((file, j) => {
-          const props = {
-            ref: el => { paperRefs.current[j] = el; },
-            className: clsx(styles.paper, j < entered && styles.in, isHit(file) && styles.hit),
-            style: { zIndex: 10 + sel * 100 + 1 + j },
-            children: (
-              <>
-                <span className={clsx(styles.paperNum, styles.mono)}>{file.num}</span>
-                <span className={styles.paperTitle}>{file.title}</span>
-                {file.fresh && <span className={clsx(styles.fresh, styles.mono)}>NEW</span>}
-                <span className={clsx(styles.paperDate, styles.mono)}>{file.side}</span>
-              </>
-            ),
-          };
-          const key = `${sel}-${page}-${file.key}`;
-          return file.external
-            ? <a key={key} href={file.to} target="_blank" rel="noopener noreferrer" {...props} />
-            : <a key={key} href={file.to} {...props} />;
-        })}
-        {paged && (
-          <button
-            type="button"
-            key={`${sel}-${page}-turn`}
-            ref={el => { paperRefs.current[papers.length] = el; }}
-            className={clsx(styles.paper, papers.length < entered && styles.in)}
-            style={{ zIndex: 10 + sel * 100 + 1 + papers.length }}
-            onClick={turnPage}
-          >
-            <span className={clsx(styles.paperNum, styles.mono)}>PAGE</span>
-            <span className={styles.paperTitle}>{lastPage ? '처음으로 ↺' : `다음 ${Math.min(PAPERS_PER_PAGE, total - from - papers.length)}편 →`}</span>
-            <span className={clsx(styles.paperDate, styles.mono)}>{from + 1}–{from + papers.length} / {total}</span>
-          </button>
-        )}
-        {isDoc && (
-          <div
-            key={sel}
-            ref={el => { paperRefs.current[0] = el; }}
-            className={clsx(styles.paper, styles.docPaper, entered > 0 && styles.in)}
-            style={{ zIndex: 10 + sel * 100 + 1 }}
-          >
-            <div className={styles.docScale} aria-hidden="true" inert="">
-              <ResumePreview />
-            </div>
-            <a href="/about" className={styles.docLink} aria-label="이력서 전체 보기" />
-          </div>
-        )}
         <div ref={coverRef} className={styles.cover} onClick={() => openPocket(-1)}>
           <div className={styles.flap} />
           <span className={styles.btn} />

@@ -1,0 +1,99 @@
+import { useEffect, useRef } from 'react';
+import clsx from 'clsx';
+import styles from './FileDrawer.module.css';
+
+const FAN = 5;
+const DRAG_START = 4;
+
+// 펼친 아이콘을 끌어 옮긴다. 옮긴 만큼은 translate 에 쓰고(펼친 자세 transform 과 따로), 끌었으면 놓을 때 링크를 열지 않는다
+const drag = {
+  onPointerDown(e) {
+    if (e.button !== 0) return;
+    const el = e.currentTarget;
+    el.setPointerCapture(e.pointerId);
+    const s = Number(el.closest(`.${styles.folder}`).style.getPropertyValue('--s')) || 1;
+    el.drag = { s, x: e.clientX, y: e.clientY, dx: el.drag?.dx ?? 0, dy: el.drag?.dy ?? 0, moved: false };
+  },
+  onPointerMove(e) {
+    const d = e.currentTarget.drag;
+    if (!d || !e.currentTarget.hasPointerCapture(e.pointerId)) return;
+    const mx = e.clientX - d.x;
+    const my = e.clientY - d.y;
+    if (!d.moved && Math.hypot(mx, my) < DRAG_START) return;
+    d.moved = true;
+    e.currentTarget.classList.add(styles.dragging);
+    e.currentTarget.style.translate = `${d.dx + mx / d.s}px ${d.dy + my / d.s}px`;
+  },
+  onPointerUp(e) {
+    const el = e.currentTarget;
+    const d = el.drag;
+    el.classList.remove(styles.dragging);
+    if (!d?.moved) return;
+    d.dx += (e.clientX - d.x) / d.s;
+    d.dy += (e.clientY - d.y) / d.s;
+  },
+  onClick(e) {
+    if (e.currentTarget.drag?.moved) e.preventDefault();
+  },
+};
+
+// 닫히면 폴더 폭에 나란히 깊숙이 꽂히고, 열리면 가운데가 가장 높은 포물선을 따라 일정한 간격으로 펼쳐진다
+function pose(t, open) {
+  if (!open) return `translate(${28 * t}px, ${60 + 2 * Math.abs(t)}px) rotate(${3 * t}deg) scale(0.78)`;
+  return `translate(${86 * t}px, ${-150 + 7 * t * t}px) rotate(${9 * t}deg) scale(0.9)`;
+}
+
+function Card({ file, hit, onShowAll }) {
+  if (file.more) {
+    return (
+      <button type="button" className={clsx(styles.fCard, styles.fMore, styles.mono)} onClick={onShowAll}>
+        전체 {file.more}개<br />서류철에서 →
+      </button>
+    );
+  }
+  return (
+    <a href={file.to} target="_blank" rel="noopener noreferrer" className={clsx(styles.fCard, styles.fApp, hit && styles.hit)} aria-label={file.title} draggable="false" {...drag}>
+      <img src={file.icon} alt="" draggable="false" decoding="async" />
+    </a>
+  );
+}
+
+// 폴더 모드: apps 칸 하나만 폴더로. 열림은 서류철과 같은 sel 이고, 위치(left/top/--s)는 FileDrawer 의 place() 가 쓴다.
+export default function AppsFolder({ cat, open, query, isHit, onToggle, onShowAll }) {
+  const fan = cat.ps.length > FAN ? [...cat.ps.slice(0, FAN), { key: 'more', more: cat.ps.length }] : cat.ps;
+  const hits = cat.ps.filter(isHit).length;
+  const count = `${query ? hits : cat.ps.length} ${query ? 'hits' : 'files'}`;
+  const filesRef = useRef(null);
+
+  // 닫으면 옮겨 둔 아이콘을 폴더 속 제자리로 돌린다
+  useEffect(() => {
+    if (open) return;
+    filesRef.current.querySelectorAll(`.${styles.fApp}`).forEach(el => {
+      el.drag = null;
+      el.style.translate = '';
+    });
+  }, [open]);
+  return (
+    <div className={styles.folder} data-open={open || undefined}>
+      <div className={styles.fInner}>
+        <div className={styles.fBack} />
+        <ul ref={filesRef} className={styles.fFiles} inert={open ? undefined : ''} aria-label={`${cat.c} 파일`}>
+          {fan.map((file, j) => {
+            const t = j - (fan.length - 1) / 2;
+            return (
+              <li key={file.key} style={{ zIndex: 10 - Math.round(Math.abs(t) * 2), '--d': `${j * 40}ms`, '--t': t, '--pose': pose(t, open) }}>
+                <Card file={file} hit={!file.more && isHit(file)} onShowAll={onShowAll} />
+              </li>
+            );
+          })}
+        </ul>
+        <div className={styles.fFront} aria-hidden="true" />
+        <button type="button" className={styles.fTrigger} aria-expanded={open} aria-label={`${cat.c} 폴더, ${count}`} onClick={onToggle} />
+        <p className={clsx(styles.fLabel, query && hits === 0 && styles.miss)} aria-hidden="true">
+          <span className={styles.fName}>{cat.c}</span>
+          <span className={styles.fCount}>{count}</span>
+        </p>
+      </div>
+    </div>
+  );
+}

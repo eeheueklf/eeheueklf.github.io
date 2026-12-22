@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import clsx from 'clsx';
 import { CATEGORIES } from '@/src/data/categories';
 import { AI_AUTOMATION, PROJECTS } from '../about/content';
 import { ResumePreview } from '../about/Resume';
+import AppsFolder from './AppsFolder';
 import styles from './FileDrawer.module.css';
 
 const pad = n => String(n).padStart(2, '0');
@@ -41,6 +42,10 @@ const SUBSTEP = 1 / 120;
 const FOLD_STEP = 4;
 const FOLDS = 3;
 
+const MORPH_MS = 480;
+const FOLDER_TOP = 230;
+const FOLDER_BOTTOM = 160;
+
 const foldHeight = p => Math.min(p * PAPERS_PER_PAGE, FOLDS) * FOLD_STEP;
 
 function openGap(cat, p) {
@@ -63,6 +68,7 @@ const APPS = [...PROJECTS, ...AI_AUTOMATION].flatMap(project => {
   num: `APP.${String(apps.length - i).padStart(2, '0')}`,
   title: `${project.name} — ${kind}`,
   side: period.replace(/\s*\(.*\)$/, ''),
+  icon: project.icon,
   to: demo.href,
   external: true,
 }));
@@ -88,11 +94,14 @@ export default function FileDrawer({ posts }) {
   const N = cats.length;
   const newest = files.find(file => file.category);
   const latest = Math.max(0, cats.findIndex(cat => cat.ps.includes(newest)));
+  const appsK = cats.findIndex(cat => cat.c === 'apps');
   const years = posts.map(post => new Date(post.date).getFullYear());
 
   const [sel, setSel] = useState(-1);
   const [page, setPage] = useState(0);
   const [query, setQuery] = useState('');
+  const [mode, setMode] = useState('drawer');
+  const morphRef = useRef(null);
   const stageRef = useRef(null);
   const svgRef = useRef(null);
   const coverRef = useRef(null);
@@ -102,9 +111,21 @@ export default function FileDrawer({ posts }) {
   if (!anim.current) {
     anim.current = {
       off: new Array(N + 1).fill(0), vel: new Array(N + 1).fill(0), tgt: new Array(N + 1).fill(0),
-      breathe: 0, hovering: false, sel: -1, reduce: false, last: 0, raf: null, place: () => {}, kick: () => {},
+      breathe: 0, hovering: false, sel: -1, mode: 'drawer', reduce: false, last: 0, raf: null, place: () => {}, kick: () => {},
     };
   }
+
+  // 서버 HTML 은 서류철이라, 저장된 모드는 첫 화면을 그리기 전에 바꾼다 (stage 는 data-ready 전까지 숨김)
+  useLayoutEffect(() => {
+    let saved = null;
+    try { saved = localStorage.getItem('home-view'); } catch {}
+    if (saved === 'folder') setMode('folder');
+  }, []);
+
+  useLayoutEffect(() => {
+    anim.current.mode = mode;
+    anim.current.place();
+  }, [mode]);
 
   useEffect(() => {
     const a = anim.current;
@@ -147,7 +168,21 @@ export default function FileDrawer({ posts }) {
       svgRef.current.innerHTML =
         `<polyline points="${side(leftX, -1)}" ${stroke}/>` +
         `<polyline points="${side(rightX, 1)}" ${stroke}/>`;
-      stage.style.height = `${Math.max(470, coverBot + 8)}px`;
+      // apps 폴더. 모드를 바꿀 때 서류철은 폴더 자리로 줄어들고, 폴더는 서류철 가운데에서 나온다
+      const sw = stage.clientWidth;
+      const s = Math.min(1.2, sw / 520);
+      const centerY = (BASE_TOP + coverBot) / 2;
+      const fx = sw / 2;
+      const fy = FOLDER_TOP * s;
+      const folder = stage.querySelector(`.${styles.folder}`);
+      Object.assign(folder.style, { left: `${fx}px`, top: `${fy}px` });
+      folder.style.setProperty('--s', s);
+      folder.style.setProperty('--by', `${centerY - fy}px`);
+      stage.style.setProperty('--fy', `${fy - centerY}px`);
+      stage.style.setProperty('--oy', `${centerY}px`);
+      stage.style.height = a.mode === 'folder'
+        ? `${(FOLDER_TOP + FOLDER_BOTTOM) * s}px`
+        : `${Math.max(470, coverBot + 8)}px`;
       stage.dataset.ready = '';
     };
 
@@ -181,10 +216,11 @@ export default function FileDrawer({ posts }) {
     window.addEventListener('resize', onResize);
     let fromHash = -1;
     try { fromHash = cats.findIndex(cat => cat.c === decodeURIComponent(location.hash.slice(1))); } catch {}
-    const first = setTimeout(() => openPocket(fromHash < 0 ? latest : fromHash), 700);
+    const first = setTimeout(() => openPocket(a.mode === 'folder' ? appsK : fromHash < 0 ? latest : fromHash), 700);
     return () => {
       window.removeEventListener('resize', onResize);
       clearTimeout(first);
+      clearTimeout(morphRef.current);
       if (a.raf) cancelAnimationFrame(a.raf);
       a.raf = null;
     };
@@ -200,12 +236,23 @@ export default function FileDrawer({ posts }) {
 
   useEffect(() => { shownRef.current = { sel, page }; });
 
-  function openPocket(k) {
-    setPage(0);
+  function openPocket(k, keepPage = false) {
+    if (!keepPage) setPage(0);
     setSel(k);
     // 연 칸을 주소에 남겨, 글에서 뒤로 오면 그 칸이 다시 열린다. 최근 글 칸은 기본값이라 주소를 비운다
     const hash = k >= 0 && k !== latest ? `#${encodeURIComponent(cats[k].c)}` : '';
     history.replaceState(null, '', location.pathname + location.search + hash);
+  }
+
+  // 칸을 닫고 모양을 바꾼 뒤, 다 바뀌면 그 칸을 다시 연다
+  function switchMode(next, k = sel) {
+    if (next === mode) { if (k !== sel) openPocket(k); return; }
+    const a = anim.current;
+    clearTimeout(morphRef.current);
+    try { localStorage.setItem('home-view', next); } catch {}
+    setMode(next);
+    setSel(-1);
+    if (k >= 0) morphRef.current = setTimeout(() => openPocket(k, true), a.reduce ? 0 : MORPH_MS);
   }
 
   // 가장 맞는 글이 있는 칸·쪽을 연다. 점수가 같으면 앞 칸, 같은 칸이면 최신 글
@@ -217,14 +264,16 @@ export default function FileDrawer({ posts }) {
       if (score > (best ? best.score : 0)) best = { score, k, p: Math.floor(i / PAPERS_PER_PAGE) };
     }));
     if (!best) return;
+    if (mode === 'folder' && best.k !== appsK) { switchMode('drawer', best.k); return; }
     if (best.k !== sel) openPocket(best.k);
     if (best.k !== sel || best.p !== page) setPage(best.p);
   }
 
   function onKeyDown(e) {
+    if (e.key === 'Escape') openPocket(-1);
+    if (mode === 'folder') return;
     if (e.key === 'ArrowRight') { e.preventDefault(); openPocket(Math.min(N - 1, sel + 1)); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); openPocket(Math.max(0, sel - 1)); }
-    if (e.key === 'Escape') openPocket(-1);
   }
 
   const hover = on => () => { anim.current.hovering = on; if (anim.current.sel < 0) anim.current.kick(); };
@@ -325,8 +374,12 @@ export default function FileDrawer({ posts }) {
   return (
     <section className={styles.mock} aria-label="글 서류철">
       <div className={styles.top}>
-        <span className={styles.mono}>{sel < 0 ? 'FILES / —' : isDoc ? `FILES / ${cats[sel].c} / A4` : `FILES / ${cats[sel].c} / ${pad3(total)}${paged ? ` · ${page + 1}쪽` : ''}`}</span>
-        <span className={clsx(styles.hint, styles.mono)}>←→ 칸 이동 · Esc 닫기</span>
+        <span className={styles.mono}>{mode === 'folder' ? 'FOLDERS' : 'FILES'}{sel < 0 ? ' / —' : isDoc ? ` / ${cats[sel].c} / A4` : ` / ${cats[sel].c} / ${pad3(total)}${paged && mode === 'drawer' ? ` · ${page + 1}쪽` : ''}`}</span>
+        <span className={clsx(styles.hint, styles.mono)}>{mode === 'folder' ? 'Esc 닫기' : '←→ 칸 이동 · Esc 닫기'}</span>
+        <span className={clsx(styles.modes, styles.mono)}>
+          <button type="button" aria-pressed={mode === 'drawer'} onClick={() => switchMode('drawer')}>서류철</button>
+          <button type="button" aria-pressed={mode === 'folder'} onClick={() => switchMode('folder', appsK)}>폴더</button>
+        </span>
         <input
           type="search"
           className={clsx(styles.search, styles.mono)}
@@ -339,39 +392,56 @@ export default function FileDrawer({ posts }) {
       <div
         ref={stageRef}
         className={styles.stage}
+        data-mode={mode}
         tabIndex={0}
         onKeyDown={onKeyDown}
         onMouseEnter={hover(true)}
         onMouseLeave={hover(false)}
       >
-        <svg ref={svgRef} className={styles.gusset} aria-hidden="true" />
-        {cats.map((cat, k) => (
-          <div
-            key={cat.c}
-            ref={el => { pocketRefs.current[k] = el; }}
-            className={clsx(styles.pocket, sel === k && styles.sel)}
-            style={{ zIndex: 10 + k * 100 }}
-          >
-            <div className={styles.body} />
-            <div className={styles.papers} inert={sel === k ? undefined : ''} onPointerMove={tilt}>
-              {papersOf(cat, k)}
+        <div className={styles.drawerLayer} inert={mode === 'drawer' ? undefined : ''}>
+          <svg ref={svgRef} className={styles.gusset} aria-hidden="true" />
+          {cats.map((cat, k) => (
+            <div
+              key={cat.c}
+              ref={el => { pocketRefs.current[k] = el; }}
+              className={clsx(styles.pocket, sel === k && styles.sel)}
+              style={{ zIndex: 10 + k * 100 }}
+            >
+              <div className={styles.body} />
+              <div className={styles.papers} inert={sel === k ? undefined : ''} onPointerMove={tilt}>
+                {papersOf(cat, k)}
+              </div>
+              <button type="button" className={clsx(styles.tab, query && !cat.doc && hitCount(cat) === 0 && styles.miss)} onClick={() => (cat.c === 'apps' ? switchMode('folder', k) : openPocket(sel === k ? -1 : k))} aria-expanded={sel === k}>
+                <span>{cat.c}</span>
+                <span className={clsx(styles.count, styles.mono)}>{cat.doc ? 'A4' : String(query ? hitCount(cat) : cat.ps.length).padStart(2, '0')}</span>
+              </button>
             </div>
-            <button type="button" className={clsx(styles.tab, query && !cat.doc && hitCount(cat) === 0 && styles.miss)} onClick={() => openPocket(sel === k ? -1 : k)} aria-expanded={sel === k}>
-              <span>{cat.c}</span>
-              <span className={clsx(styles.count, styles.mono)}>{cat.doc ? 'A4' : String(query ? hitCount(cat) : cat.ps.length).padStart(2, '0')}</span>
-            </button>
+          ))}
+          <div ref={coverRef} className={styles.cover} onClick={() => openPocket(-1)}>
+            <div className={styles.flap} />
+            <span className={styles.btn} />
+            <span className={styles.str} />
+            <span className={styles.btn2} />
+            <h1 className={clsx(styles.lbl, styles.mono)}>HIRI.LOG</h1>
+            <div className={clsx(styles.idx, styles.mono)}>
+              <span className={styles.role}>프론트엔드 개발자</span><br />
+              {files.length} files<br />{Math.min(...years)} — {Math.max(...years)}
+            </div>
           </div>
-        ))}
-        <div ref={coverRef} className={styles.cover} onClick={() => openPocket(-1)}>
-          <div className={styles.flap} />
-          <span className={styles.btn} />
-          <span className={styles.str} />
-          <span className={styles.btn2} />
-          <h1 className={clsx(styles.lbl, styles.mono)}>HIRI.LOG</h1>
-          <div className={clsx(styles.idx, styles.mono)}>
-            <span className={styles.role}>프론트엔드 개발자</span><br />
-            {files.length} files<br />{Math.min(...years)} — {Math.max(...years)}
-          </div>
+        </div>
+        <div
+          className={styles.folderLayer}
+          inert={mode === 'folder' ? undefined : ''}
+          onClick={e => { if (e.target === e.currentTarget) openPocket(-1); }}
+        >
+          <AppsFolder
+            cat={cats[appsK]}
+            open={sel === appsK}
+            query={query}
+            isHit={isHit}
+            onToggle={() => openPocket(sel === appsK ? -1 : appsK)}
+            onShowAll={() => switchMode('drawer', appsK)}
+          />
         </div>
       </div>
       <div className={styles.detail} aria-live="polite">
@@ -379,7 +449,9 @@ export default function FileDrawer({ posts }) {
             {query.trim()
               ? hits ? `'${query.trim()}' · ${hits}편` : `'${query.trim()}' — 맞는 글이 없어요.`
               : sel < 0
-                ? '칸의 탭을 누르면 서류철이 벌어지면서 그 칸의 파일이 올라와요.'
+                ? mode === 'folder'
+                  ? 'apps 폴더를 누르면 덮개가 넘어가면서 앱이 펼쳐져요.'
+                  : '칸의 탭을 누르면 서류철이 벌어지면서 그 칸의 파일이 올라와요.'
                 : isDoc
                   ? '이력서 칸 · 종이를 누르면 전체 이력서로 이동해요.'
                   : cats[sel].c === 'apps'

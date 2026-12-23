@@ -1,0 +1,118 @@
+/* 개발 서버에서만 보이는 편집 도구 막대. 화면 오른쪽 아래에 고정해 홈 위쪽 요소(검색창 등)를 가리지 않게 */
+.toolbar {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: min(420px, calc(100vw - 32px));
+  padding: 10px 12px;
+  border: 2px solid #141414;
+  border-radius: 10px;
+  background: #fff;
+  color: #141414;
+  font-family: Pretendard, system-ui, sans-serif;
+  font-size: 13px;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.18);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.head strong {
+  margin-right: auto;
+  font-weight: 600;
+}
+
+.badge {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #141414;
+  color: #8cff3c;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+}
+
+.toolbar button {
+  padding: 6px 12px;
+  border: 1px solid #141414;
+  border-radius: 6px;
+  background: #fff;
+  color: #141414;
+  font: inherit;
+  cursor: pointer;
+}
+
+.toolbar button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.toolbar .primary {
+  background: #8cff3c;
+  font-weight: 600;
+}
+
+.note {
+  margin: 0;
+  color: #6f6f6f;
+  font-size: 12px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.toolbar .chip {
+  padding: 3px 8px;
+  border-color: #4fa61a;
+  border-style: dashed;
+  font-size: 12px;
+}
+
+.toolbar .chip.chipOn {
+  border: 1px solid #7c3aed;
+  background: #f1eaff;
+}
+
+/* 옮길 수 있는 요소: 초록 점선 + 이름표. 고른 요소만 보라 실선.
+   [data-edit-id] 로 FileDrawer.module.css 의 outline: none 보다 앞서게 한다 */
+.editable[data-edit-id] {
+  outline: 2px dashed #4fa61a;
+  outline-offset: 3px;
+  cursor: move;
+  touch-action: none;
+}
+
+.editable[data-edit-id]::after {
+  content: attr(data-edit-name);
+  position: absolute;
+  left: -3px;
+  bottom: calc(100% + 5px);
+  padding: 0 4px;
+  border-radius: 3px;
+  background: #4fa61a;
+  color: #fff;
+  font: 10px/1.6 Pretendard, system-ui, sans-serif;
+  letter-spacing: 0;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.editable.selected[data-edit-id],
+.editable[data-edit-id]:focus-visible {
+  outline: 2px solid #7c3aed;
+}
+
+.editable.selected[data-edit-id]::after {
+  background: #7c3aed;
+}

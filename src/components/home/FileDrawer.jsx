@@ -3,6 +3,7 @@ import clsx from 'clsx';
 import { CATEGORIES } from '@/src/data/categories';
 import { AI_AUTOMATION, PROJECTS } from '../about/content';
 import { ResumePreview } from '../about/Resume';
+import { useLayoutEditor } from './LayoutEditor';
 import styles from './FileDrawer.module.css';
 
 const pad = n => String(n).padStart(2, '0');
@@ -54,7 +55,8 @@ const APPS = [...PROJECTS, ...AI_AUTOMATION].flatMap(project => {
 // 서류철: 칸 탭을 누르면 앞쪽 칸과 앞표지가 부드럽게 밀려나며 그 칸의 글이 올라온다.
 // 위치는 매 프레임 계산해 style 에 바로 쓴다(React 상태로 두면 프레임마다 다시 그려야 해서).
 // posts: 최신순 [{ title, permalink, date, category }] — index.astro 가 글 모음에서 만들어 넘긴다. 홈의 유일한 섬(client:load).
-export default function FileDrawer({ posts }) {
+// layout: 편집 모드로 옮긴 요소의 위치 (src/data/home-layout.json)
+export default function FileDrawer({ posts, layout }) {
   const files = posts.map((post, i) => ({
     key: post.permalink,
     num: `No.${pad3(posts.length - i)}`,
@@ -78,6 +80,7 @@ export default function FileDrawer({ posts }) {
   const [entered, setEntered] = useState(0);
   const [page, setPage] = useState(0);
   const [query, setQuery] = useState('');
+  const editor = useLayoutEditor(layout);
   const stageRef = useRef(null);
   const svgRef = useRef(null);
   const coverRef = useRef(null);
@@ -233,11 +236,11 @@ export default function FileDrawer({ posts }) {
   return (
     <section className={styles.mock} aria-label="글 서류철">
       <div className={styles.top}>
-        <span className={styles.mono}>{sel < 0 ? 'FILES / —' : isDoc ? `FILES / ${cats[sel].c} / A4` : `FILES / ${cats[sel].c} / ${pad3(total)}${paged ? ` · ${page + 1}쪽` : ''}`}</span>
-        <span className={clsx(styles.hint, styles.mono)}>←→ 칸 이동 · Esc 닫기</span>
+        <span {...editor.item('status', styles.mono)}>{sel < 0 ? 'FILES / —' : isDoc ? `FILES / ${cats[sel].c} / A4` : `FILES / ${cats[sel].c} / ${pad3(total)}${paged ? ` · ${page + 1}쪽` : ''}`}</span>
+        <span {...editor.item('hint', clsx(styles.hint, styles.mono))}>←→ 칸 이동 · Esc 닫기</span>
         <input
           type="search"
-          className={clsx(styles.search, styles.mono)}
+          {...editor.item('search', clsx(styles.search, styles.mono), true)}
           placeholder="글 찾기"
           aria-label="글 제목 검색"
           value={query}
@@ -318,15 +321,15 @@ export default function FileDrawer({ posts }) {
           <span className={styles.btn} />
           <span className={styles.str} />
           <span className={styles.btn2} />
-          <h1 className={clsx(styles.lbl, styles.mono)}>HIRI.LOG</h1>
-          <div className={clsx(styles.idx, styles.mono)}>
+          <h1 {...editor.item('label', clsx(styles.lbl, styles.mono))}>HIRI.LOG</h1>
+          <div {...editor.item('index', clsx(styles.idx, styles.mono))}>
             <span className={styles.role}>프론트엔드 개발자</span><br />
             {files.length} files<br />{Math.min(...years)} — {Math.max(...years)}
           </div>
         </div>
       </div>
       <div className={styles.detail} aria-live="polite">
-          <div className={styles.empty}>
+          <div {...editor.item('detail', styles.empty)}>
             {query.trim()
               ? hits ? `'${query.trim()}' · ${hits}편` : `'${query.trim()}' — 맞는 글이 없어요.`
               : sel < 0
@@ -338,6 +341,7 @@ export default function FileDrawer({ posts }) {
                     : `${cats[sel].c} · ${cats[sel].ps.at(-1).side.slice(0, 7)} — ${cats[sel].ps[0].side.slice(0, 7)}`}
           </div>
       </div>
+      {editor.toolbar}
     </section>
   );
 }

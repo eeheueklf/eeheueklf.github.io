@@ -16,6 +16,7 @@
     "@shikijs/transformers": "^4.6.1",
     "astro": "7.5.1",
     "clsx": "^2.0.0",
+    "galmuri": "^2.40.3",
     "infima": "0.2.0-alpha.45",
     "react": "^18.0.0",
     "react-dom": "^18.0.0",

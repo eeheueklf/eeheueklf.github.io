@@ -24,6 +24,7 @@ export const PROJECTS = [
   {
     id: 'ddingtown',
     name: '띵타운',
+    icon: '/img/apps/ddingtown.svg',
     image: { src: '/img/resume/ddingtown-calculator.webp', alt: '띵타운 제작 계산기 화면' },
     sub: '띵타이쿤(게임) 유틸리티 사이트 · 개인 프로젝트 (기획/개발/운영) · 2026.05 - 운영 중',
     stack: ['Next.js', 'TypeScript', 'Supabase', 'Tailwind CSS', 'Vercel', 'Cloudflare R2', 'Discord OAuth 2.0', 'Jest'],
@@ -43,6 +44,7 @@ export const PROJECTS = [
   {
     id: 'noiton',
     name: 'Noiton',
+    icon: '/img/apps/noiton.png',
     image: { src: '/img/resume/noiton-home.webp', alt: 'Noiton 메인 화면' },
     sub: '노션 템플릿 공유 서비스 · 개인 프로젝트 (기획/개발) · 2026.01 - 2026.03 (2026.12 성능 개선)',
     stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Supabase', 'NextAuth(Google)', 'TanStack Query'],
@@ -61,6 +63,7 @@ export const PROJECTS = [
   {
     id: 'tyle',
     name: 'TYLE',
+    icon: '/img/apps/tyle.svg',
     image: { src: '/img/resume/tyle-typing.webp', alt: 'TYLE 타자 연습 화면' },
     sub: '한국어 타자 연습 플랫폼 · 2인 팀 프로젝트 (Frontend) · 2025.07 - 2025.10 (2026.01 - 2026.12 개선)',
     stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Hangul.js', 'Web Audio API', 'Jest'],
@@ -108,6 +111,7 @@ export const AI_AUTOMATION = [
   {
     id: 'mars',
     name: 'MARS',
+    icon: '/img/apps/mars.png',
     sub: '데스크톱 플래너 위젯 · 개인 프로젝트 · 2026.08 - 운영 중',
     stack: ['Electron', 'React', 'TypeScript', 'electron-updater'],
     items: [

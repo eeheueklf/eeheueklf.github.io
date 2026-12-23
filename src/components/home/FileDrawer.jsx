@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import clsx from 'clsx';
 import { CATEGORIES } from '@/src/data/categories';
 import { AI_AUTOMATION, PROJECTS } from '../about/content';
 import { ResumePreview } from '../about/Resume';
+import AppsFolder from './AppsFolder';
 import styles from './FileDrawer.module.css';
 
 const pad = n => String(n).padStart(2, '0');
@@ -12,16 +13,20 @@ function formatDate(date) {
   return `${d.getFullYear()}.${pad(d.getMonth() + 1)}.${pad(d.getDate())}`;
 }
 
-const TAB = 22;
-const TAB_W = 118;
-const COVER_H = 230;
-const PAPER_STEP = 34;
-const BASE_TOP = 34;
 const PAPERS_PER_PAGE = 8;
-const POCKET_GAP = 20;
+const FOLD_STEP = 4;
+const FOLDS = 3;
+const STIFFNESS = 100;
+const DAMPING = 16;
+const SUBSTEP = 1 / 120;
+const BREATHE = 7;
 const NEW_DAYS = 14;
 
 const pad3 = n => String(n).padStart(3, '0');
+const periodOf = ps => {
+  const months = ps.flatMap(file => file.side.match(/\d{4}\.\d{2}/g) ?? []).sort();
+  return `${months[0]} — ${months[months.length - 1]}`;
+};
 
 // 검색어 전체가 제목에 있으면 단어 수만큼 더 쳐준다. 0 이면 맞지 않는 글
 function scoreOf(title, query) {
@@ -34,23 +39,24 @@ function scoreOf(title, query) {
 }
 
 const A4_WIDTH_PX = 210 * 96 / 25.4;
-const DOC_OPEN = 162;
-const STIFFNESS = 100;
-const DAMPING = 16;
-const SUBSTEP = 1 / 120;
-const FOLD_STEP = 4;
-const FOLDS = 3;
+const MORPH_MS = 480;
+const PAGE_MS = 600;
+const FOLDER_TOP = 230;
+const FOLDER_BOTTOM = 220;
 
-const foldHeight = p => Math.min(p * PAPERS_PER_PAGE, FOLDS) * FOLD_STEP;
+// 닫힌 칸에 비치는 종이: 흰 종이, 몇 칸만 무늬 (필름 뒤에서 흐려지므로 선 1px 이상·간격 10px 이상)
+const PEEK_PAPERS = {
+  개발기: 'linear-gradient(#f3dc8a 0 6px, #fff 6px)',
+  회고: 'repeating-linear-gradient(#f5e6a8 0 9px, #f3bfc0 9px 10px)',
+  '공부 노트': 'linear-gradient(90deg, transparent 30px, #f3bfc0 30px 31px, transparent 31px), repeating-linear-gradient(#fff 0 9px, #bcd3ea 9px 10px)',
+  알고리즘: 'linear-gradient(#c9dcef 1px, transparent 1px) 0 0 / 10px 10px, linear-gradient(90deg, #c9dcef 1px, transparent 1px) 0 0 / 10px 10px, #fff',
+  이력서: 'linear-gradient(#2a2b2b 0 6px, #fff 6px)',
+};
 
-function openGap(cat, p) {
-  if (cat.doc) return DOC_OPEN;
-  const n = cat.ps.length;
-  if (n <= PAPERS_PER_PAGE) return 46 + n * PAPER_STEP;
-  const left = Math.min(PAPERS_PER_PAGE, n - p * PAPERS_PER_PAGE);
-  const last = (p + 1) * PAPERS_PER_PAGE >= n;
-  return 46 + foldHeight(p) + (left + (last ? 0 : 1)) * PAPER_STEP;
-}
+// 서류철에 보일 때만 제목 속 이모지를 뺀다
+const plain = title => title.replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}]/gu, '').replace(/\s+/g, ' ').trim();
+
+const GRIP_POINTS = '42.0,2.0 45.6,2.1 49.2,2.4 52.8,2.9 56.4,3.4 60.0,3.9 63.6,4.3 67.2,4.5 70.8,4.5 74.4,4.3 78.0,3.9 81.6,3.4 85.2,2.9 88.8,2.4 92.4,2.1 96.0,2.0 99.6,2.1 103.2,2.4 106.8,2.9 110.4,3.4 114.0,3.9 117.6,4.3 121.2,4.5 124.8,4.5 128.4,4.3 132.0,3.9 135.6,3.4 139.2,2.9 142.8,2.4 146.4,2.1 150.0,2.0 153.6,2.1 157.2,2.4 160.8,2.9 164.4,3.4 168.0,3.9 171.6,4.3 175.2,4.5 178.8,4.5 182.4,4.3 186.0,3.9 189.6,3.4 193.2,2.9 196.8,2.4 200.4,2.1 204.0,2.0 207.6,2.1 211.2,2.4 214.8,2.9 218.4,3.4 222.0,3.9 225.6,4.3 229.2,4.5 232.8,4.5 236.4,4.3 240.0,3.9 243.6,3.4 247.2,2.9 250.8,2.4 254.4,2.1 258.0,2.0 258.0,2.0 263.5,2.4 268.9,3.4 274.1,5.1 279.0,7.5 283.6,10.5 287.7,14.0 291.3,18.0 294.4,22.5 296.8,27.3 298.6,32.4 299.6,37.6 300.0,43.0 299.6,48.4 298.6,53.6 296.8,58.7 294.4,63.5 291.3,68.0 287.7,72.0 283.6,75.5 279.0,78.5 274.1,80.9 268.9,82.6 263.5,83.6 258.0,84.0 258.0,84.0 254.4,84.3 250.8,85.3 247.2,86.8 243.6,88.4 240.0,90.0 236.4,91.2 232.8,91.9 229.2,91.9 225.6,91.2 222.0,90.0 218.4,88.4 214.8,86.8 211.2,85.3 207.6,84.3 204.0,84.0 200.4,84.3 196.8,85.3 193.2,86.8 189.6,88.4 186.0,90.0 182.4,91.2 178.8,91.9 175.2,91.9 171.6,91.2 168.0,90.0 164.4,88.4 160.8,86.8 157.2,85.3 153.6,84.3 150.0,84.0 146.4,84.3 142.8,85.3 139.2,86.8 135.6,88.4 132.0,90.0 128.4,91.2 124.8,91.9 121.2,91.9 117.6,91.2 114.0,90.0 110.4,88.4 106.8,86.8 103.2,85.3 99.6,84.3 96.0,84.0 92.4,84.3 88.8,85.3 85.2,86.8 81.6,88.4 78.0,90.0 74.4,91.2 70.8,91.9 67.2,91.9 63.6,91.2 60.0,90.0 56.4,88.4 52.8,86.8 49.2,85.3 45.6,84.3 42.0,84.0 42.0,84.0 36.5,83.6 31.1,82.6 25.9,80.9 21.0,78.5 16.4,75.5 12.3,72.0 8.7,68.0 5.6,63.5 3.2,58.7 1.4,53.6 0.4,48.4 0.0,43.0 0.4,37.6 1.4,32.4 3.2,27.3 5.6,22.5 8.7,18.0 12.3,14.0 16.4,10.5 21.0,7.5 25.9,5.1 31.1,3.4 36.5,2.4 42.0,2.0';
 
 // 데모(설치형은 릴리스)가 있는 프로젝트를 서류철 맨 앞 'apps' 칸의 종이로. 글처럼 최신 개발순, 번호는 오래된 것부터.
 const APPS = [...PROJECTS, ...AI_AUTOMATION].flatMap(project => {
@@ -63,14 +69,17 @@ const APPS = [...PROJECTS, ...AI_AUTOMATION].flatMap(project => {
   num: `APP.${String(apps.length - i).padStart(2, '0')}`,
   title: `${project.name} — ${kind}`,
   side: period.replace(/\s*\(.*\)$/, ''),
+  icon: project.icon,
   to: demo.href,
   external: true,
 }));
 
-// 서류철: 칸 탭을 누르면 앞쪽 칸과 앞표지가 부드럽게 밀려나며 그 칸의 글이 올라온다.
-// 위치는 매 프레임 계산해 style 에 바로 쓴다(React 상태로 두면 프레임마다 다시 그려야 해서).
+// 필름 서류철: 칸마다 반투명 필름 너머로 최근 글이 비치고, 탭을 누르면 그 칸이 펼쳐져 글 종이가 겹쳐 보인다.
 // posts: 최신순 [{ title, permalink, date, category }] — index.astro 가 글 모음에서 만들어 넘긴다. 홈의 유일한 섬(client:load).
 export default function FileDrawer({ posts }) {
+  // 빌드 때와 보는 때의 날짜가 달라 NEW 는 붙은 뒤에만 정한다 (서버 HTML 과 첫 화면을 같게)
+  const [now, setNow] = useState(null);
+  useEffect(() => setNow(Date.now()), []);
   const files = posts.map((post, i) => ({
     key: post.permalink,
     num: `No.${pad3(posts.length - i)}`,
@@ -78,7 +87,7 @@ export default function FileDrawer({ posts }) {
     side: formatDate(post.date),
     category: post.category,
     to: post.permalink,
-    fresh: Date.now() - new Date(post.date).getTime() < NEW_DAYS * 864e5,
+    fresh: now !== null && now - new Date(post.date).getTime() < NEW_DAYS * 864e5,
   }));
   const cats = [
     { c: 'apps', ps: APPS },
@@ -88,305 +97,423 @@ export default function FileDrawer({ posts }) {
   const N = cats.length;
   const newest = files.find(file => file.category);
   const latest = Math.max(0, cats.findIndex(cat => cat.ps.includes(newest)));
+  const appsK = cats.findIndex(cat => cat.c === 'apps');
   const years = posts.map(post => new Date(post.date).getFullYear());
 
   const [sel, setSel] = useState(-1);
   const [page, setPage] = useState(0);
   const [query, setQuery] = useState('');
+  const [mode, setMode] = useState('drawer');
+  const morphRef = useRef(null);
+  const pointerRef = useRef(false);
   const stageRef = useRef(null);
-  const svgRef = useRef(null);
-  const coverRef = useRef(null);
-  const pocketRefs = useRef([]);
+  const drawerRef = useRef(null);
+  const docRef = useRef(null);
+  const searchRef = useRef(null);
+  const openRefs = useRef([]);
   const anim = useRef(null);
-  const shownRef = useRef({ sel: -1, page: 0 });
   if (!anim.current) {
-    anim.current = {
-      off: new Array(N + 1).fill(0), vel: new Array(N + 1).fill(0), tgt: new Array(N + 1).fill(0),
-      breathe: 0, hovering: false, sel: -1, reduce: false, last: 0, raf: null, place: () => {}, kick: () => {},
-    };
+    anim.current = { h: new Array(N).fill(0), vel: new Array(N).fill(0), sel: -1, breathe: 0, hovering: false, last: 0, raf: null, kick: () => {} };
   }
+  const shownRef = useRef({ sel: -1, page: 0 });
+  const modeRef = useRef(mode);
+  modeRef.current = mode;
 
-  useEffect(() => {
-    const a = anim.current;
+  // 서버 HTML 은 서류철이라, 저장된 모드는 첫 화면을 그리기 전에 바꾼다 (stage 는 data-ready 전까지 숨김)
+  useLayoutEffect(() => {
+    let saved = null;
+    try { saved = localStorage.getItem('home-view'); } catch {}
+    if (saved === 'folder') setMode('folder');
+  }, []);
+
+  // apps 폴더 자리와, 모드를 바꿀 때 서류철이 줄어들 곳(서류철 가운데 ↔ 폴더)을 잡는다
+  useLayoutEffect(() => {
     const stage = stageRef.current;
-    a.reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    a.place = () => {
-      const gap = POCKET_GAP + a.breathe;
-      const W = Math.min(540, stage.clientWidth - 70);
-      const L = Math.round((stage.clientWidth - W) / 2);
-      const y = [];
-      let top = BASE_TOP;
-      for (let k = 0; k < N; k++) { y.push(top + a.off[k]); top += gap; }
-      y.push(top + 18 + a.off[N]);
-      const coverTop = y[N];
-      const coverBot = coverTop + COVER_H;
-      pocketRefs.current.forEach((el, k) => {
-        if (!el) return;
-        Object.assign(el.style, { left: `${L}px`, width: `${W}px`, top: `${y[k]}px`, height: `${coverBot - 8 - y[k]}px` });
-        el.style.setProperty('--scale', (W - 28) / A4_WIDTH_PX);
-        el.lastChild.style.left = `${14 + k * ((W - 28 - TAB_W) / Math.max(1, N - 1))}px`;
-      });
-      Object.assign(coverRef.current.style, { left: `${L - 6}px`, width: `${W + 12}px`, top: `${coverTop}px`, height: `${COVER_H}px` });
-      const side = (x, dir) => {
-        const pts = [[x, y[0] + TAB + 6]];
-        for (let k = 0; k < N; k++) {
-          const from = y[k] + TAB + 6;
-          const to = k + 1 < N ? y[k + 1] + TAB + 6 : coverTop + 10;
-          pts.push([x + dir * 13, (from + to) / 2], [x, to]);
-        }
-        pts.push([x, coverBot - 10]);
-        return pts.map(p => p.join(',')).join(' ');
-      };
-      // CSS 테두리처럼 화면 배율과 상관없이 실제 픽셀 한 줄(배율 2 이상이면 두 줄)에 맞춘다
-      const dpr = window.devicePixelRatio || 1;
-      const px = Math.max(1, Math.floor(dpr));
-      const leftX = (Math.round(L * dpr) + px / 2) / dpr;
-      const rightX = (Math.round((L + W) * dpr) - px / 2) / dpr;
-      const stroke = `fill="#fff" stroke="#141414" stroke-width="${px / dpr}" stroke-linejoin="round"`;
-      svgRef.current.innerHTML =
-        `<polyline points="${side(leftX, -1)}" ${stroke}/>` +
-        `<polyline points="${side(rightX, 1)}" ${stroke}/>`;
-      stage.style.height = `${Math.max(470, coverBot + 8)}px`;
+    const place = () => {
+      const drawer = drawerRef.current;
+      const folder = stage.querySelector(`.${styles.folder}`);
+      const s = Math.min(1.2, stage.clientWidth / 520);
+      const fy = FOLDER_TOP * s;
+      const centerY = drawer.offsetTop + drawer.offsetHeight / 2;
+      Object.assign(folder.style, { left: `${stage.clientWidth / 2}px`, top: `${fy}px` });
+      folder.style.setProperty('--s', s);
+      folder.style.setProperty('--by', `${centerY - fy}px`);
+      stage.style.setProperty('--fy', `${fy - centerY}px`);
+      stage.style.setProperty('--oy', `${drawer.offsetHeight / 2}px`);
+      stage.style.height = mode === 'folder' ? `${(FOLDER_TOP + FOLDER_BOTTOM) * s}px` : '';
+      if (docRef.current) docRef.current.style.setProperty('--scale', docRef.current.clientWidth / A4_WIDTH_PX);
       stage.dataset.ready = '';
     };
+    place();
+    window.addEventListener('resize', place);
+    return () => window.removeEventListener('resize', place);
+  }, [mode]);
 
+  useEffect(() => {
+    let fromHash = -1;
+    try { fromHash = cats.findIndex(cat => cat.c === decodeURIComponent(location.hash.slice(1))); } catch {}
+    const first = setTimeout(() => openPocket(modeRef.current === 'folder' ? appsK : fromHash < 0 ? latest : fromHash), 150);
+    return () => {
+      clearTimeout(first);
+      clearTimeout(morphRef.current);
+    };
+  }, []);
+
+  // 칸 여닫기·쪽 넘기기는 용수철로 펼친 높이를 따라가고, 모두 닫힌 채 서류철에 포인터를 올리면 칸 사이가 벌어진다.
+  // 높이는 매 프레임 계산해 style 에 바로 쓴다(React 상태로 두면 프레임마다 다시 그려야 해서).
+  useEffect(() => {
+    const a = anim.current;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const step = now => {
       const dt = a.last ? Math.min(0.064, (now - a.last) / 1000) : 1 / 60;
       a.last = now;
-      const ease = rate => (a.reduce ? 1 : 1 - (1 - rate) ** (dt * 60));
       let moving = false;
-      for (let i = 0; i <= N; i++) {
-        if (!a.reduce) {
-          for (let t = 0; t < dt; t += SUBSTEP) {
-            const h = Math.min(SUBSTEP, dt - t);
-            a.vel[i] += (STIFFNESS * (a.tgt[i] - a.off[i]) - DAMPING * a.vel[i]) * h;
-            a.off[i] += a.vel[i] * h;
-          }
+      openRefs.current.forEach((el, k) => {
+        const clip = el.firstChild;
+        const full = clip.firstChild.offsetHeight;
+        const tgt = a.sel === k ? full : 0;
+        if (reduce) a.h[k] = tgt;
+        else if (a.sel === k && now < a.paging && a.vel[k] === 0) {
+          a.h[k] = tgt;
+          moving = true;
         }
-        if (Math.abs(a.tgt[i] - a.off[i]) > 0.3 || Math.abs(a.vel[i]) > 5) moving = true;
-        else { a.off[i] = a.tgt[i]; a.vel[i] = 0; }
-      }
-      const breatheTo = a.hovering && a.sel < 0 ? 7 : 0;
-      if (Math.abs(breatheTo - a.breathe) > 0.1) { a.breathe += (breatheTo - a.breathe) * ease(0.25); moving = true; }
+        for (let t = 0; !reduce && t < dt; t += SUBSTEP) {
+          const h = Math.min(SUBSTEP, dt - t);
+          a.vel[k] += (STIFFNESS * (tgt - a.h[k]) - DAMPING * a.vel[k]) * h;
+          a.h[k] += a.vel[k] * h;
+        }
+        if (Math.abs(tgt - a.h[k]) > 0.3 || Math.abs(a.vel[k]) > 5) moving = true;
+        else { a.h[k] = tgt; a.vel[k] = 0; }
+        const h = Math.max(0, a.h[k]);
+        clip.style.height = `${h}px`;
+        el.style.marginTop = `${-30 * Math.min(1, h / (full || 1))}px`;
+        el.style.visibility = a.sel === k || h > 0.5 ? 'visible' : 'hidden';
+      });
+      const breatheTo = a.hovering && a.sel < 0 ? BREATHE : 0;
+      if (Math.abs(breatheTo - a.breathe) > 0.1) { a.breathe += (breatheTo - a.breathe) * (reduce ? 1 : 1 - 0.75 ** (dt * 60)); moving = true; }
       else a.breathe = breatheTo;
-      a.place();
+      drawerRef.current.style.setProperty('--b', `${a.breathe}px`);
       a.raf = moving ? requestAnimationFrame(step) : null;
       if (!moving) a.last = 0;
     };
     a.kick = () => { if (!a.raf) a.raf = requestAnimationFrame(step); };
-
-    a.place();
-    const onResize = () => a.place();
-    window.addEventListener('resize', onResize);
-    let fromHash = -1;
-    try { fromHash = cats.findIndex(cat => cat.c === decodeURIComponent(location.hash.slice(1))); } catch {}
-    const first = setTimeout(() => openPocket(fromHash < 0 ? latest : fromHash), 700);
+    a.kick();
+    window.addEventListener('resize', a.kick);
     return () => {
-      window.removeEventListener('resize', onResize);
-      clearTimeout(first);
+      window.removeEventListener('resize', a.kick);
       if (a.raf) cancelAnimationFrame(a.raf);
       a.raf = null;
     };
   }, []);
 
   useEffect(() => {
-    const a = anim.current;
-    a.sel = sel;
-    const dy = sel < 0 ? 0 : openGap(cats[sel], page);
-    for (let i = 0; i <= N; i++) a.tgt[i] = sel >= 0 && i > sel ? dy : 0;
-    a.kick();
+    if (shownRef.current.sel === sel && shownRef.current.page !== page) anim.current.paging = performance.now() + PAGE_MS;
+    anim.current.sel = sel;
+    anim.current.kick();
   }, [sel, page]);
 
   useEffect(() => { shownRef.current = { sel, page }; });
 
-  function openPocket(k) {
-    setPage(0);
+  function openPocket(k, keepPage = false) {
+    if (!keepPage) setPage(0);
     setSel(k);
     // 연 칸을 주소에 남겨, 글에서 뒤로 오면 그 칸이 다시 열린다. 최근 글 칸은 기본값이라 주소를 비운다
     const hash = k >= 0 && k !== latest ? `#${encodeURIComponent(cats[k].c)}` : '';
     history.replaceState(null, '', location.pathname + location.search + hash);
   }
 
+  // 칸을 닫고 모양을 바꾼 뒤, 다 바뀌면 그 칸을 다시 연다
+  function switchMode(next, k = sel) {
+    if (next === mode) { if (k !== sel) openPocket(k); return; }
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    clearTimeout(morphRef.current);
+    try { localStorage.setItem('home-view', next); } catch {}
+    setMode(next);
+    setSel(-1);
+    if (k >= 0) morphRef.current = setTimeout(() => openPocket(k, true), reduce ? 0 : MORPH_MS);
+  }
+
   // 가장 맞는 글이 있는 칸·쪽을 연다. 점수가 같으면 앞 칸, 같은 칸이면 최신 글
-  function search(value) {
-    setQuery(value);
+  function bestMatch(value) {
     let best = null;
     cats.forEach((cat, k) => cat.ps.forEach((file, i) => {
       const score = scoreOf(file.title, value);
-      if (score > (best ? best.score : 0)) best = { score, k, p: Math.floor(i / PAPERS_PER_PAGE) };
+      if (score > (best ? best.score : 0)) best = { score, k, p: Math.floor(i / PAPERS_PER_PAGE), file };
     }));
+    return best;
+  }
+
+  function search(value) {
+    setQuery(value);
+    const best = bestMatch(value);
     if (!best) return;
+    if (mode === 'folder' && best.k !== appsK) { switchMode('drawer', best.k); return; }
     if (best.k !== sel) openPocket(best.k);
     if (best.k !== sel || best.p !== page) setPage(best.p);
   }
 
-  function onKeyDown(e) {
-    if (e.key === 'ArrowRight') { e.preventDefault(); openPocket(Math.min(N - 1, sel + 1)); }
-    if (e.key === 'ArrowLeft') { e.preventDefault(); openPocket(Math.max(0, sel - 1)); }
-    if (e.key === 'Escape') openPocket(-1);
-  }
+  // 화살표·Esc 는 페이지 어디서나 듣는다 (입력칸에서 글을 쓸 때만 빼고).
+  // 마우스로 누른 탭에 초점이 남아 있으면 키를 누를 때 초점 테두리가 생기므로 초점을 놓고, Tab 키로 온 초점은 새 칸의 탭으로 옮긴다.
+  useEffect(() => {
+    const onKeyDown = e => {
+      if (e.key === 'Tab') { pointerRef.current = false; return; }
+      if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest('input, textarea, select, [contenteditable]')) return;
+      if (e.key === '/') {
+        e.preventDefault();
+        searchRef.current.focus();
+        return;
+      }
+      // ↑↓ 는 넘길 쪽이 있을 때만 쪽을 넘기고, 아니면 화면 스크롤로 둔다
+      if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && mode === 'drawer' && sel >= 0 && !cats[sel].doc) {
+        const to = page + (e.key === 'ArrowDown' ? 1 : -1);
+        if (to < 0 || to * PAPERS_PER_PAGE >= cats[sel].ps.length) return;
+        e.preventDefault();
+        setPage(to);
+        return;
+      }
+      let next;
+      if (e.key === 'Escape') next = -1;
+      else if (mode === 'folder') return;
+      else if (e.key === 'ArrowRight') next = Math.min(N - 1, sel + 1);
+      else if (e.key === 'ArrowLeft') next = Math.max(0, sel - 1);
+      else return;
+      e.preventDefault();
+      openPocket(next);
+      const focused = document.activeElement;
+      if (!stageRef.current.contains(focused)) return;
+      if (pointerRef.current) focused.blur();
+      else if (next >= 0) drawerRef.current.querySelectorAll(`.${styles['fh-tab']}`)[next].focus();
+    };
+    const onPointerDown = () => { pointerRef.current = true; };
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('pointerdown', onPointerDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('pointerdown', onPointerDown);
+    };
+  });
 
-  const hover = on => () => { anim.current.hovering = on; if (anim.current.sel < 0) anim.current.kick(); };
+  const hover = on => () => { anim.current.hovering = on; anim.current.kick(); };
   const isDoc = sel >= 0 && cats[sel].doc;
   const total = sel < 0 ? 0 : cats[sel].ps.length;
-  const paged = total > PAPERS_PER_PAGE;
   // 가장 높은 점수의 글만 강조한다 (흔한 단어 하나만 맞은 글까지 칠하지 않게)
   const top = Math.max(0, ...cats.flatMap(cat => cat.ps.map(file => scoreOf(file.title, query))));
   const isHit = file => top > 0 && scoreOf(file.title, query) === top;
   const hitCount = cat => cat.ps.filter(isHit).length;
-  const hits = cats.reduce((sum, cat) => sum + hitCount(cat), 0);
-
-  function turnPage() {
-    setPage(page + 1);
-  }
 
   function tilt(e) {
-    const paper = e.target.closest(`.${styles.paper}`);
-    if (!paper) return;
-    const r = paper.getBoundingClientRect();
-    paper.style.setProperty('--tilt', ((e.clientX - r.left) / r.width) * 2 - 1);
+    const sheet = e.target.closest(`.${styles['fh-sheet']}`);
+    if (!sheet) return;
+    const r = sheet.getBoundingClientRect();
+    sheet.style.setProperty('--tilt', ((e.clientX - r.left) / r.width) * 2 - 1);
   }
 
   function papersOf(cat, k) {
     if (cat.doc) {
       return (
-        <div className={clsx(styles.paper, styles.docPaper)} style={{ top: TAB + 14 }}>
-          <div className={styles.docScale} aria-hidden="true" inert="">
-            <ResumePreview />
-          </div>
-          <a href="/about" className={styles.docLink} aria-label="이력서 전체 보기" />
-        </div>
+        <>
+          <a ref={docRef} href="/about" className={clsx(styles['fh-sheet'], styles['fh-doc'])} aria-label="이력서 전체 보기">
+            <div className={styles['fh-doc-scale']} aria-hidden="true" inert="">
+              <ResumePreview />
+            </div>
+          </a>
+          <div className={styles['fh-last']} />
+        </>
       );
     }
+    // 지난 쪽은 위로 FOLDS 줄까지 접히고, 다음 쪽은 맨 아래 뭉치(fh-last) 밑에 숨어 있다가 올라온다
     const n = cat.ps.length;
-    const p = sel === k ? page : 0;
-    const from = p * PAPERS_PER_PAGE;
-    const foldH = foldHeight(p);
+    const from = (sel === k ? page : 0) * PAPERS_PER_PAGE;
+    const to = Math.min(from + PAPERS_PER_PAGE, n);
+    const fold = Math.min(from, FOLDS) * FOLD_STEP;
     const prevFrom = (shownRef.current.sel === k ? shownRef.current.page : 0) * PAPERS_PER_PAGE;
     const back = from < prevFrom;
     const onPage = (i, start) => i >= start && i < start + PAPERS_PER_PAGE;
-    const pageTop = TAB + 14 + foldH + PAPERS_PER_PAGE * PAPER_STEP;
-    const last = from + PAPERS_PER_PAGE >= n;
-    const topOf = i => {
-      if (i < from) return TAB + 14 + Math.max(0, i - from + FOLDS) * FOLD_STEP;
-      if (i < from + PAPERS_PER_PAGE) return TAB + 14 + foldH + (i - from) * PAPER_STEP;
-      return pageTop + 12;
+    const placeOf = i => {
+      if (i < from) return { '--f': Math.max(0, i - from + FOLDS) * FOLD_STEP, '--s': 0 };
+      if (i < to) return { '--f': fold, '--s': i - from };
+      return { '--f': fold + 12, '--s': to - from };
     };
     return (
-      <>
+      <div className={styles['fh-pile']} style={{ '--f': fold, '--s': to - from }}>
         {from > 0 && (
           <button
             type="button"
-            className={styles.foldBtn}
-            style={{ top: TAB + 4, height: foldH + 10 }}
-            onClick={() => setPage(p - 1)}
+            className={styles['fh-fold']}
+            style={{ height: fold + 10 }}
+            onClick={() => setPage(page - 1)}
             aria-label={`이전 쪽 (${from - PAPERS_PER_PAGE + 1}–${from})`}
           />
         )}
         {cat.ps.map((file, i) => {
-          const away = i < from || i >= from + PAPERS_PER_PAGE;
-          const props = {
-            className: clsx(styles.paper, isHit(file) && styles.hit, i < from && styles.folded, i >= from + PAPERS_PER_PAGE && styles.after, back && onPage(i, prevFrom) && styles.leaving, !onPage(i, from) && !onPage(i, prevFrom) && styles.jump),
-            style: { top: topOf(i), '--d': `${back ? (PAPERS_PER_PAGE - 1 - (i % PAPERS_PER_PAGE)) * 6 : (i % PAPERS_PER_PAGE) * 18}ms` },
-            inert: away ? '' : undefined,
-            'aria-hidden': away || undefined,
-            children: (
-              <>
-                <span className={clsx(styles.paperNum, styles.mono)}>{file.num}</span>
-                <span className={styles.paperTitle}>{file.title}</span>
-                {file.fresh && <span className={clsx(styles.fresh, styles.mono)}>NEW</span>}
-                <span className={clsx(styles.paperDate, styles.mono)}>{file.side}</span>
-              </>
-            ),
-          };
-          return file.external
-            ? <a key={file.key} href={file.to} target="_blank" rel="noopener noreferrer" {...props} />
-            : <a key={file.key} href={file.to} {...props} />;
+          const away = i < from || i >= to;
+          return (
+            <a
+              key={file.key}
+              href={file.to}
+              className={clsx(
+                styles['fh-sheet'], styles['fh-px'], isHit(file) && styles['is-hit'],
+                i < from && styles['is-folded'], i >= to && styles['is-after'],
+                back && onPage(i, prevFrom) && styles['is-leaving'],
+                !onPage(i, from) && !onPage(i, prevFrom) && styles['is-jump'],
+              )}
+              style={{ ...placeOf(i), '--d': `${back ? (PAPERS_PER_PAGE - 1 - (i % PAPERS_PER_PAGE)) * 6 : (i % PAPERS_PER_PAGE) * 18}ms` }}
+              inert={away ? '' : undefined}
+              aria-hidden={away || undefined}
+              {...(file.external && { target: '_blank', rel: 'noopener noreferrer' })}
+            >
+              <span className={styles['fh-no']}>{file.num}</span>
+              <span className={styles['fh-title']}>{plain(file.title)}</span>
+              {file.fresh && <span className={styles['fh-new']}>NEW</span>}
+              <span className={styles['fh-date']}>{file.side}</span>
+            </a>
+          );
         })}
-        {n > PAPERS_PER_PAGE && (
-          <button
-            type="button"
-            className={clsx(styles.paper, styles.bundle, last && styles.spent)}
-            style={{ top: pageTop }}
-            inert={last ? '' : undefined}
-            aria-hidden={last || undefined}
-            onClick={turnPage}
-          >
-            <span className={clsx(styles.paperNum, styles.mono)}>PAGE</span>
-            <span className={styles.paperTitle}>{`다음 ${Math.max(0, Math.min(PAPERS_PER_PAGE, n - from - PAPERS_PER_PAGE))}편 →`}</span>
-            <span className={clsx(styles.paperDate, styles.mono)}>{from + 1}–{Math.min(from + PAPERS_PER_PAGE, n)} / {n}</span>
-          </button>
-        )}
-      </>
+        <div className={styles['fh-last']}>
+          {to < n ? (
+            <button type="button" className={styles['fh-nx']} onClick={() => setPage(page + 1)}>
+              <u>PAGE</u>
+              {`다음 ${Math.min(PAPERS_PER_PAGE, n - to)}편 →`}
+              <s>{from + 1}–{to} / {n}</s>
+            </button>
+          ) : (
+            <span className={styles['fh-nx']}>
+              <u>PAGE</u>
+              <s>{from + 1}–{to} / {n}</s>
+            </span>
+          )}
+        </div>
+      </div>
     );
   }
 
   return (
-    <section className={styles.mock} aria-label="글 서류철">
-      <div className={styles.top}>
-        <span className={styles.mono}>{sel < 0 ? 'FILES / —' : isDoc ? `FILES / ${cats[sel].c} / A4` : `FILES / ${cats[sel].c} / ${pad3(total)}${paged ? ` · ${page + 1}쪽` : ''}`}</span>
-        <span className={clsx(styles.hint, styles.mono)}>←→ 칸 이동 · Esc 닫기</span>
+    <main className={styles.fh}>
+      <header className={styles['fh-bar']}>
+        <div className={styles['fh-keys']}>{mode === 'folder' ? '/ 찾기 · Esc 닫기' : '←→ 칸 · ↑↓ 쪽 · / 찾기 · Esc 닫기'}</div>
+        <div className={styles['fh-view']} role="group" aria-label="보기 방식">
+          <button type="button" aria-pressed={mode === 'drawer'} onClick={() => switchMode('drawer')}>서류철</button>
+          <button type="button" aria-pressed={mode === 'folder'} onClick={() => switchMode('folder', appsK)}>폴더</button>
+        </div>
         <input
+          ref={searchRef}
           type="search"
-          className={clsx(styles.search, styles.mono)}
+          className={styles['fh-search']}
           placeholder="글 찾기"
           aria-label="글 제목 검색"
           value={query}
           onChange={e => search(e.target.value)}
+          onKeyDown={e => {
+            if (e.nativeEvent.isComposing) return;
+            if (e.key === 'Escape') {
+              e.preventDefault();
+              if (query) search('');
+              else {
+                e.currentTarget.blur();
+                openPocket(-1);
+              }
+              return;
+            }
+            if (e.key !== 'Enter') return;
+            const best = bestMatch(query);
+            if (!best) return;
+            if (best.file.external) window.open(best.file.to, '_blank', 'noopener');
+            else location.href = best.file.to;
+          }}
         />
-      </div>
-      <div
-        ref={stageRef}
-        className={styles.stage}
-        tabIndex={0}
-        onKeyDown={onKeyDown}
-        onMouseEnter={hover(true)}
-        onMouseLeave={hover(false)}
-      >
-        <svg ref={svgRef} className={styles.gusset} aria-hidden="true" />
-        {cats.map((cat, k) => (
-          <div
-            key={cat.c}
-            ref={el => { pocketRefs.current[k] = el; }}
-            className={clsx(styles.pocket, sel === k && styles.sel)}
-            style={{ zIndex: 10 + k * 100 }}
-          >
-            <div className={styles.body} />
-            <div className={styles.papers} inert={sel === k ? undefined : ''} onPointerMove={tilt}>
-              {papersOf(cat, k)}
-            </div>
-            <button type="button" className={clsx(styles.tab, query && !cat.doc && hitCount(cat) === 0 && styles.miss)} onClick={() => openPocket(sel === k ? -1 : k)} aria-expanded={sel === k}>
-              <span>{cat.c}</span>
-              <span className={clsx(styles.count, styles.mono)}>{cat.doc ? 'A4' : String(query ? hitCount(cat) : cat.ps.length).padStart(2, '0')}</span>
-            </button>
+      </header>
+      <div ref={stageRef} className={styles.stage} data-mode={mode}>
+        <div
+          ref={drawerRef}
+          className={clsx(styles['fh-folder'], styles.drawerLayer)}
+          inert={mode === 'drawer' ? undefined : ''}
+          onMouseEnter={hover(true)}
+          onMouseLeave={hover(false)}
+        >
+          <div className={styles['fh-stack']} style={{ '--last': N - 1 }}>
+            <div className={styles['fh-back']} aria-hidden="true" />
+            {cats.map((cat, k) => {
+              return (
+                <section
+                  key={cat.c}
+                  className={clsx(styles['fh-pocket'], sel === k && styles['is-open'])}
+                  style={{ '--i': k, '--p': PEEK_PAPERS[cat.c] ?? '#fff' }}
+                >
+                  <div className={clsx(styles['fh-side'], styles['is-l'])} aria-hidden="true"><i /><i /><i /></div>
+                  <div className={clsx(styles['fh-side'], styles['is-r'])} aria-hidden="true"><i /><i /><i /></div>
+                  <div className={styles['fh-peek']} aria-hidden="true">
+                    <span />
+                  </div>
+                  <div className={styles['fh-film']} aria-hidden="true" />
+                  <button
+                    type="button"
+                    className={clsx(styles['fh-tab'], query && !cat.doc && hitCount(cat) === 0 && styles['is-miss'])}
+                    aria-expanded={sel === k}
+                    aria-controls={`fh-p${k}`}
+                    onClick={() => openPocket(sel === k ? -1 : k)}
+                  >
+                    <span><b>{cat.c}<em>{cat.doc ? 'A4' : pad(query ? hitCount(cat) : cat.ps.length)}</em></b></span>
+                  </button>
+                  <div ref={el => { openRefs.current[k] = el; }} className={styles['fh-open']} id={`fh-p${k}`}>
+                    <div className={styles['fh-clip']}>
+                      <div className={styles['fh-papers']} onPointerMove={tilt}>
+                        {papersOf(cat, k)}
+                      </div>
+                    </div>
+                  </div>
+                </section>
+              );
+            })}
           </div>
-        ))}
-        <div ref={coverRef} className={styles.cover} onClick={() => openPocket(-1)}>
-          <div className={styles.flap} />
-          <span className={styles.btn} />
-          <span className={styles.str} />
-          <span className={styles.btn2} />
-          <h1 className={clsx(styles.lbl, styles.mono)}>HIRI.LOG</h1>
-          <div className={clsx(styles.idx, styles.mono)}>
-            <span className={styles.role}>프론트엔드 개발자</span><br />
-            {files.length} files<br />{Math.min(...years)} — {Math.max(...years)}
+          <div className={styles['fh-cover']}>
+            <div className={clsx(styles['fh-cover-paper'], styles['fh-px'])} aria-hidden="true">
+              <span>{newest?.num.replace('No.', '')}</span>
+            </div>
+            <div className={styles['fh-cover-edge']} aria-hidden="true" onClick={() => openPocket(-1)} />
+            <div className={styles['fh-cover-face']} onClick={() => openPocket(-1)}>
+              <h1 className={styles['fh-logo']}>HIRI.LOG</h1>
+              <p className={styles['fh-meta']} role="status">
+                {sel < 0 ? (
+                  <><b>프론트엔드 개발자</b><br />{files.length} files, {Math.min(...years)} — {Math.max(...years)}</>
+                ) : isDoc ? (
+                  <><b>{cats[sel].c}</b> / A4<br />프론트엔드 개발자</>
+                ) : (
+                  <><b>{cats[sel].c}</b> / {pad3(total)}{mode === 'drawer' && ` · ${page + 1}쪽`}<br />{periodOf(cats[sel].ps)}</>
+                )}
+              </p>
+            </div>
+            <button type="button" className={styles['fh-toggle']} aria-label="서류철 닫기" disabled={sel < 0} onClick={() => openPocket(-1)} />
+            {newest && (
+              <a className={styles['fh-grip']} href={newest.to} aria-label={`최근 글: ${plain(newest.title)}`}>
+                <span className={clsx(styles['fh-grip-paper'], styles['fh-px'])}>
+                  <small>{newest.num}, {newest.side}</small>
+                  <b>{plain(newest.title)}</b>
+                </span>
+                <svg aria-hidden="true" width="300" height="96" viewBox="0 0 300 96">
+                  <defs>
+                    <filter id="fh-gs" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="3" /></filter>
+                  </defs>
+                  <polygon points={GRIP_POINTS} fill="none" stroke="#000" strokeOpacity=".34" strokeWidth="7" transform="translate(0 2)" filter="url(#fh-gs)" />
+                </svg>
+              </a>
+            )}
           </div>
         </div>
+        <div
+          className={styles.folderLayer}
+          inert={mode === 'folder' ? undefined : ''}
+          onClick={e => { if (e.target === e.currentTarget) openPocket(-1); }}
+        >
+          <AppsFolder
+            cat={cats[appsK]}
+            open={sel === appsK}
+            query={query}
+            isHit={isHit}
+            onToggle={() => openPocket(sel === appsK ? -1 : appsK)}
+            onShowAll={() => switchMode('drawer', appsK)}
+          />
+        </div>
       </div>
-      <div className={styles.detail} aria-live="polite">
-          <div className={styles.empty}>
-            {query.trim()
-              ? hits ? `'${query.trim()}' · ${hits}편` : `'${query.trim()}' — 맞는 글이 없어요.`
-              : sel < 0
-                ? '칸의 탭을 누르면 서류철이 벌어지면서 그 칸의 파일이 올라와요.'
-                : isDoc
-                  ? '이력서 칸 · 종이를 누르면 전체 이력서로 이동해요.'
-                  : cats[sel].c === 'apps'
-                    ? 'apps 칸 · 종이를 누르면 사이트가 열려요.'
-                    : `${cats[sel].c} · ${cats[sel].ps.at(-1).side.slice(0, 7)} — ${cats[sel].ps[0].side.slice(0, 7)}`}
-          </div>
-      </div>
-    </section>
+    </main>
   );
 }

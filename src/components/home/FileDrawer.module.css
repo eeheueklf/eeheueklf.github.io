@@ -69,6 +69,7 @@
   font:400 12px/20px var(--fh-px);letter-spacing:0;white-space:nowrap}
 .fh-tab b{flex:1;display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;padding:0 8px;border-radius:2px;background:#fff;box-shadow:0 0 0 .75px rgba(60,60,56,.12);font-weight:400;transition:background .3s}
 .fh-tab em{font:inherit}
+.fh-tab.is-blank{cursor:default;pointer-events:none}
 .fh-pocket.is-open .fh-tab b{background:var(--fh-lime)}
 
 /* 펼쳐지는 부분 */

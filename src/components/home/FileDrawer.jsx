@@ -46,12 +46,22 @@ const FOLDER_BOTTOM = 220;
 
 // 닫힌 칸에 비치는 종이: 흰 종이, 몇 칸만 무늬 (필름 뒤에서 흐려지므로 선 1px 이상·간격 10px 이상)
 const PEEK_PAPERS = {
-  개발기: 'linear-gradient(#f3dc8a 0 6px, #fff 6px)',
-  회고: 'repeating-linear-gradient(#f5e6a8 0 9px, #f3bfc0 9px 10px)',
-  '공부 노트': 'linear-gradient(90deg, transparent 30px, #f3bfc0 30px 31px, transparent 31px), repeating-linear-gradient(#fff 0 9px, #bcd3ea 9px 10px)',
-  알고리즘: 'linear-gradient(#c9dcef 1px, transparent 1px) 0 0 / 10px 10px, linear-gradient(90deg, #c9dcef 1px, transparent 1px) 0 0 / 10px 10px, #fff',
+  개발기록: 'linear-gradient(#f3dc8a 0 6px, #fff 6px)',
+  공부노트: 'linear-gradient(90deg, transparent 30px, #f3bfc0 30px 31px, transparent 31px), repeating-linear-gradient(#fff 0 9px, #bcd3ea 9px 10px)',
   이력서: 'linear-gradient(#2a2b2b 0 6px, #fff 6px)',
 };
+
+// 칸의 옆면·비치는 종이·필름 (빈 칸도 같은 모양)
+const POCKET_FACE = (
+  <>
+    <div className={clsx(styles['fh-side'], styles['is-l'])} aria-hidden="true"><i /><i /><i /></div>
+    <div className={clsx(styles['fh-side'], styles['is-r'])} aria-hidden="true"><i /><i /><i /></div>
+    <div className={styles['fh-peek']} aria-hidden="true">
+      <span />
+    </div>
+    <div className={styles['fh-film']} aria-hidden="true" />
+  </>
+);
 
 // 서류철에 보일 때만 제목 속 이모지를 뺀다
 const plain = title => title.replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}]/gu, '').replace(/\s+/g, ' ').trim();
@@ -95,6 +105,10 @@ export default function FileDrawer({ posts }) {
     { c: '이력서', doc: true, ps: [] },
   ].filter(cat => cat.doc || cat.ps.length > 0);
   const N = cats.length;
+  // apps 뒤와 이력서 앞에 안 눌리는 빈 칸을 하나씩 끼운다 (칸 번호 k 는 cats 기준 그대로)
+  const slots = cats.map((cat, k) => ({ cat, k }));
+  slots.splice(N - 1, 0, { blank: 'blank-end' });
+  slots.splice(1, 0, { blank: 'blank-start' });
   const newest = files.find(file => file.category);
   const latest = Math.max(0, cats.findIndex(cat => cat.ps.includes(newest)));
   const appsK = cats.findIndex(cat => cat.c === 'apps');
@@ -430,21 +444,24 @@ export default function FileDrawer({ posts }) {
           onMouseEnter={hover(true)}
           onMouseLeave={hover(false)}
         >
-          <div className={styles['fh-stack']} style={{ '--last': N - 1 }}>
+          <div className={styles['fh-stack']} style={{ '--last': slots.length - 1 }}>
             <div className={styles['fh-back']} aria-hidden="true" />
-            {cats.map((cat, k) => {
+            {slots.map(({ cat, k, blank }, i) => {
+              if (blank) {
+                return (
+                  <section key={blank} className={styles['fh-pocket']} style={{ '--i': i, '--p': '#fff' }} aria-hidden="true">
+                    {POCKET_FACE}
+                    <span className={clsx(styles['fh-tab'], styles['is-blank'])}><span><b /></span></span>
+                  </section>
+                );
+              }
               return (
                 <section
                   key={cat.c}
                   className={clsx(styles['fh-pocket'], sel === k && styles['is-open'])}
-                  style={{ '--i': k, '--p': PEEK_PAPERS[cat.c] ?? '#fff' }}
+                  style={{ '--i': i, '--p': PEEK_PAPERS[cat.c] ?? '#fff' }}
                 >
-                  <div className={clsx(styles['fh-side'], styles['is-l'])} aria-hidden="true"><i /><i /><i /></div>
-                  <div className={clsx(styles['fh-side'], styles['is-r'])} aria-hidden="true"><i /><i /><i /></div>
-                  <div className={styles['fh-peek']} aria-hidden="true">
-                    <span />
-                  </div>
-                  <div className={styles['fh-film']} aria-hidden="true" />
+                  {POCKET_FACE}
                   <button
                     type="button"
                     className={clsx(styles['fh-tab'], query && !cat.doc && hitCount(cat) === 0 && styles['is-miss'])}

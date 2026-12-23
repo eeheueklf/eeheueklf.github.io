@@ -78,6 +78,19 @@ export const PROJECTS = [
       { label: 'Demo ↗', href: 'https://tyletype.vercel.app/' },
     ],
   },
+  {
+    id: 'hirilog',
+    name: '히리로그',
+    icon: '/img/apps/hirilog.svg',
+    sub: '개발 블로그 · 개인 프로젝트 (기획/개발/운영) · 2025.08 - 운영 중',
+    stack: ['Astro', 'React', 'TypeScript', 'GitHub Pages'],
+    desc: '개발기·회고·공부 노트를 모아 두는 개인 블로그입니다.',
+    items: [],
+    links: [
+      { label: 'GitHub ↗', href: 'https://github.com/eeheueklf/eeheueklf.github.io' },
+      { label: 'Demo ↗', href: 'https://eeheueklf.github.io/' },
+    ],
+  },
   // 아래 팀 프로젝트는 소개 문단(desc) 없이 스택과 항목만 보인다
   {
     id: 'donggae',
@@ -111,7 +124,7 @@ export const AI_AUTOMATION = [
   {
     id: 'mars',
     name: 'MARS',
-    icon: '/img/apps/mars.png',
+    icon: '/img/apps/mars.svg',
     sub: '데스크톱 플래너 위젯 · 개인 프로젝트 · 2026.08 - 운영 중',
     stack: ['Electron', 'React', 'TypeScript', 'electron-updater'],
     items: [

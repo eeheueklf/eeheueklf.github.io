@@ -41,7 +41,7 @@ function scoreOf(title, query) {
 const A4_WIDTH_PX = 210 * 96 / 25.4;
 const MORPH_MS = 480;
 const PAGE_MS = 600;
-const FOLDER_TOP = 230;
+const FOLDER_TOP = 300;
 const FOLDER_BOTTOM = 220;
 
 // 닫힌 칸에 비치는 종이: 흰 종이, 몇 칸만 무늬 (필름 뒤에서 흐려지므로 선 1px 이상·간격 10px 이상)
@@ -71,7 +71,7 @@ const APPS = [...PROJECTS, ...AI_AUTOMATION].flatMap(project => {
   side: period.replace(/\s*\(.*\)$/, ''),
   icon: project.icon,
   to: demo.href,
-  external: true,
+  external: !demo.href.startsWith(import.meta.env.SITE),
 }));
 
 // 필름 서류철: 칸마다 반투명 필름 너머로 최근 글이 비치고, 탭을 누르면 그 칸이 펼쳐져 글 종이가 겹쳐 보인다.

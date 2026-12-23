@@ -42,7 +42,7 @@ const A4_WIDTH_PX = 210 * 96 / 25.4;
 const MORPH_MS = 480;
 const PAGE_MS = 600;
 const FOLDER_TOP = 230;
-const FOLDER_BOTTOM = 160;
+const FOLDER_BOTTOM = 220;
 
 // 닫힌 칸에 비치는 종이: 흰 종이, 몇 칸만 무늬 (필름 뒤에서 흐려지므로 선 1px 이상·간격 10px 이상)
 const PEEK_PAPERS = {

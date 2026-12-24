@@ -106,7 +106,6 @@
 <script>
   const PULL_AT = 22; // 이만큼 당겼다 놓으면 딸깍
   const MAX_PULL = 64;
-  const SWITCH_MS = 620;
 
   const root = document.documentElement;
   const lamp = document.querySelector<HTMLElement>('[data-lamp]')!;
@@ -154,7 +153,7 @@
     document.dispatchEvent(new CustomEvent('lights'));
   }
 
-  // 불빛이 손잡이에서 퍼지거나(켜기) 손잡이로 모여든다(끄기)
+  // 불빛이 손잡이에서 퍼지거나(켜기) 손잡이로 모여든다(끄기). 움직임은 global.css 에 있다
   function toggle() {
     const dark = !isDark();
     try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch {}
@@ -163,15 +162,10 @@
     const { left, top } = lamp.getBoundingClientRect();
     const cy = top + len;
     const r = Math.hypot(Math.max(left, innerWidth - left), Math.max(cy, innerHeight - cy));
+    root.style.setProperty('--lamp-at', `${left}px ${cy}px`);
+    root.style.setProperty('--lamp-r', `${r}px`);
     root.dataset.lights = dark ? 'off' : 'on';
     const transition = document.startViewTransition(() => show(dark));
-    transition.ready.then(() => {
-      const circles = [`circle(0 at ${left}px ${cy}px)`, `circle(${r}px at ${left}px ${cy}px)`];
-      root.animate(
-        { clipPath: dark ? circles.reverse() : circles },
-        { duration: SWITCH_MS, easing: 'cubic-bezier(.5,0,.2,1)', fill: 'both', pseudoElement: `::view-transition-${dark ? 'old' : 'new'}(root)` },
-      );
-    }, () => {});
     const done = () => { delete root.dataset.lights; };
     transition.finished.then(done, done);
   }

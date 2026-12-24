@@ -156,3 +156,15 @@
     transition: none;
   }
 }
+
+@media (max-width: 700px) {
+  .note {
+    font-size: 16px;
+    line-height: 22px;
+    margin-top: 8px;
+  }
+
+  .note button {
+    flex: none;
+  }
+}

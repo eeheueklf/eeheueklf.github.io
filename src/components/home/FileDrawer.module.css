@@ -125,34 +125,44 @@ button.fh-nx{cursor:pointer}
 @media (max-width:700px){
   .fh-brand{flex:0 0 100%}
   .fh-bar{row-gap:0}
-  .fh{--fh-tab-w:clamp(78px,25%,100px)}
+  .fh{--fh-tab-w:clamp(78px,25%,100px);padding-inline:10px}
+  /* 휴대폰은 글자를 키운다: 제목 18px, 나머지 16px */
+  .fh-px,.fh-bar,.fh-tab span,.fh-meta{font-size:16px;line-height:22px}
+  .fh .fh-nx{gap:10px;font-size:16px!important;white-space:nowrap}
+  .fh-nx u{flex-basis:auto}
+  .fh-title{font-size:18px;line-height:25px}
+  .fh-tab b{line-height:20px}
   .fh-tab em{display:none}
   .fh-bar{justify-content:flex-start}
   .fh-find{flex:1 1 0;min-width:0}
-  .fh-search{font-size:16px} /* iOS 는 16px 보다 작은 입력칸에 초점이 가면 화면을 확대한다 */
+  .fh .fh-search{font-size:16px} /* iOS 는 16px 보다 작은 입력칸에 초점이 가면 화면을 확대한다 */
   .fh-folder{margin-top:120px}
   .fh-tab b{justify-content:center;padding:0 4px}
   /* 좁은 화면: 첫 줄 제목, 둘째 줄 번호 + 날짜 + NEW */
-  .fh-sheet{flex-wrap:wrap;align-content:center;gap:3px 12px;height:94px}
+  .fh-sheet{flex-wrap:wrap;align-content:center;gap:4px 12px;height:104px}
   .fh-title{order:-1;flex:0 0 100%;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal}
-  .fh-sheet.is-tall{--fh-sheet-h:114px;height:114px}
+  .fh-sheet.is-tall{--fh-sheet-h:129px;height:129px}
   .fh-no{flex:none}
   .fh-date{order:1;margin-left:0}
   .fh-new{order:2;margin-left:auto}
-  .fh-logo{font-size:24px}
+  .fh-logo{font-size:30px}
   .fh-grip{top:32%}
+  .fh-grip-paper{padding-top:10px;line-height:20px}
+  .fh-grip-paper small{font-size:16px}
+  .fh-grip-more>span{height:80px;-webkit-line-clamp:4}
 }
-@media (max-width:380px){.fh-logo{left:18px}.fh-meta{right:16px;letter-spacing:-.5px}}
+@media (max-width:380px){.fh-logo{left:18px;font-size:24px}.fh-meta{right:16px;letter-spacing:-.5px}}
+@media (max-width:350px){.fh-meta{font-size:14px;line-height:20px}}
 @media (prefers-reduced-motion:reduce){.fh-open,.fh-sheet,.fh-tab b,.fh-grip-paper,.fh-peek,.fh-peek span{transition:none}}
 
 /* ===== 6. 이 블로그에만 있는 것: 쪽 넘기기, 이력서 칸, 검색 표시 ===== */
 /* 종이 더미: --f(px) + --s(장 수) × 보이는 높이 + --x(두 줄 제목 수) × 한 줄로 놓는다. 지난 쪽은 위에 접히고, 다음 쪽은 뭉치(fh-last) 밑에 숨는다 */
-.fh{--fh-step:42px;--fh-line-h:20px} /* --fh-line-h 는 제목 한 줄 높이 (FileDrawer 의 TITLE_LINE) */
+.fh{--fh-step:42px;--fh-line-h:20px} /* --fh-line-h 는 제목 한 줄 높이 (FileDrawer 의 TITLE_LINE 은 두 줄인지 가를 때만 쓴다) */
 .fh-tab,.fh-cover,.fh-fold,.fh-nx,.fApp{user-select:none;-webkit-user-select:none}
 /* 모두 닫힌 채 포인터를 올리면 칸 사이가 --b 만큼 벌어진다 */
 .fh-pocket+.fh-pocket{margin-top:var(--b,0px)}
 .fh-cover{margin-top:calc(-34px + var(--b,0px))}
-@media (max-width:700px){.fh{--fh-step:64px}}
+@media (max-width:700px){.fh{--fh-step:74px;--fh-line-h:25px}}
 .fh-pile{position:relative;isolation:isolate;height:calc(var(--f)*1px + var(--s)*var(--fh-step) + var(--x,0)*var(--fh-line-h) + 84px);transition:height .5s cubic-bezier(.2,.8,.2,1)}
 .fh-pile>.fh-sheet,.fh-pile>.fh-last{position:absolute;left:0;right:0;top:calc(var(--f)*1px + var(--s)*var(--fh-step) + var(--x,0)*var(--fh-line-h));margin:0}
 .fh-pile>.fh-sheet{transition:top .5s cubic-bezier(.2,.8,.2,1) var(--d,0ms),translate .38s cubic-bezier(.2,.8,.2,1),transform .25s var(--fh-ease),background .25s,color .25s}
@@ -171,7 +181,7 @@ button.fh-nx{cursor:pointer}
 .fh-doc-link{position:absolute;inset:0;z-index:1}
 /* 종이 당겨 보기 (pull.js): 당긴 종이는 아래로 길어지고, 길어진 만큼은 다음 종이 밑에 있다가 끌려 올라오며 드러난다 */
 .fh{--fh-sheet-h:72px;--fh-more:200px}
-@media (max-width:700px){.fh{--fh-sheet-h:94px}}
+@media (max-width:700px){.fh{--fh-sheet-h:104px}}
 .fh [data-pull]{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 .fh-stack a,.fh-cover a{-webkit-user-drag:none}
 .fh-preview{display:none}
@@ -183,6 +193,12 @@ button.fh-nx{cursor:pointer}
 .fh-preview>span{display:-webkit-box;height:88px;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
 .fh-preview i{position:absolute;left:0;top:102px;padding:0 6px;border-radius:3px;font:400 12px/20px var(--fh-px);letter-spacing:0;color:var(--fh-muted);background:rgba(0,0,0,.05)}
 .fh-preview i::before{content:'↑ 더 당기면 열려요'}
+@media (max-width:700px){
+  .fh-sheet[data-pulled] .fh-preview{font-size:16px;line-height:25px}
+  .fh-preview>span{height:100px}
+  .fh-preview i{top:112px;font-size:16px;line-height:22px}
+  .fh-doc-scale{width:132mm}
+}
 .fh-sheet[data-pulled='open'] .fh-preview i{background:var(--fh-lime);color:var(--fh-ink)}
 .fh-sheet[data-pulled='open'] .fh-preview i::before{content:'놓으면 열려요'}
 /* 이력서 종이: 같은 식으로 길어지며 이력서가 더 드러난다 */
@@ -444,6 +460,13 @@ button.fh-nx{cursor:pointer}
   font: 400 12px/18px var(--fh-px);
   letter-spacing: 0;
   white-space: nowrap;
+}
+
+@media (max-width: 700px) {
+  .fFoot {
+    font-size: 16px;
+    line-height: 22px;
+  }
 }
 
 .fLabel {

@@ -8,7 +8,7 @@
 .fold a,
 .side a {
   display: block;
-  color: rgb(var(--ink) / 0.6);
+  color: var(--muted);
   text-decoration: none;
   word-break: keep-all;
   overflow-wrap: anywhere;
@@ -38,7 +38,7 @@
   font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-size: 11px;
   font-weight: 400;
-  color: rgb(var(--ink) / 0.58);
+  color: var(--muted);
 }
 
 .fold ul {

@@ -7,6 +7,11 @@ const HOLD_SLOP = 8;
 const OPEN_AT = 150;
 const MAX_PULL = 172;
 const BACK_MS = 380;
+// 첫 방문 안내: 칸이 다 펼쳐진 뒤 맨 위 종이가 한 번 올라왔다 들어간다
+const HINT_AFTER_MS = 1600;
+const HINT_SHOW_MS = 1900;
+const HINT_PULL = 40;
+const SEEN_KEY = 'home-pull-seen';
 
 // 끝을 지나면 고무줄처럼 덜 따라온다
 const rubber = p => (p <= MAX_PULL ? p : MAX_PULL + (1 - Math.exp(-(p - MAX_PULL) / 80)) * 26);
@@ -16,6 +21,8 @@ export function attachPull(root) {
   let g = null;
   let swallow = false;
   const back = new Map();
+  let hintTimer = null;
+  let hinted = null;
 
   const pocketOf = paper => paper.closest('[data-pull-pocket]');
 
@@ -38,12 +45,39 @@ export function attachPull(root) {
 
   function grab() {
     clearTimeout(g.hold);
+    markSeen();
     for (const paper of [...back.keys()]) clean(paper);
     g.active = true;
     g.paper.dataset.pulled = '';
     pocketOf(g.paper).dataset.pulling = '';
     g.paper.setPointerCapture(g.id);
     draw(g.x, g.y);
+  }
+
+  function markSeen() {
+    try { localStorage.setItem(SEEN_KEY, '1'); } catch {}
+  }
+
+  function hint() {
+    const paper = root.querySelector('[data-pull-open] [data-paper]:not([inert])');
+    const { top = -1, bottom = 0 } = paper?.getBoundingClientRect() ?? {};
+    if (g || document.hidden || !paper?.querySelector('[data-preview]') || !paper.checkVisibility({ visibilityProperty: true })) return;
+    if (top < 0 || bottom > window.innerHeight) return;
+    markSeen();
+    hinted = paper;
+    paper.dataset.pulled = 'hint';
+    pocketOf(paper).dataset.pulling = '';
+    paper.style.setProperty('--pull', '0px');
+    void paper.offsetWidth;
+    paper.style.setProperty('--pull', `${HINT_PULL}px`);
+    hintTimer = setTimeout(stopHint, HINT_SHOW_MS);
+  }
+
+  // 무엇이든 누르면 안내는 물러난다
+  function stopHint() {
+    clearTimeout(hintTimer);
+    if (hinted) putBack(hinted);
+    hinted = null;
   }
 
   function draw(x, y) {
@@ -108,14 +142,22 @@ export function attachPull(root) {
   const hold = e => { if (g?.active) e.preventDefault(); };
   const noDrag = e => { if (e.target.closest('[data-paper]')) e.preventDefault(); };
   // 뒤로 가기 캐시로 돌아오면 당겨 둔 종이를 제자리에 (돌아오는 전환이 그 자리를 찍기 전에)
-  const restore = () => root.querySelectorAll('[data-pulled]').forEach(clean);
+  const restore = () => {
+    clearTimeout(hintTimer);
+    hinted = null;
+    root.querySelectorAll('[data-pulled]').forEach(clean);
+  };
 
   const events = [
     [root, 'pointerdown', down], [root, 'pointermove', move], [root, 'pointerup', up], [root, 'pointercancel', up],
     [root, 'click', click, true], [root, 'contextmenu', hold], [root, 'dragstart', noDrag],
-    [root, 'touchmove', hold, { passive: false }], [window, 'pageshow', restore],
+    [root, 'touchmove', hold, { passive: false }], [window, 'pageshow', e => { if (e.persisted) restore(); }],
+    [window, 'pointerdown', stopHint, true], [window, 'keydown', stopHint, true],
   ];
   events.forEach(([target, ...args]) => target.addEventListener(...args));
+  let seen = true;
+  try { seen = localStorage.getItem(SEEN_KEY) !== null; } catch {}
+  if (!seen && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) hintTimer = setTimeout(hint, HINT_AFTER_MS);
   return () => {
     if (g) end();
     restore();

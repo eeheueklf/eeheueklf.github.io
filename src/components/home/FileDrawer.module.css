@@ -184,6 +184,12 @@ button.fh-nx{cursor:pointer}
 .fh-preview i::before{content:'↑ 더 당기면 열려요'}
 .fh-sheet[data-pulled='open'] .fh-preview i{background:var(--fh-lime);color:var(--fh-ink)}
 .fh-sheet[data-pulled='open'] .fh-preview i::before{content:'놓으면 열려요'}
+/* 첫 방문 안내: 본문 대신 안내 한 줄만 보인다 */
+.fh-pile>.fh-sheet[data-pulled='hint']{transition:transform .55s cubic-bezier(.3,1.3,.5,1)}
+.fh-sheet[data-pulled='hint'] .fh-preview>span{visibility:hidden}
+.fh-sheet[data-pulled='hint'] .fh-preview i{top:4px;background:var(--fh-lime);color:var(--fh-ink)}
+.fh-sheet[data-pulled='hint'] .fh-preview i::before{content:'↑ 종이를 끌어 올려 보세요'}
+@media (hover:none){.fh-sheet[data-pulled='hint'] .fh-preview i::before{content:'↑ 꾹 누른 채 끌어 올려 보세요'}}
 /* 당기는 동안만 칸 위로 삐져나올 수 있게 (아래쪽은 그대로 자른다) */
 .fh-open[data-pulling]{z-index:1}
 .fh-open[data-pulling] .fh-clip{overflow:visible;clip-path:inset(-600px -60px 0)}

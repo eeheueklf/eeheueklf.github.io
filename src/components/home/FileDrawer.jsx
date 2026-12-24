@@ -526,7 +526,7 @@ export default function FileDrawer({ posts }) {
                   >
                     <span><b>{cat.c}<em>{cat.doc ? 'A4' : pad(query ? hitCount(cat) : cat.ps.length)}</em></b></span>
                   </button>
-                  <div ref={el => { openRefs.current[k] = el; }} className={styles['fh-open']} data-pull-pocket id={`fh-p${k}`}>
+                  <div ref={el => { openRefs.current[k] = el; }} className={styles['fh-open']} data-pull-pocket data-pull-open={sel === k ? '' : undefined} id={`fh-p${k}`}>
                     <div className={styles['fh-clip']}>
                       <div className={styles['fh-papers']} onPointerMove={tilt}>
                         {papersOf(cat, k)}

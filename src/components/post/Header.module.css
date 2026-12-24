@@ -48,7 +48,7 @@
   font-family: 'JetBrains Mono', monospace;
   font-feature-settings: 'tnum';
   font-size: 11px;
-  color: rgb(var(--ink) / 0.58);
+  color: var(--muted);
 }
 
 .ticketTop {
@@ -62,14 +62,14 @@
   font-family: 'Pretendard', sans-serif;
   font-size: 0.75rem;
   letter-spacing: 0.06em;
-  color: rgb(var(--ink) / 0.58);
+  color: var(--muted);
 }
 
 .ticketDate {
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.75rem;
   letter-spacing: 0.1em;
-  color: rgb(var(--ink) / 0.58);
+  color: var(--muted);
 }
 
 .header :global(h1) {

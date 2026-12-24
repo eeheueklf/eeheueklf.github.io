@@ -46,6 +46,7 @@
   --ink: 0 0 0;          /* 선·옅은 글자: rgb(var(--ink) / 투명도) */
   --text: #2f353e;       /* 본문 */
   --strong: #191f28;     /* 제목 */
+  --muted: rgba(0, 0, 0, 0.6); /* 날짜·번호·목차 같은 작은 글자 */
   --sheet: #f7f7f7;      /* 제목 칸·상자·카드 같은 종이 */
   --sheet-lit: #fff;     /* 가리킨 종이 */
 
@@ -137,20 +138,22 @@
 /* 불을 끈 화면 (전등 줄: src/components/Lamp.astro) */
 html[data-theme='dark'] {
   color-scheme: dark;
-  --background-color: #1c1c1b;
-  --ifm-background-color: #1c1c1b;
+  --background-color: #171717;
+  --ifm-background-color: #171717;
   --ink: 255 255 255;
-  --text: #d2d2cc;
-  --strong: #f1f1ec;
-  --sheet: #272726;
-  --sheet-lit: #30302e;
+  --text: #e6e6e6;
+  --strong: #fafafa;
+  --muted: #b9b9b9;
+  --sheet: #252525;
+  --sheet-lit: #313131;
   --ifm-color-primary: #fff;
-  --ifm-font-color-base: #d2d2cc;
+  --ifm-font-color-base: #e6e6e6;
+  --ifm-heading-color: #fafafa;
   --ifm-link-color: #7cbcff;
   --docusaurus-highlighted-code-line-bg: rgba(255, 255, 255, 0.1);
-  --code-text-color: #ff9d8f;
+  --code-text-color: #ffb3a7;
   --mark-highlight-shadow: #8cff3c4d;
-  --hiri-scroll-bar: #55554f;
+  --hiri-scroll-bar: #555555;
 }
 
 html[data-theme='dark'] ::selection {
@@ -159,15 +162,19 @@ html[data-theme='dark'] ::selection {
 
 /* 코드 색은 Shiki 가 글자마다 style 로 적어 둔다 */
 html[data-theme='dark'] .astro-code span {
-  color: #d2d2cc !important;
+  color: #e6e6e6 !important;
 }
 
 html[data-theme='dark'] .astro-code span[style*='italic'] {
-  color: #93938c !important;
+  color: #adadad !important;
+}
+
+html[data-theme='dark'] pre code {
+  background-color: #202020;
 }
 
 html[data-theme='dark'] .markdown img {
-  filter: brightness(0.88);
+  filter: brightness(0.92);
 }
 
 a {
@@ -337,7 +344,7 @@ pre code {
 }
 
 .markdown em {
-  color: rgb(var(--ink) / 0.6);
+  color: var(--muted);
   font-size: 0.9em;
 }
 

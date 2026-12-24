@@ -516,34 +516,32 @@ button.fh-nx{cursor:pointer}
 .fh-bar{padding-right:52px}
 @media (max-width:700px){.fh-bar{padding-right:0}.fh-find{margin-right:44px}}
 :global(html[data-theme='dark']) .fh{
-  --fh-ink:#dfdfd6;--fh-ink-soft:#d0d0cc;--fh-muted:#b4b4bb;--fh-paper:#26272e;--fh-line:#3c3f44;
-  background:linear-gradient(165deg,#1f1f24 0%,#1b1b1f 55%,#161618 100%)}
-:global(html[data-theme='dark']) .fh-bar,:global(html[data-theme='dark']) .fh-search::placeholder{color:#b4b4bb}
-:global(html[data-theme='dark']) .fh-back{background:#2b2d35}
-:global(html[data-theme='dark']) .fh-film{background:linear-gradient(180deg,rgba(170,180,215,.1),rgba(140,150,185,.07) 60px,rgba(140,150,185,.08));
+  --fh-ink:#f6f6f6;--fh-ink-soft:#dedede;--fh-muted:#c3c3c3;--fh-paper:#2f2f2f;--fh-line:rgba(255,255,255,.16);
+  background:linear-gradient(165deg,#191919 0%,#141414 55%,#101010 100%)}
+:global(html[data-theme='dark']) .fh-bar,:global(html[data-theme='dark']) .fh-search::placeholder{color:#c3c3c3}
+:global(html[data-theme='dark']) .fh-back{background:#292929}
+:global(html[data-theme='dark']) .fh-film{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(150,160,168,.07) 60px,rgba(150,160,168,.08));
   box-shadow:inset 0 2px 0 rgba(255,255,255,.2),inset 0 0 0 1px rgba(255,255,255,.08),0 0 0 1px rgba(0,0,0,.4),0 -5px 12px -4px rgba(0,0,0,.4)}
 :global(html[data-theme='dark']) .fh-side{opacity:.28}
-:global(html[data-theme='dark']) .fh-peek span{background:#24252c}
+:global(html[data-theme='dark']) .fh-peek span{filter:blur(1.1px) brightness(.16)}
+:global(html[data-theme='dark']) .fh-pocket.is-open .fh-peek span{filter:brightness(.16)}
 :global(html[data-theme='dark']) .fh-tab span{background:rgba(120,128,134,.32);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(255,255,255,.08),0 0 0 1px rgba(0,0,0,.4)}
-:global(html[data-theme='dark']) .fh-tab b{background:#3c3f47;box-shadow:none}
-:global(html[data-theme='dark']) .fh-sheet,:global(html[data-theme='dark']) .fh-last{color:#dfdfd6;box-shadow:0 -1px 0 var(--fh-line),0 -7px 14px -9px rgba(0,0,0,.6)}
-:global(html[data-theme='dark']) .fh-sheet:is(:hover,:focus-visible,[data-pulled]){background:#32363f;color:#fff}
-:global(html[data-theme='dark']) .fh-sheet[data-pulled] .fh-preview{color:#dfdfd6}
+:global(html[data-theme='dark']) .fh-tab b{background:#454545;box-shadow:none}
+:global(html[data-theme='dark']) .fh-sheet,:global(html[data-theme='dark']) .fh-last{color:#f6f6f6;box-shadow:0 -1px 0 var(--fh-line),0 -7px 14px -9px rgba(0,0,0,.6)}
+:global(html[data-theme='dark']) .fh-sheet:is(:hover,:focus-visible,[data-pulled]){background:#3b3b3b;color:#fff}
+:global(html[data-theme='dark']) .fh-sheet[data-pulled] .fh-preview{color:#e6e6e6}
 :global(html[data-theme='dark']) :is(.fh-preview,.fh-grip-more) i{background:rgba(255,255,255,.1)}
 /* 이력서는 흰 종이 그대로, 어두운 방에 놓인 만큼만 어둡게 */
 :global(html[data-theme='dark']) .fh-doc-scale{filter:brightness(.8)}
-:global(html[data-theme='dark']) .fh-doc[data-pulled] .fh-preview i{background:#414853}
-:global(html[data-theme='dark']) :is(.fh-cover-paper,.fh-grip-paper){background:#353842}
-:global(html[data-theme='dark']) .fh-cover-paper{box-shadow:0 -3px 0 #4a4e59,0 -6px 0 #414853}
-:global(html[data-theme='dark']) .fh-cover-edge{background:#5a5e69}
-:global(html[data-theme='dark']) .fh-cover-face{background:linear-gradient(160deg,#2b2d35,#202127 60%)}
+:global(html[data-theme='dark']) .fh-doc[data-pulled] .fh-preview i{background:#4a4a4a}
+:global(html[data-theme='dark']) :is(.fh-cover-paper,.fh-grip-paper){background:#3b3b3b}
+:global(html[data-theme='dark']) .fh-cover-paper{box-shadow:0 -3px 0 #4e4e4e,0 -6px 0 #424242}
+:global(html[data-theme='dark']) .fh-cover-edge{background:#5c5c5c}
+:global(html[data-theme='dark']) .fh-cover-face{background:linear-gradient(160deg,#2b2b2b,#1f1f1f 60%)}
 /* 형광 연두는 불을 꺼도 그대로라 그 위 글자는 늘 검정 */
 :global(html[data-theme='dark']) :is(.fh-new,.fh-pocket.is-open .fh-tab b,.fh-sheet.is-hit,.fh-sheet[data-pulled='open'] .fh-preview i,.fh-sheet[data-pulled='hint'] .fh-preview i,.fh-grip[data-pulled='open'] .fh-grip-more i,.fh-grip:focus-visible .fh-grip-paper){--fh-ink:#161616;--fh-ink-soft:#2a2b2b;--fh-muted:#3f4a30;background:var(--fh-lime);color:#161616}
-:global(html[data-theme='dark']) .folderLayer{--sub:#b4b4bb}
-:global(html[data-theme='dark']) .fBack{background:#2b2d35}
-:global(html[data-theme='dark']) :is(.fTrigger,.fCard):focus-visible{outline-color:#dfdfd6}
-:global(html[data-theme='dark']) :is(.fLabel span,.fLabel.miss){color:#b4b4bb}
+:global(html[data-theme='dark']) .folderLayer{--sub:#c3c3c3}
+:global(html[data-theme='dark']) .fBack{background:#2a2a2a}
+:global(html[data-theme='dark']) :is(.fTrigger,.fCard):focus-visible{outline-color:#eeeeee}
+:global(html[data-theme='dark']) :is(.fLabel span,.fLabel.miss){color:#c3c3c3}
 :global(html[data-theme='dark']) .fApp img{filter:drop-shadow(0 0 1px rgba(255,255,255,.7)) drop-shadow(0 6px 10px rgba(0,0,0,.5))}
-:global(html[data-theme='dark']) .fFront stop:nth-child(1){stop-color:#7a7f8c}
-:global(html[data-theme='dark']) .fFront stop:nth-child(2){stop-color:#41454f}
-:global(html[data-theme='dark']) .fFront stop:nth-child(3){stop-color:#1c1d23}

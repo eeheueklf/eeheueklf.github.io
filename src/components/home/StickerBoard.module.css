@@ -158,6 +158,6 @@
 }
 
 :global(html[data-theme='dark']) .sheet {
-  background: #26272e;
+  background: #2f2f2f;
   box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08), 0 8px 18px -10px rgb(0 0 0 / 0.6);
 }

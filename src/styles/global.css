@@ -135,25 +135,25 @@
   --ifm-h1-font-size: 32px;
 }
 
-/* 불을 끈 화면 (전등 줄: src/components/Lamp.astro). 색은 VitePress 기본 테마의 어두운 값이고, 작은 글자(--muted)만 더 밝게 했다 */
+/* 불을 끈 화면 (전등 줄: src/components/Lamp.astro) */
 html[data-theme='dark'] {
   color-scheme: dark;
-  --background-color: #1b1b1f;
-  --ifm-background-color: #1b1b1f;
-  --ink: 235 235 245;
-  --text: #dfdfd6;
-  --strong: #dfdfd6;
-  --muted: #b4b4bb;
-  --sheet: #202127;
-  --sheet-lit: #2a2c34;
+  --background-color: #171717;
+  --ifm-background-color: #171717;
+  --ink: 255 255 255;
+  --text: #e6e6e6;
+  --strong: #fafafa;
+  --muted: #b9b9b9;
+  --sheet: #252525;
+  --sheet-lit: #313131;
   --ifm-color-primary: #fff;
-  --ifm-font-color-base: #dfdfd6;
-  --ifm-heading-color: #dfdfd6;
+  --ifm-font-color-base: #e6e6e6;
+  --ifm-heading-color: #fafafa;
   --ifm-link-color: #7cbcff;
   --docusaurus-highlighted-code-line-bg: rgba(255, 255, 255, 0.1);
   --code-text-color: #ffb3a7;
   --mark-highlight-shadow: #8cff3c4d;
-  --hiri-scroll-bar: #515c67;
+  --hiri-scroll-bar: #555555;
 }
 
 html[data-theme='dark'] ::selection {
@@ -162,15 +162,15 @@ html[data-theme='dark'] ::selection {
 
 /* 코드 색은 Shiki 가 글자마다 style 로 적어 둔다 */
 html[data-theme='dark'] .astro-code span {
-  color: #dfdfd6 !important;
+  color: #e6e6e6 !important;
 }
 
 html[data-theme='dark'] .astro-code span[style*='italic'] {
-  color: #a6a6ae !important;
+  color: #adadad !important;
 }
 
 html[data-theme='dark'] pre code {
-  background-color: #161618;
+  background-color: #202020;
 }
 
 html[data-theme='dark'] .markdown img {

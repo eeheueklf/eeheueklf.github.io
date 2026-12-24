@@ -82,7 +82,7 @@ export function ResumePaper({ children }) {
   );
 }
 
-// 홈 서류철의 '이력서' 칸: 좁은 화면에서도 A4 배치(fluid 없음), 휴대폰에서는 폭만 줄인다
+// 홈 서류철의 '이력서' 칸: 좁은 화면에서도 A4 배치 그대로(fluid 없음)
 export function ResumePreview() {
   return (
     <div className={`${styles.desk} ${styles.preview}`}>

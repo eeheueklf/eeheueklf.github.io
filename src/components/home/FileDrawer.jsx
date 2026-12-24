@@ -41,6 +41,7 @@ function scoreOf(title, query) {
   return n && n + (t.includes(q) ? terms.length : 0);
 }
 
+const A4_WIDTH_PX = 210 * 96 / 25.4;
 const MORPH_MS = 480;
 const PAGE_MS = 600;
 const TITLE_LINE = 20;
@@ -175,7 +176,7 @@ export default function FileDrawer({ posts }) {
       stage.style.setProperty('--fy', `${fy - centerY}px`);
       stage.style.setProperty('--oy', `${drawer.offsetHeight / 2}px`);
       stage.style.height = mode === 'folder' ? `${(FOLDER_TOP + FOLDER_BOTTOM) * s}px` : '';
-      if (docRef.current) docRef.current.style.setProperty('--scale', docRef.current.clientWidth / docRef.current.firstElementChild.offsetWidth);
+      if (docRef.current) docRef.current.style.setProperty('--scale', docRef.current.clientWidth / A4_WIDTH_PX);
       stage.dataset.ready = '';
     };
     place();

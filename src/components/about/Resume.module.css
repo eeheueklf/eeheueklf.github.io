@@ -113,15 +113,6 @@
 .preview .paper {
   border: 0;
 }
-/* 휴대폰의 홈에서는 종이 폭을 줄여 같은 자리에 글자가 더 크게 보이게 한다 (FileDrawer 의 .fh-doc-scale 폭과 같게) */
-@media screen and (max-width: 700px) {
-  .preview .paper {
-    --px: 9mm;
-    --py: 9mm;
-    width: 132mm;
-    padding: 9mm;
-  }
-}
 
 /* 머리말 */
 .name {
@@ -393,7 +384,7 @@
 }
 
 /* 좁은 화면에서는 종이 폭을 화면에 맞춘다 (인쇄에는 영향 없음) */
-/* 좁은 화면에서 종이를 화면 폭에 맞춘다 — /about 에만(.fluid). 홈의 미리보기는 폭만 줄인 A4 배치 */
+/* 좁은 화면에서 종이를 화면 폭에 맞춘다 — /about 에만(.fluid). 홈의 미리보기는 A4 그대로 */
 @media screen and (max-width: 840px) {
   .fluid .paper {
     --px: 16px;

@@ -11,33 +11,29 @@ on:
 permissions:
   contents: write
 
+# 한 번에 하나씩 배포한다. 늦게 끝난 옛 빌드가 새 빌드를 덮어쓰지 않게
+concurrency:
+  group: deploy
+
 jobs:
   deploy:
     name: Deploy to GitHub Pages
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-
-      - name: Checkout posts
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
-          repository: eeheueklf/blog-posts
-          token: ${{ secrets.POSTS_TOKEN }}
-          path: content
+          persist-credentials: false
 
-      - uses: actions/setup-node@v4
+      - uses: ./.github/actions/setup
         with:
-          node-version: 22.24.0
-          cache: yarn
-
-      - name: Install dependencies
-        run: yarn install --frozen-lockfile
+          posts-token: ${{ secrets.POSTS_TOKEN }}
 
       - name: Build website
         run: yarn build
 
       - name: Deploy to GitHub Pages
-        uses: peaceiris/actions-gh-pages@v3
+        uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./build

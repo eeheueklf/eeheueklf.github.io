@@ -1,0 +1,44 @@
+name: Setup
+description: 글 저장소 체크아웃, Node 와 의존성 설치 (CI 와 배포가 같이 쓴다)
+
+inputs:
+  posts-token:
+    description: 비공개 blog-posts 저장소를 읽는 토큰
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Checkout posts
+      uses: actions/checkout@v7
+      with:
+        repository: eeheueklf/blog-posts
+        token: ${{ inputs.posts-token }}
+        path: content
+        persist-credentials: false
+
+    - uses: actions/setup-node@v7
+      id: node
+      with:
+        node-version: 22.24.0
+
+    # yarn 캐시는 모든 플랫폼용 바이너리까지 담아 730MB 라, 설치된 node_modules 를 캐시한다.
+    # 저장은 반드시 빌드 전에: 빌드하면 node_modules/.astro 에 비공개 글이 남는데, 캐시는 포크 PR 도 읽을 수 있다
+    - name: Restore node_modules
+      id: cache
+      uses: actions/cache/restore@v6
+      with:
+        path: node_modules
+        key: node_modules-${{ runner.os }}-${{ runner.arch }}-${{ steps.node.outputs.node-version }}-${{ hashFiles('package.json', 'yarn.lock') }}
+
+    - name: Install dependencies
+      if: steps.cache.outputs.cache-hit != 'true'
+      shell: bash
+      run: yarn install --frozen-lockfile
+
+    - name: Save node_modules
+      if: steps.cache.outputs.cache-hit != 'true'
+      uses: actions/cache/save@v6
+      with:
+        path: node_modules
+        key: ${{ steps.cache.outputs.cache-primary-key }}

@@ -7,6 +7,7 @@
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "typecheck": "astro check",
     "astro": "astro"
   },
   "dependencies": {
@@ -24,7 +25,10 @@
     "subset-font": "2.10.0",
     "unist-util-visit": "^5.2.0"
   },
-  "devDependencies": {},
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "typescript": "^6.0.3"
+  },
   "engines": {
     "node": ">=22.17"
   }

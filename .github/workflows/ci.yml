@@ -14,23 +14,18 @@ jobs:
   check:
     name: Build
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-
-      - name: Checkout posts
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
-          repository: eeheueklf/blog-posts
-          token: ${{ secrets.POSTS_TOKEN }}
-          path: content
+          persist-credentials: false
 
-      - uses: actions/setup-node@v4
+      - uses: ./.github/actions/setup
         with:
-          node-version: 22.24.0
-          cache: yarn
+          posts-token: ${{ secrets.POSTS_TOKEN }}
 
-      - name: Install dependencies
-        run: yarn install --frozen-lockfile
+      - name: Check types
+        run: yarn typecheck
 
       - name: Build website
         run: yarn build

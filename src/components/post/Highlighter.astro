@@ -1,0 +1,391 @@
+---
+// 형광펜: 본문에서 글자를 고르면 펜 단추가 뜨고, 누르면 연두색으로 그어진다. 그은 곳은 이 브라우저(localStorage)에만 남는다.
+// 저장 모양: { 글 id: [[시작, 끝, 그은 글자], …] } — 시작·끝은 본문 글자만 이어 붙였을 때의 자리
+---
+
+<div class="pen" data-pen role="toolbar" aria-label="형광펜" hidden>
+  <button type="button" data-draw><i></i>긋기</button>
+  <button type="button" data-erase>지우기</button>
+  <span data-full role="status"></span>
+</div>
+<p class="marks" data-marks hidden>
+  <span data-count role="status"></span>
+  <button type="button" data-clear>이 글에서 모두 지우기</button>
+  <button type="button" data-clear-all>다른 글까지 모두 지우기</button>
+  <button type="button" data-undo>되돌리기</button>
+</p>
+
+<style>
+  .pen {
+    position: absolute;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    padding: 4px;
+    border-radius: 10px;
+    background: #191f28;
+    box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.45);
+    color: #fff;
+    font-size: 14px;
+    line-height: 20px;
+    white-space: nowrap;
+    animation: pop 0.16s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+  }
+
+  :global(html[data-theme='dark']) .pen {
+    background: #45453f;
+  }
+
+  @keyframes pop {
+    from { opacity: 0; translate: 0 4px; }
+  }
+
+  .pen button {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    height: 36px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 7px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .pen button:hover,
+  .pen button:focus-visible {
+    background: rgba(255, 255, 255, 0.16);
+  }
+
+  .pen i {
+    width: 16px;
+    height: 10px;
+    border-radius: 2px;
+    background: #a3f244;
+    transform: rotate(-12deg);
+  }
+
+  .pen span {
+    padding: 0 10px;
+  }
+
+  .pen [hidden],
+  .pen span:empty,
+  .marks [hidden],
+  .pen[hidden],
+  .marks[hidden] {
+    display: none;
+  }
+
+  .marks {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 16px;
+    margin: 40px 0 0;
+    font-size: 13px;
+    color: rgb(var(--ink) / 0.6);
+  }
+
+  .marks button {
+    height: 40px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+
+  .marks button:hover {
+    color: var(--strong);
+  }
+
+  /* 글쓴이가 그은 mark(아래쪽 반)와 달리 글자 전체를 덮는다 */
+  :global(.markdown mark[data-mine]) {
+    padding: 0;
+    border-radius: 2px;
+    background: linear-gradient(rgb(163 242 68 / 0.62), rgb(163 242 68 / 0.62)) no-repeat 0 0 / 100% 100%;
+    box-shadow: none;
+    cursor: pointer;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  :global(html[data-theme='dark'] .markdown mark[data-mine]) {
+    background-image: linear-gradient(rgb(163 242 68 / 0.3), rgb(163 242 68 / 0.3));
+  }
+
+  :global(.markdown mark[data-mine='new']) {
+    animation: draw 0.45s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+  }
+
+  @keyframes -global-draw {
+    from { background-size: 0 100%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pen,
+    :global(.markdown mark[data-mine='new']) {
+      animation: none;
+    }
+  }
+
+  @media print {
+    .pen,
+    .marks {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  type Mark = [start: number, end: number, text: string];
+  type Store = Record<string, Mark[]>;
+
+  const KEY = 'highlights';
+  const MAX = 100; // 블로그 전체에서
+  const MAX_LENGTH = 500; // 한 번에
+
+  const body = document.querySelector<HTMLElement>('[data-highlight]')!;
+  const post = body.dataset.highlight!;
+  const pick = <T extends HTMLElement = HTMLButtonElement>(name: string) => document.querySelector<T>(`[data-${name}]`)!;
+  const pen = pick<HTMLElement>('pen');
+  const draw = pick('draw');
+  const erase = pick('erase');
+  const full = pick<HTMLElement>('full');
+  const bar = pick<HTMLElement>('marks');
+  const count = pick<HTMLElement>('count');
+  const clear = pick('clear');
+  const clearAll = pick('clear-all');
+  const undo = pick('undo');
+  document.body.append(pen);
+
+  // ── 저장 ──
+  // 탭을 여러 개 열어 두어도 서로 덮어쓰지 않게 매번 다시 읽는다
+  function load(): Store {
+    try {
+      const data = JSON.parse(localStorage.getItem(KEY) ?? '{}');
+      return data && typeof data === 'object' ? data : {};
+    } catch {
+      return {};
+    }
+  }
+
+  function save(store: Store) {
+    const kept = Object.entries(store).filter(([, marks]) => marks.length);
+    try {
+      if (kept.length) localStorage.setItem(KEY, JSON.stringify(Object.fromEntries(kept)));
+      else localStorage.removeItem(KEY);
+    } catch {}
+  }
+
+  const total = (store: Store) => Object.values(store).reduce((sum, marks) => sum + marks.length, 0);
+
+  // ── 자리 계산 ──
+  function texts() {
+    const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
+    const nodes: { node: Text; start: number; end: number }[] = [];
+    let at = 0;
+    while (walker.nextNode()) {
+      const node = walker.currentNode as Text;
+      nodes.push({ node, start: at, end: (at += node.length) });
+    }
+    return nodes;
+  }
+
+  const offsetOf = (node: Node, offset: number) => {
+    const range = document.createRange();
+    range.setStart(body, 0);
+    range.setEnd(node, offset);
+    return range.toString().length;
+  };
+
+  /** 글을 고쳐 자리가 밀렸으면 같은 글자를 가장 가까운 데서 찾는다. 없어졌으면 null */
+  function locate([start, end, text]: Mark, all: string): Mark | null {
+    if (all.slice(start, end) === text) return [start, end, text];
+    let best = -1;
+    for (let at = all.indexOf(text); at >= 0; at = all.indexOf(text, at + 1)) {
+      if (best < 0 || Math.abs(at - start) < Math.abs(best - start)) best = at;
+    }
+    return best < 0 ? null : [best, best + text.length, text];
+  }
+
+  // ── 그리기 ──
+  function unpaint() {
+    for (const mark of body.querySelectorAll('mark[data-mine]')) {
+      const parent = mark.parentNode!;
+      mark.replaceWith(...mark.childNodes);
+      parent.normalize();
+    }
+  }
+
+  function paint(marks: Mark[], fresh?: Mark) {
+    unpaint();
+    for (const mark of marks) {
+      let delay = 0;
+      for (const { node, start, end } of texts()) {
+        const from = Math.max(start, mark[0]);
+        const to = Math.min(end, mark[1]);
+        if (from >= to) continue;
+        const range = document.createRange();
+        range.setStart(node, from - start);
+        range.setEnd(node, to - start);
+        // 문단·목록 사이의 줄바꿈은 칠할 글자가 아니다
+        if (!range.toString().trim() && range.toString().includes('\n')) continue;
+        const el = document.createElement('mark');
+        el.dataset.mine = mark === fresh ? 'new' : '';
+        el.dataset.at = String(mark[0]);
+        if (mark === fresh) {
+          el.style.animationDelay = `${delay}ms`;
+          delay = Math.min(900, delay + 120);
+        }
+        range.surroundContents(el);
+      }
+    }
+  }
+
+  let shown: Mark[] = [];
+  let removed: Store | null = null;
+
+  function refresh(fresh?: Mark) {
+    const store = load();
+    const all = body.textContent!;
+    shown = (store[post] ?? []).map(mark => locate(mark, all)).filter(mark => mark !== null);
+    const now = fresh && shown.find(mark => mark[0] === fresh[0]);
+    paint(shown, now);
+    const sum = total(store);
+    bar.hidden = !sum && !removed;
+    count.textContent = removed ? '형광펜을 지웠어요' : shown.length ? `형광펜 ${shown.length}곳` : `다른 글에 형광펜 ${sum}곳`;
+    clear.hidden = !!removed || !shown.length;
+    clearAll.hidden = !!removed || sum === (store[post]?.length ?? 0);
+    undo.hidden = !removed;
+  }
+
+  function write(change: (store: Store) => void, fresh?: Mark) {
+    const store = load();
+    change(store);
+    save(store);
+    refresh(fresh);
+  }
+
+  // ── 펜 단추 ──
+  let target: Mark | null = null;
+
+  function place(rect: DOMRect, below: boolean) {
+    pen.hidden = false;
+    const { offsetWidth: w, offsetHeight: h } = pen;
+    const room = document.documentElement.clientWidth;
+    // 휴대폰은 고른 글자 위에 복사 메뉴가 뜨므로 아래에 둔다
+    const y = below || rect.top < h + 12 ? rect.bottom + (below ? 26 : 10) : rect.top - h - 8;
+    pen.style.left = `${scrollX + Math.max(8, Math.min(room - w - 8, rect.left + rect.width / 2 - w / 2))}px`;
+    pen.style.top = `${scrollY + Math.min(y, innerHeight - h - 8)}px`;
+  }
+
+  function hide() {
+    pen.hidden = true;
+    target = null;
+  }
+
+  function offer(mark: Mark | null, rect: DOMRect, mode: 'draw' | 'erase', message = '') {
+    target = mark;
+    draw.hidden = mode !== 'draw' || !!message;
+    erase.hidden = mode !== 'erase';
+    full.textContent = message;
+    place(rect, mode === 'draw' && matchMedia('(pointer: coarse)').matches);
+  }
+
+  function selected() {
+    const selection = getSelection();
+    // 그은 곳을 누르면 선택이 풀렸다는 알림이 뒤늦게 온다. 방금 띄운 지우기 단추는 그대로 둔다
+    if (!selection || selection.isCollapsed || !selection.rangeCount) return erase.hidden ? hide() : undefined;
+    const range = selection.getRangeAt(0);
+    if (!range.intersectsNode(body)) return hide();
+    // 본문 밖까지 골랐으면 본문만큼만
+    let start = body.contains(range.startContainer) ? offsetOf(range.startContainer, range.startOffset) : 0;
+    let end = body.contains(range.endContainer) ? offsetOf(range.endContainer, range.endOffset) : body.textContent!.length;
+    const all = body.textContent!;
+    while (start < end && /\s/.test(all[start])) start++;
+    while (end > start && /\s/.test(all[end - 1])) end--;
+    if (start >= end) return hide();
+    // 이미 그은 곳과 겹치면 하나로 잇는다
+    const touching = shown.filter(mark => mark[0] <= end && mark[1] >= start);
+    if (touching.some(mark => mark[0] <= start && mark[1] >= end)) return hide();
+    start = Math.min(start, ...touching.map(mark => mark[0]));
+    end = Math.max(end, ...touching.map(mark => mark[1]));
+    const message = end - start > MAX_LENGTH ? '조금 짧게 골라 주세요'
+      : total(load()) - touching.length >= MAX ? `펜이 다 닳았어요 (${MAX}곳). 지우면 더 그을 수 있어요` : '';
+    offer([start, end, all.slice(start, end)], range.getBoundingClientRect(), 'draw', message);
+  }
+
+  let timer = 0;
+  let pressing = false;
+  document.addEventListener('selectionchange', () => {
+    clearTimeout(timer);
+    if (!pressing) timer = window.setTimeout(selected, 200);
+  });
+  document.addEventListener('pointerdown', e => {
+    if (pen.contains(e.target as Node)) return;
+    pressing = e.pointerType === 'mouse';
+    hide();
+  });
+  document.addEventListener('pointerup', e => {
+    if (!pressing) return;
+    pressing = false;
+    if (!pen.contains(e.target as Node)) timer = window.setTimeout(selected, 10);
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
+  // 단추를 눌러도 고른 글자가 풀리지 않게
+  pen.addEventListener('pointerdown', e => e.preventDefault());
+  pen.addEventListener('mousedown', e => e.preventDefault());
+
+  draw.addEventListener('click', () => {
+    if (!target) return;
+    const mark = target;
+    removed = null;
+    write(store => {
+      store[post] = [...shown.filter(old => old[1] < mark[0] || old[0] > mark[1]), mark].sort((a, b) => a[0] - b[0]);
+    }, mark);
+    getSelection()?.removeAllRanges();
+    hide();
+  });
+
+  erase.addEventListener('click', () => {
+    if (!target) return;
+    const [start] = target;
+    write(store => { store[post] = shown.filter(mark => mark[0] !== start); });
+    hide();
+  });
+
+  // 그은 곳을 누르면 지우기. 링크 위에 그었으면 링크가 먼저다
+  body.addEventListener('click', e => {
+    const el = (e.target as Element).closest<HTMLElement>('mark[data-mine]');
+    if (!el || (e.target as Element).closest('a') || !getSelection()?.isCollapsed) return;
+    const mark = shown.find(([start]) => String(start) === el.dataset.at);
+    if (!mark) return;
+    clearTimeout(timer);
+    offer(mark, el.getBoundingClientRect(), 'erase');
+  });
+
+  clear.addEventListener('click', () => {
+    removed = { [post]: load()[post] ?? [] };
+    write(store => { delete store[post]; });
+  });
+  clearAll.addEventListener('click', () => {
+    removed = load();
+    write(store => { for (const id of Object.keys(store)) delete store[id]; });
+  });
+  undo.addEventListener('click', () => {
+    const back = removed ?? {};
+    removed = null;
+    write(store => { for (const [id, marks] of Object.entries(back)) store[id] = marks; });
+  });
+
+  window.addEventListener('storage', e => { if (e.key === KEY || e.key === null) refresh(); });
+  window.addEventListener('pageshow', e => { if (e.persisted) refresh(); });
+  refresh();
+</script>

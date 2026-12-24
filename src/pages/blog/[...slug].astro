@@ -6,6 +6,7 @@ import frame from '@/src/components/post/Post.module.css';
 import header from '@/src/components/post/Header.module.css';
 import info from '@/src/components/post/Info.module.css';
 import Toc from '@/src/components/post/Toc.astro';
+import Highlighter from '@/src/components/post/Highlighter.astro';
 import nav from '@/src/components/post/PostNav.module.css';
 
 export async function getStaticPaths() {
@@ -63,9 +64,10 @@ const number = fileNumber(index, total);
           </div>
         </header>
         <Toc headings={headings} />
-        <div class="markdown">
+        <div class="markdown" data-highlight={post.id}>
           <Content />
         </div>
+        <Highlighter />
       </article>
       {(older || newer) && (
         <nav class={nav.nav} aria-label="이전·다음 글">
@@ -103,6 +105,17 @@ const number = fileNumber(index, total);
           crossorigin="anonymous"
           async
         ></script>
+        <script is:inline>
+          // 댓글 창도 불을 따라간다. 뜨기 전이면 처음부터 어둡게, 뜬 뒤면 메시지로 바꾼다
+          (() => {
+            const theme = () => (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+            const giscus = document.querySelector('script[data-repo-id]');
+            giscus.dataset.theme = theme();
+            const send = () => document.querySelector('iframe.giscus-frame')?.contentWindow
+              .postMessage({ giscus: { setConfig: { theme: theme() } } }, 'https://giscus.app');
+            document.addEventListener('lights', () => { giscus.dataset.theme = theme(); send(); });
+          })();
+        </script>
       </section>
     </main>
     <footer class={frame.footer}>

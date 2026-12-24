@@ -510,3 +510,38 @@ button.fh-nx{cursor:pointer}
     transform: none;
   }
 }
+
+/* ===== 8. 불을 끈 화면 (Lamp.astro) ===== */
+/* 전등 줄이 걸릴 자리 */
+.fh-bar{padding-right:52px}
+@media (max-width:700px){.fh-bar{padding-right:0}.fh-find{margin-right:44px}}
+:global(html[data-theme='dark']) .fh{
+  --fh-ink:#eeeee8;--fh-ink-soft:#c9c9c3;--fh-muted:#a3a39c;--fh-paper:#2b2b2a;--fh-line:rgba(255,255,255,.09);
+  background:linear-gradient(165deg,#262625 0%,#1c1c1b 55%,#151514 100%)}
+:global(html[data-theme='dark']) .fh-bar,:global(html[data-theme='dark']) .fh-search::placeholder{color:#a9a9a2}
+:global(html[data-theme='dark']) .fh-back{background:#0c0c0c}
+:global(html[data-theme='dark']) .fh-film{background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(150,160,168,.12) 60px,rgba(150,160,168,.14));
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.2),inset 0 0 0 1px rgba(255,255,255,.08),0 0 0 1px rgba(0,0,0,.4),0 -5px 12px -4px rgba(0,0,0,.4)}
+:global(html[data-theme='dark']) .fh-side{opacity:.28}
+:global(html[data-theme='dark']) .fh-peek span{filter:blur(1.1px) brightness(.3)}
+:global(html[data-theme='dark']) .fh-pocket.is-open .fh-peek span{filter:brightness(.3)}
+:global(html[data-theme='dark']) .fh-tab span{background:rgba(120,128,134,.32);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(255,255,255,.08),0 0 0 1px rgba(0,0,0,.4)}
+:global(html[data-theme='dark']) .fh-tab b{background:#3a3a38;box-shadow:none}
+:global(html[data-theme='dark']) .fh-sheet,:global(html[data-theme='dark']) .fh-last{color:#e6e6e0;box-shadow:0 -1px 0 var(--fh-line),0 -7px 14px -9px rgba(0,0,0,.6)}
+:global(html[data-theme='dark']) .fh-sheet:is(:hover,:focus-visible,[data-pulled]){background:#353533;color:#fff}
+:global(html[data-theme='dark']) .fh-sheet[data-pulled] .fh-preview{color:#cfcfc9}
+:global(html[data-theme='dark']) :is(.fh-preview,.fh-grip-more) i{background:rgba(255,255,255,.1)}
+/* 이력서는 흰 종이 그대로, 어두운 방에 놓인 만큼만 어둡게 */
+:global(html[data-theme='dark']) .fh-doc-scale{filter:brightness(.8)}
+:global(html[data-theme='dark']) .fh-doc[data-pulled] .fh-preview i{background:#4a4a47}
+:global(html[data-theme='dark']) :is(.fh-cover-paper,.fh-grip-paper){background:#343432}
+:global(html[data-theme='dark']) .fh-cover-paper{box-shadow:0 -3px 0 #57533f,0 -6px 0 #424a52}
+:global(html[data-theme='dark']) .fh-cover-edge{background:#4a4a48}
+:global(html[data-theme='dark']) .fh-cover-face{background:linear-gradient(160deg,#141413,#0b0b0b 60%)}
+/* 형광 연두는 불을 꺼도 그대로라 그 위 글자는 늘 검정 */
+:global(html[data-theme='dark']) :is(.fh-new,.fh-pocket.is-open .fh-tab b,.fh-sheet.is-hit,.fh-sheet[data-pulled='open'] .fh-preview i,.fh-sheet[data-pulled='hint'] .fh-preview i,.fh-grip[data-pulled='open'] .fh-grip-more i,.fh-grip:focus-visible .fh-grip-paper){--fh-ink:#161616;--fh-ink-soft:#2a2b2b;--fh-muted:#3f4a30;background:var(--fh-lime);color:#161616}
+:global(html[data-theme='dark']) .folderLayer{--sub:#a3a39c}
+:global(html[data-theme='dark']) .fBack{background:#0d0d0d}
+:global(html[data-theme='dark']) :is(.fTrigger,.fCard):focus-visible{outline-color:#eeeee8}
+:global(html[data-theme='dark']) :is(.fLabel span,.fLabel.miss){color:#a3a39c}
+:global(html[data-theme='dark']) .fApp img{filter:drop-shadow(0 0 1px rgba(255,255,255,.7)) drop-shadow(0 6px 10px rgba(0,0,0,.5))}

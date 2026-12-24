@@ -13,5 +13,37 @@ const posts = (await getPosts()).map(post => ({
 
 <Base description="프론트엔드 개발블로그" fullPretendard>
   <script is:inline>try{if(localStorage.getItem('home-view')==='folder')document.documentElement.dataset.homeView='folder'}catch{}</script>
+  {/* 글로 가는 전환이 서류철을 다 그린 뒤 시작하게 (지원하는 브라우저만) */}
+  <link slot="head" rel="expect" href="#home-end" blocking="render" />
+  <script is:inline>
+    // 종이 전환: 글로 갈 때 누른 종이에, 돌아올 때 그 글의 종이에 view-transition-name 을 붙인다 (모양은 global.css, 글 쪽 이름은 Header.module.css).
+    // 새로 불러온 홈은 칸이 아직 닫혀 있으니 종이 대신 그 칸에 꽂힌다. 첫 화면 전에 듣고 있어야 해서 모듈이 아닌 인라인으로 둔다.
+    (() => {
+      const shown = el => {
+        const { top, bottom, height } = el.getBoundingClientRect();
+        return height > 0 && bottom > 0 && top < innerHeight && el.checkVisibility({ visibilityProperty: true });
+      };
+      const mark = (url, transition) => {
+        if (!url || !transition) return;
+        const { pathname } = new URL(url);
+        const paper = [...document.querySelectorAll('[data-paper]')].find(el => el.getAttribute('href') === pathname);
+        if (!paper) return;
+        const open = !paper.inert && shown(paper);
+        const target = open ? paper : paper.closest('section').querySelector('[data-paper-slot]');
+        if (!shown(target)) return;
+        const title = open && paper.querySelector('[data-paper-title]');
+        target.style.viewTransitionName = 'paper';
+        if (title) title.style.viewTransitionName = 'paper-title';
+        const clear = () => {
+          target.style.viewTransitionName = '';
+          if (title) title.style.viewTransitionName = '';
+        };
+        transition.finished.then(clear, clear);
+      };
+      addEventListener('pageswap', e => mark(e.activation?.entry?.url, e.viewTransition));
+      addEventListener('pagereveal', e => mark(window.navigation?.activation?.from?.url, e.viewTransition));
+    })();
+  </script>
   <FileDrawer client:load posts={posts} />
+  <div id="home-end"></div>
 </Base>

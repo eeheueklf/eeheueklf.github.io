@@ -49,10 +49,11 @@ const drag = {
   },
 };
 
+// 펼친 간격 --gap 은 좁은 화면에서 양 끝이 잘리지 않게 FileDrawer 의 place() 가 줄인다.
 // 닫히면 폴더 폭에 나란히 깊숙이 꽂히고, 열리면 가운데가 가장 높은 포물선을 따라 일정한 간격으로 펼쳐진다
 function pose(t, open) {
   if (!open) return `translate(${16 * t}px, ${60 + 2 * Math.abs(t)}px) rotate(${2 * t}deg) scale(0.78)`;
-  return `translate(${86 * t}px, ${-150 + 7 * t * t}px) rotate(${9 * t}deg) scale(0.9)`;
+  return `translate(calc(var(--gap, 86px) * ${t}), ${-150 + 7 * t * t}px) rotate(${9 * t}deg) scale(0.9)`;
 }
 
 function Card({ file, hit, onPoint }) {

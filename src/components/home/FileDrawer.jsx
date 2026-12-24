@@ -41,8 +41,12 @@ function scoreOf(title, query) {
 const A4_WIDTH_PX = 210 * 96 / 25.4;
 const MORPH_MS = 480;
 const PAGE_MS = 600;
+const TITLE_LINE = 20;
 const FOLDER_TOP = 300;
 const FOLDER_BOTTOM = 220;
+// 폴더 보기에서 펼친 아이콘 사이 간격과, 맨 끝 아이콘의 반폭(기울기 포함)
+const ICON_GAP = 86;
+const ICON_HALF = 52;
 
 // 닫힌 칸에 비치는 종이: 흰 종이, 몇 칸만 무늬 (필름 뒤에서 흐려지므로 선 1px 이상·간격 10px 이상)
 const PEEK_PAPERS = {
@@ -56,7 +60,7 @@ const POCKET_FACE = (
   <>
     <div className={clsx(styles['fh-side'], styles['is-l'])} aria-hidden="true"><i /><i /><i /></div>
     <div className={clsx(styles['fh-side'], styles['is-r'])} aria-hidden="true"><i /><i /><i /></div>
-    <div className={styles['fh-peek']} aria-hidden="true">
+    <div className={styles['fh-peek']} data-paper-slot aria-hidden="true">
       <span />
     </div>
     <div className={styles['fh-film']} aria-hidden="true" />
@@ -118,6 +122,7 @@ export default function FileDrawer({ posts }) {
   const [page, setPage] = useState(0);
   const [query, setQuery] = useState('');
   const [mode, setMode] = useState('drawer');
+  const [tall, setTall] = useState(() => new Set());
   const morphRef = useRef(null);
   const pointerRef = useRef(false);
   const stageRef = useRef(null);
@@ -151,6 +156,9 @@ export default function FileDrawer({ posts }) {
       const centerY = drawer.offsetTop + drawer.offsetHeight / 2;
       Object.assign(folder.style, { left: `${stage.clientWidth / 2}px`, top: `${fy}px` });
       folder.style.setProperty('--s', s);
+      const icons = folder.querySelectorAll(`.${styles.fFiles} > li`).length;
+      const gap = (stage.clientWidth / 2 / s - ICON_HALF) / ((icons - 1) / 2);
+      folder.style.setProperty('--gap', `${Math.min(ICON_GAP, gap)}px`);
       folder.style.setProperty('--by', `${centerY - fy}px`);
       stage.style.setProperty('--fy', `${fy - centerY}px`);
       stage.style.setProperty('--oy', `${drawer.offsetHeight / 2}px`);
@@ -162,6 +170,33 @@ export default function FileDrawer({ posts }) {
     window.addEventListener('resize', place);
     return () => window.removeEventListener('resize', place);
   }, [mode]);
+
+  // 좁은 화면에서 제목이 두 줄이 된 종이를 잰다. 종이는 top 으로 쌓으므로 그만큼 아래 종이를 밀어야 한다
+  useLayoutEffect(() => {
+    let alive = true;
+    const measure = () => {
+      if (!alive) return;
+      const next = [...drawerRef.current.querySelectorAll(`.${styles['fh-title']}`)]
+        .filter(el => el.offsetHeight > TITLE_LINE * 1.5)
+        .map(el => el.dataset.key);
+      setTall(prev => (prev.size === next.length && next.every(key => prev.has(key)) ? prev : new Set(next)));
+    };
+    measure();
+    document.fonts.ready.then(measure);
+    document.fonts.addEventListener('loadingdone', measure);
+    window.addEventListener('resize', measure);
+    return () => {
+      alive = false;
+      document.fonts.removeEventListener('loadingdone', measure);
+      window.removeEventListener('resize', measure);
+    };
+  }, []);
+
+  // 종이 더미 높이가 바뀌는 동안 칸 높이도 따라가게 한다
+  useEffect(() => {
+    anim.current.paging = performance.now() + PAGE_MS;
+    anim.current.kick();
+  }, [tall]);
 
   useEffect(() => {
     let fromHash = -1;
@@ -313,6 +348,7 @@ export default function FileDrawer({ posts }) {
   // 가장 높은 점수의 글만 강조한다 (흔한 단어 하나만 맞은 글까지 칠하지 않게)
   const top = Math.max(0, ...cats.flatMap(cat => cat.ps.map(file => scoreOf(file.title, query))));
   const isHit = file => top > 0 && scoreOf(file.title, query) === top;
+  const noHit = query.trim() !== '' && top === 0;
   const hitCount = cat => cat.ps.filter(isHit).length;
 
   function tilt(e) {
@@ -345,13 +381,15 @@ export default function FileDrawer({ posts }) {
     const prevFrom = (shownRef.current.sel === k ? shownRef.current.page : 0) * PAPERS_PER_PAGE;
     const back = from < prevFrom;
     const onPage = (i, start) => i >= start && i < start + PAPERS_PER_PAGE;
+    // 두 줄 제목이 앞에 몇 장 있는지 (--x × 한 줄 높이만큼 더 내려간다)
+    const tallIn = (a, b) => cat.ps.slice(a, b).filter(file => tall.has(file.key)).length;
     const placeOf = i => {
-      if (i < from) return { '--f': Math.max(0, i - from + FOLDS) * FOLD_STEP, '--s': 0 };
-      if (i < to) return { '--f': fold, '--s': i - from };
-      return { '--f': fold + 12, '--s': to - from };
+      if (i < from) return { '--f': Math.max(0, i - from + FOLDS) * FOLD_STEP, '--s': 0, '--x': 0 };
+      if (i < to) return { '--f': fold, '--s': i - from, '--x': tallIn(from, i) };
+      return { '--f': fold + 12, '--s': to - from, '--x': tallIn(from, to) };
     };
     return (
-      <div className={styles['fh-pile']} style={{ '--f': fold, '--s': to - from }}>
+      <div className={styles['fh-pile']} style={{ '--f': fold, '--s': to - from, '--x': tallIn(from, to) }}>
         {from > 0 && (
           <button
             type="button"
@@ -367,8 +405,9 @@ export default function FileDrawer({ posts }) {
             <a
               key={file.key}
               href={file.to}
+              data-paper
               className={clsx(
-                styles['fh-sheet'], styles['fh-px'], isHit(file) && styles['is-hit'],
+                styles['fh-sheet'], styles['fh-px'], isHit(file) && styles['is-hit'], tall.has(file.key) && styles['is-tall'],
                 i < from && styles['is-folded'], i >= to && styles['is-after'],
                 back && onPage(i, prevFrom) && styles['is-leaving'],
                 !onPage(i, from) && !onPage(i, prevFrom) && styles['is-jump'],
@@ -379,7 +418,7 @@ export default function FileDrawer({ posts }) {
               {...(file.external && { target: '_blank', rel: 'noopener noreferrer' })}
             >
               <span className={styles['fh-no']}>{file.num}</span>
-              <span className={styles['fh-title']}>{plain(file.title)}</span>
+              <span className={styles['fh-title']} data-key={file.key} data-paper-title>{plain(file.title)}</span>
               {file.fresh && <span className={styles['fh-new']}>NEW</span>}
               <span className={styles['fh-date']}>{file.side}</span>
             </a>
@@ -406,37 +445,41 @@ export default function FileDrawer({ posts }) {
   return (
     <main className={styles.fh}>
       <header className={styles['fh-bar']}>
+        <p className={styles['fh-brand']}><b>HIRI.LOG</b> · 개발자</p>
         <div className={styles['fh-keys']}>{mode === 'folder' ? '/ 찾기 · Esc 닫기' : '←→ 칸 · ↑↓ 쪽 · / 찾기 · Esc 닫기'}</div>
         <div className={styles['fh-view']} role="group" aria-label="보기 방식">
           <button type="button" aria-pressed={mode === 'drawer'} onClick={() => switchMode('drawer')}>서류철</button>
           <button type="button" aria-pressed={mode === 'folder'} onClick={() => switchMode('folder', appsK)}>폴더</button>
         </div>
-        <input
-          ref={searchRef}
-          type="search"
-          className={styles['fh-search']}
-          placeholder="글 찾기"
-          aria-label="글 제목 검색"
-          value={query}
-          onChange={e => search(e.target.value)}
-          onKeyDown={e => {
-            if (e.nativeEvent.isComposing) return;
-            if (e.key === 'Escape') {
-              e.preventDefault();
-              if (query) search('');
-              else {
-                e.currentTarget.blur();
-                openPocket(-1);
+        <div className={styles['fh-find']}>
+          <input
+            ref={searchRef}
+            type="search"
+            className={styles['fh-search']}
+            placeholder="글 찾기"
+            aria-label="글 제목 검색"
+            value={query}
+            onChange={e => search(e.target.value)}
+            onKeyDown={e => {
+              if (e.nativeEvent.isComposing) return;
+              if (e.key === 'Escape') {
+                e.preventDefault();
+                if (query) search('');
+                else {
+                  e.currentTarget.blur();
+                  openPocket(-1);
+                }
+                return;
               }
-              return;
-            }
-            if (e.key !== 'Enter') return;
-            const best = bestMatch(query);
-            if (!best) return;
-            if (best.file.external) window.open(best.file.to, '_blank', 'noopener');
-            else location.href = best.file.to;
-          }}
-        />
+              if (e.key !== 'Enter') return;
+              const best = bestMatch(query);
+              if (!best) return;
+              if (best.file.external) window.open(best.file.to, '_blank', 'noopener');
+              else location.href = best.file.to;
+            }}
+          />
+          <p className={styles['fh-none']} role="status">{noHit && '맞는 글이 없어요'}</p>
+        </div>
       </header>
       <div ref={stageRef} className={styles.stage} data-mode={mode}>
         <div
@@ -493,9 +536,9 @@ export default function FileDrawer({ posts }) {
               <h1 className={styles['fh-logo']}>HIRI.LOG</h1>
               <p className={styles['fh-meta']} role="status">
                 {sel < 0 ? (
-                  <><b>프론트엔드 개발자</b><br />{files.length} files, {Math.min(...years)} — {Math.max(...years)}</>
+                  <><b>개발자</b><br />{files.length} files, {Math.min(...years)} — {Math.max(...years)}</>
                 ) : isDoc ? (
-                  <><b>{cats[sel].c}</b> / A4<br />프론트엔드 개발자</>
+                  <><b>{cats[sel].c}</b> / A4<br />개발자</>
                 ) : (
                   <><b>{cats[sel].c}</b> / {pad3(total)}{mode === 'drawer' && ` · ${page + 1}쪽`}<br />{periodOf(cats[sel].ps)}</>
                 )}

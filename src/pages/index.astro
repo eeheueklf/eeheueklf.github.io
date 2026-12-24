@@ -19,7 +19,7 @@ const posts = (await getPosts()).map(post => ({
   {/* 글로 가는 전환이 서류철을 다 그린 뒤 시작하게 (지원하는 브라우저만) */}
   <link slot="head" rel="expect" href="#home-end" blocking="render" />
   <script is:inline>
-    // 종이 전환: 글로 갈 때 누른 종이에, 돌아올 때 그 글의 종이에 view-transition-name 을 붙인다 (모양은 global.css, 글 쪽 이름은 Header.module.css).
+    // 종이 전환: 글로 갈 때 누른 종이에, 돌아올 때 그 글의 종이에 view-transition-name 을 붙인다 (모양은 src/styles/transitions.css, 글 쪽 이름은 Header.module.css).
     // 새로 불러온 홈은 칸이 아직 닫혀 있으니 종이 대신 그 칸에 꽂힌다. 첫 화면 전에 듣고 있어야 해서 모듈이 아닌 인라인으로 둔다.
     (() => {
       const shown = el => {

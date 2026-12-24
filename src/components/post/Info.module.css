@@ -24,11 +24,6 @@
   white-space: nowrap;
 }
 
-.metaValue {
-  font-family: 'Pretendard', sans-serif;
-  color: var(--text);
-}
-
 .tagList {
   display: flex;
   flex-wrap: wrap;

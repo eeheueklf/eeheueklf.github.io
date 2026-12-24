@@ -1,0 +1,185 @@
+/* 글 본문 (.markdown): 문단, 제목, 그림, 구분선, 표, 상자 */
+
+.markdown {
+  /* 한국어 문장이 단어 중간에서 끊기지 않게. 긴 URL 은 넘치지 않도록 줄바꿈 허용. */
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  color: var(--text);
+}
+
+.markdown p,
+.markdown li {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.markdown a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgb(var(--ink) / 0.32);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+.markdown a:hover {
+  color: inherit;
+  text-decoration-color: currentColor;
+}
+
+.markdown a code {
+  color: inherit;
+}
+
+.markdown em {
+  color: var(--muted);
+  font-size: 0.9em;
+}
+
+/* 이미지 */
+.markdown img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 2rem auto;
+  border-radius: 15px;
+}
+
+/* 작은 그림: ![icon](img/x.webp) 은 80px 로 가운데 */
+.markdown img[alt="icon"] {
+  width: 80px;
+  margin: 1.5rem auto;
+  border-radius: 0;
+}
+
+html[data-theme='dark'] .markdown img {
+  filter: brightness(0.92);
+}
+
+/* ── 섹션 구분선 (hr) ────────────────────────────────── */
+
+.markdown hr {
+  border: none;
+  border-top: 1px solid rgb(var(--ink) / 0.1);
+  position: relative;
+  margin: 3rem 0;
+  overflow: visible;
+}
+
+.markdown hr::before {
+  content: '◈';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--background-color, #fcfcfc);
+  padding: 0 0.8rem;
+  font-size: 0.68rem;
+  color: rgb(var(--ink) / 0.25);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* 제목 — 블로그 글·문서 본문 공통 (toss.tech 글 본문 값) */
+.markdown > h2,
+.markdown > h3,
+.markdown > h4 {
+  font-family: var(--ifm-font-family-base);
+}
+
+.markdown > h2 {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.55;
+  color: var(--strong);
+  margin: 40px 0 24px;
+  scroll-margin-top: 60px;
+}
+
+.markdown > h3 {
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--strong);
+  margin: 24px 0 24px;
+  scroll-margin-top: 60px;
+}
+
+.markdown > h4 {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--strong);
+  margin: 24px 0 24px;
+}
+
+/* 표 — toss.tech 글의 표 값: 모든 칸에 회색 1px 선, 머리줄도 같은 모양 */
+.markdown table {
+  display: table;
+  width: 100%;
+  margin: 24px 0 8px;
+  border-collapse: collapse;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.markdown tr,
+.markdown tr:nth-child(2n) {
+  border: 0;
+  background: none;
+}
+
+.markdown th,
+.markdown td {
+  padding: 7px 9px;
+  border: 1px solid rgb(var(--ink) / 0.18);
+  background: none;
+  text-align: left;
+  vertical-align: top;
+}
+
+.markdown th {
+  font-weight: 600;
+}
+
+/* ── 상자 (:::note 등) — src/lib/remark-admonitions.mjs 가 만드는 구조.
+   toss.tech 글의 상자 값: 종류와 상관없이 테두리 없는 회색 상자 (종류는 아이콘으로만 구분) ── */
+
+.markdown .admonition {
+  margin: 24px 0 8px;
+  padding: 20px 24px;
+  border: 1px solid rgb(var(--ink) / 0.1);
+  border-radius: 16px;
+  background: var(--sheet);
+  box-shadow: none;
+  color: var(--text);
+  font-family: 'Pretendard', sans-serif;
+  font-size: 15px;
+}
+
+.admonitionHeading {
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--strong);
+}
+
+@media (max-width: 768px) {
+  .markdown .admonition {
+    padding: 16px 18px;
+  }
+}
+
+.admonitionHeading:not(:last-child) {
+  margin-bottom: 0.3rem;
+}
+
+/* 코드 블록(.markdown pre.astro-code)의 아래 여백보다 우선하도록 .admonition 을 붙인다 */
+.admonition .admonitionContent > :last-child {
+  margin-bottom: 0;
+}
+
+/* 시리즈 목차로 쓰는 :::info 안의 목록 */
+
+.theme-admonition-info ul {
+  list-style: none;
+  padding-left: 10px;
+  margin: 0;
+}

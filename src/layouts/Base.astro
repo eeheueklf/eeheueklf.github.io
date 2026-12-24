@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import Lamp from '../components/Lamp.astro';
+import PageEffects from '../components/PageEffects.astro';
 import { OG_SIZE } from '../lib/og.mjs';
 
 interface Props {
@@ -93,48 +94,6 @@ const structured = article
   <body class={bodyClass}>
     <slot />
     {lamp && <Lamp />}
-    <div class="loadingBar" hidden></div>
-    <div class="progressBar"><div class="progressFill"></div></div>
-    <div class="linkPreview"></div>
-    <script>
-      // 모든 페이지 공통: 링크 누르면 위쪽 로딩 막대, 스크롤 진행 막대, 클릭 물결(홈 제외), 링크 주소 미리보기
-      const loading = document.querySelector<HTMLElement>('.loadingBar')!;
-      const fill = document.querySelector<HTMLElement>('.progressFill')!;
-      const preview = document.querySelector<HTMLElement>('.linkPreview')!;
-      const linkOf = (target: EventTarget | null) =>
-        target instanceof Element ? target.closest<HTMLAnchorElement>('a[href]') : null;
-
-      document.addEventListener('click', e => {
-        // 목차처럼 같은 쪽 안에서 움직이는 링크나, 아이콘을 던진 것처럼 취소된 클릭은 불러올 것이 없다
-        const link = linkOf(e.target);
-        if (link && !e.defaultPrevented && !link.getAttribute('href')!.startsWith('#')) {
-          loading.hidden = false;
-          loading.style.animation = 'none';
-          void loading.offsetWidth;
-          loading.style.animation = '';
-        }
-        if (location.pathname === '/') return;
-        const ripple = document.createElement('div');
-        ripple.className = 'ripple';
-        ripple.style.left = `${e.clientX}px`;
-        ripple.style.top = `${e.clientY}px`;
-        document.body.append(ripple);
-        setTimeout(() => ripple.remove(), 700);
-      });
-
-      const updateProgress = () => {
-        const total = document.documentElement.scrollHeight - window.innerHeight;
-        fill.style.width = `${total > 0 ? (window.scrollY / total) * 100 : 0}%`;
-      };
-      window.addEventListener('scroll', updateProgress, { passive: true });
-      updateProgress();
-
-      document.addEventListener('mouseover', e => {
-        const href = linkOf(e.target)?.getAttribute('href') ?? '';
-        preview.textContent = href;
-        preview.classList.toggle('linkPreviewVisible', href !== '');
-      });
-      document.addEventListener('mouseout', () => preview.classList.remove('linkPreviewVisible'));
-    </script>
+    <PageEffects />
   </body>
 </html>

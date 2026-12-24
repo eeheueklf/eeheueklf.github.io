@@ -1,0 +1,140 @@
+/* 글 밖에서도 쓰는 바탕: 페이지 틀, 태그 기본 모양, 스크롤바, 제목 글꼴 */
+
+a {
+  transition: none;
+}
+
+/* main */
+main {
+  background-color: var(--background-color);
+  flex: 1;
+  padding: 2rem;
+}
+
+@media (max-width: 768px) {
+  /* 좌우 여백은 안쪽 .container 가 준다 (겹치면 글 폭이 너무 좁다) */
+  main {
+    padding: 1rem 0;
+  }
+}
+
+strong {
+  font-weight: 600;
+}
+
+/* 토글 */
+details {
+  border-radius: 0 !important;
+}
+
+/* 페이지 래퍼 */
+.page-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--background-color);
+}
+
+/* 마크 */
+mark {
+  background-color: inherit;
+  padding: 0 3px;
+  box-shadow: inset 0 -0.55em 0 var(--mark-highlight-shadow);
+  color: inherit;
+}
+
+/* 코드 */
+code {
+  /* padding: 0rem 0rem; */
+  color: var(--code-text-color);
+  /* border: 1px solid #e1e4e8;   */
+  border: none;
+  background-color: rgb(var(--ink) / 0.07);
+  border-radius: 5px;
+  font-family: Consolas, ui-monospace, SFMono-Regular, Menlo, 'Pretendard', monospace;
+  font-size: 0.9em;
+  vertical-align: 0.01em;
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+pre code {
+  background-color: var(--background-color);
+  font-family: inherit;
+}
+
+/* 테이블 */
+table {
+  font-size: 12px;
+  text-align: left;
+}
+
+table td {
+  padding: 0.7em 0.8em;
+}
+
+/* 스크롤바, 드래그 */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--hiri-scroll-bar);
+  border-radius: 8px;
+}
+
+::selection {
+  background-color: #b6d8ec;
+}
+
+html[data-theme='dark'] ::selection {
+  background-color: #35566a;
+}
+
+/* ── 제목 글꼴과 글리치 (제목 호버) ── */
+
+.hanna-text {
+  display: inline-block;
+  font-family: 'A2z', sans-serif;
+}
+
+.hanna-text:hover {
+  animation: glitch 0.28s steps(3) 1;
+}
+
+@keyframes glitch {
+  0% {
+    transform: translateX(0);
+    text-shadow: none;
+  }
+
+  20% {
+    transform: translateX(-3px);
+    text-shadow: 2px 0 rgba(200, 0, 0, 0.25);
+  }
+
+  40% {
+    transform: translateX(3px);
+    text-shadow: -2px 0 rgba(0, 0, 200, 0.2);
+  }
+
+  60% {
+    transform: translateX(-1px);
+    text-shadow: none;
+  }
+
+  80% {
+    transform: translateX(1px);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hanna-text:hover {
+    animation: none;
+  }
+}

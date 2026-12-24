@@ -1,0 +1,95 @@
+/* ── 코드 블록 (Shiki) — 테두리는 code 에, 줄은 감싼다 ── */
+
+.markdown pre.astro-code {
+  position: relative;
+  margin: 2rem 0;
+  padding: 0;
+  border-radius: 0 0 10px 10px;
+  background: transparent !important;
+  white-space: pre-wrap;
+  overflow-x: hidden;
+}
+
+.markdown pre.astro-code > code {
+  display: block;
+  min-width: 100%;
+  padding: var(--ifm-pre-padding);
+  border: 1px solid rgb(var(--ink) / 0.24);
+  border-radius: var(--ifm-code-border-radius);
+  letter-spacing: 0;
+}
+
+.markdown pre.astro-code .line.highlighted {
+  display: inline-block;
+  width: calc(100% + 2 * var(--ifm-pre-padding));
+  margin: 0 calc(-1 * var(--ifm-pre-padding));
+  padding: 0 var(--ifm-pre-padding);
+  background-color: var(--docusaurus-highlighted-code-line-bg);
+}
+
+.copyButton {
+  position: absolute;
+  top: calc(var(--ifm-pre-padding) / 2);
+  right: calc(var(--ifm-pre-padding) / 2);
+  display: flex;
+  align-items: center;
+  padding: 0.4rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: var(--ifm-global-radius);
+  background: var(--background-color);
+  color: var(--text);
+  line-height: 0;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity var(--ifm-transition-fast) ease-in-out;
+}
+
+pre.astro-code:hover .copyButton {
+  opacity: 0.4;
+}
+
+.copyButton:hover,
+.copyButton:focus-visible,
+.copyButton.copied {
+  opacity: 1 !important;
+}
+
+/* 터치 화면에는 가리키기가 없어 늘 보이게 하고, 첫 줄을 가리지 않게 위를 비운다 */
+@media (hover: none) {
+  .copyButton {
+    opacity: 0.6;
+  }
+
+  .markdown pre.astro-code > code {
+    padding-top: 3rem;
+  }
+}
+
+.copyButton svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  fill: currentColor;
+}
+
+.copyButton .copiedIcon,
+.copyButton.copied .copyIcon {
+  display: none;
+}
+
+.copyButton.copied .copiedIcon {
+  display: block;
+  color: #00d600;
+}
+
+/* 코드 색은 Shiki 가 글자마다 style 로 적어 둔다 */
+html[data-theme='dark'] .astro-code span {
+  color: #e6e6e6 !important;
+}
+
+html[data-theme='dark'] .astro-code span[style*='italic'] {
+  color: #adadad !important;
+}
+
+html[data-theme='dark'] pre code {
+  background-color: #202020;
+}

@@ -3,7 +3,7 @@
 .siteRoot {
   flex: 1;
   padding-top: 32px;
-  background: #e8e8e6; /* 종이가 놓인 책상 색. index.module.css 의 .desk 와 같은 값 */
+  background: #e8e8e6; /* 종이가 놓인 책상 색. Resume.module.css 의 .desk 와 같은 값 */
   color-scheme: light;
 }
 

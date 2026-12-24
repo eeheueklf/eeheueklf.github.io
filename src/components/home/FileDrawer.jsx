@@ -3,7 +3,8 @@ import clsx from 'clsx';
 import { CATEGORIES } from '@/src/data/categories';
 import { AI_AUTOMATION, PROJECTS } from '../about/content';
 import { ResumePreview } from '../about/Resume';
-import AppsFolder from './AppsFolder';
+import AppsFolder, { DECOR } from './AppsFolder';
+import StickerBoard from './StickerBoard';
 import { FOLDER_BOTTOM, FOLDER_TOP } from './folder-layout';
 import { attachPull } from './pull';
 import styles from './FileDrawer.module.css';
@@ -80,6 +81,7 @@ const APPS = [...PROJECTS, ...AI_AUTOMATION].flatMap(project => {
   return [{ project, demo, kind: parts[0], period: parts[parts.length - 1] }];
 }).sort((a, b) => b.period.localeCompare(a.period)).map(({ project, demo, kind, period }, i, apps) => ({
   key: project.id,
+  name: project.name,
   num: `APP.${String(apps.length - i).padStart(2, '0')}`,
   title: `${project.name} — ${kind}`,
   side: period.replace(/\s*\(.*\)$/, ''),
@@ -88,6 +90,8 @@ const APPS = [...PROJECTS, ...AI_AUTOMATION].flatMap(project => {
   to: demo.href,
   external: !demo.href.startsWith(import.meta.env.SITE),
 }));
+
+const STICKERS = [...APPS, ...DECOR];
 
 // 필름 서류철: 칸마다 반투명 필름 너머로 최근 글이 비치고, 탭을 누르면 그 칸이 펼쳐져 글 종이가 겹쳐 보인다.
 // posts: 최신순 [{ title, permalink, date, category, preview }] — index.astro 가 글 모음에서 만들어 넘긴다. 홈의 유일한 섬(client:load).
@@ -570,6 +574,7 @@ export default function FileDrawer({ posts }) {
               </a>
             )}
           </div>
+          <StickerBoard icons={STICKERS} />
         </div>
         <div
           className={styles.folderLayer}

@@ -5,6 +5,7 @@ import { AI_AUTOMATION, PROJECTS } from '../about/content';
 import { ResumePreview } from '../about/Resume';
 import AppsFolder from './AppsFolder';
 import { FOLDER_BOTTOM, FOLDER_TOP } from './folder-layout';
+import { attachPull } from './pull';
 import styles from './FileDrawer.module.css';
 
 const pad = n => String(n).padStart(2, '0');
@@ -83,12 +84,13 @@ const APPS = [...PROJECTS, ...AI_AUTOMATION].flatMap(project => {
   title: `${project.name} — ${kind}`,
   side: period.replace(/\s*\(.*\)$/, ''),
   icon: project.icon,
+  preview: project.desc,
   to: demo.href,
   external: !demo.href.startsWith(import.meta.env.SITE),
 }));
 
 // 필름 서류철: 칸마다 반투명 필름 너머로 최근 글이 비치고, 탭을 누르면 그 칸이 펼쳐져 글 종이가 겹쳐 보인다.
-// posts: 최신순 [{ title, permalink, date, category }] — index.astro 가 글 모음에서 만들어 넘긴다. 홈의 유일한 섬(client:load).
+// posts: 최신순 [{ title, permalink, date, category, preview }] — index.astro 가 글 모음에서 만들어 넘긴다. 홈의 유일한 섬(client:load).
 export default function FileDrawer({ posts }) {
   // 빌드 때와 보는 때의 날짜가 달라 NEW 는 붙은 뒤에만 정한다 (서버 HTML 과 첫 화면을 같게)
   const [now, setNow] = useState(null);
@@ -99,6 +101,7 @@ export default function FileDrawer({ posts }) {
     title: post.title,
     side: formatDate(post.date),
     category: post.category,
+    preview: post.preview,
     to: post.permalink,
     fresh: now !== null && now - new Date(post.date).getTime() < NEW_DAYS * 864e5,
   }));
@@ -169,6 +172,8 @@ export default function FileDrawer({ posts }) {
     window.addEventListener('resize', place);
     return () => window.removeEventListener('resize', place);
   }, [mode]);
+
+  useEffect(() => attachPull(drawerRef.current), []);
 
   // 좁은 화면에서 제목이 두 줄이 된 종이를 잰다. 종이는 top 으로 쌓으므로 그만큼 아래 종이를 밀어야 한다
   useLayoutEffect(() => {
@@ -420,6 +425,12 @@ export default function FileDrawer({ posts }) {
               <span className={styles['fh-title']} data-key={file.key} data-paper-title>{plain(file.title)}</span>
               {file.fresh && <span className={styles['fh-new']}>NEW</span>}
               <span className={styles['fh-date']}>{file.side}</span>
+              {file.preview && (
+                <span className={styles['fh-preview']} data-preview aria-hidden="true">
+                  <span>{file.preview}</span>
+                  <i />
+                </span>
+              )}
             </a>
           );
         })}
@@ -445,7 +456,7 @@ export default function FileDrawer({ posts }) {
     <main className={styles.fh}>
       <header className={styles['fh-bar']}>
         <p className={styles['fh-brand']}><b>HIRI.LOG</b> · 개발자</p>
-        <div className={styles['fh-keys']}>{mode === 'folder' ? '/ 찾기 · Esc 닫기' : '←→ 칸 · ↑↓ 쪽 · / 찾기 · Esc 닫기'}</div>
+        <div className={styles['fh-keys']}>{mode === 'folder' ? '/ 찾기 · Esc 닫기' : '종이 끌어 올려 미리보기 · ←→ 칸 · ↑↓ 쪽 · / 찾기 · Esc 닫기'}</div>
         <div className={styles['fh-view']} role="group" aria-label="보기 방식">
           <button type="button" aria-pressed={mode === 'drawer'} onClick={() => switchMode('drawer')}>서류철</button>
           <button type="button" aria-pressed={mode === 'folder'} onClick={() => switchMode('folder', appsK)}>폴더</button>
@@ -515,7 +526,7 @@ export default function FileDrawer({ posts }) {
                   >
                     <span><b>{cat.c}<em>{cat.doc ? 'A4' : pad(query ? hitCount(cat) : cat.ps.length)}</em></b></span>
                   </button>
-                  <div ref={el => { openRefs.current[k] = el; }} className={styles['fh-open']} id={`fh-p${k}`}>
+                  <div ref={el => { openRefs.current[k] = el; }} className={styles['fh-open']} data-pull-pocket id={`fh-p${k}`}>
                     <div className={styles['fh-clip']}>
                       <div className={styles['fh-papers']} onPointerMove={tilt}>
                         {papersOf(cat, k)}

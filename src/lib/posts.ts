@@ -27,6 +27,21 @@ export function excerpt(post: Post) {
   return first.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 }
 
+const ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', '#x26': '&', '#x3C': '<', '#x27': "'", '#39': "'" };
+const PREVIEW_LENGTH = 220;
+
+// 홈에서 종이를 당기면 보이는 본문 첫머리. 시리즈 안내 같은 상자는 건너뛰고 문단만 이어 붙인다
+export function preview(post: Post) {
+  const html = (post.rendered?.html ?? '').replace(/<div class="theme-admonition[\s\S]*?<\/div>\s*<\/div>/g, '');
+  const text = [...html.matchAll(/<p>([\s\S]*?)<\/p>/g)]
+    .map(match => match[1].replace(/<[^>]+>/g, ''))
+    .join(' ')
+    .replace(/&([#\w]+);/g, (whole, name) => ENTITIES[name] ?? whole)
+    .replace(/\s+/g, ' ')
+    .trim();
+  return text.length > PREVIEW_LENGTH ? `${text.slice(0, PREVIEW_LENGTH).trimEnd()}…` : text;
+}
+
 // 한국어 1분에 500자쯤 읽는다고 보고, 태그·공백을 뺀 본문 글자 수로 잰다
 export function readingMinutes(post: Post) {
   const text = (post.rendered?.html ?? '').replace(/<[^>]+>/g, '').replace(/\s+/g, '');

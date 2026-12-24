@@ -4,9 +4,9 @@
 
 .ticket {
   padding: 1.4rem 1.8rem 1.6rem;
-  border: 1px solid rgba(0, 0, 0, 0.1);
+  border: 1px solid rgb(var(--ink) / 0.1);
   border-radius: 14px;
-  background: #f7f7f7;
+  background: var(--sheet);
   margin-bottom: 2rem;
   view-transition-name: paper;
 }
@@ -25,13 +25,13 @@
   height: 23px;
   margin-bottom: -1px;
   padding: 0 10px;
-  border: 1px solid rgba(0, 0, 0, 0.1);
+  border: 1px solid rgb(var(--ink) / 0.1);
   border-bottom: 0;
   border-radius: 7px 7px 0 0;
-  background: #f7f7f7;
+  background: var(--sheet);
   font-family: 'Pretendard', sans-serif;
   font-size: 11px;
-  color: #3a3a3a;
+  color: var(--text);
 }
 
 .tab::before {
@@ -39,7 +39,7 @@
   width: 6px;
   height: 6px;
   margin-right: -4px;
-  border: 1px solid rgba(0, 0, 0, 0.25);
+  border: 1px solid rgb(var(--ink) / 0.25);
   border-radius: 50%;
   background: #8cff3c;
 }
@@ -48,7 +48,7 @@
   font-family: 'JetBrains Mono', monospace;
   font-feature-settings: 'tnum';
   font-size: 11px;
-  color: rgba(0, 0, 0, 0.58);
+  color: rgb(var(--ink) / 0.58);
 }
 
 .ticketTop {
@@ -62,14 +62,14 @@
   font-family: 'Pretendard', sans-serif;
   font-size: 0.75rem;
   letter-spacing: 0.06em;
-  color: rgba(0, 0, 0, 0.58);
+  color: rgb(var(--ink) / 0.58);
 }
 
 .ticketDate {
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.75rem;
   letter-spacing: 0.1em;
-  color: rgba(0, 0, 0, 0.58);
+  color: rgb(var(--ink) / 0.58);
 }
 
 .header :global(h1) {

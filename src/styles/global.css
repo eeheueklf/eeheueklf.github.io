@@ -43,6 +43,11 @@
 
 :root {
   --background-color: #fcfcfc;
+  --ink: 0 0 0;          /* 선·옅은 글자: rgb(var(--ink) / 투명도) */
+  --text: #2f353e;       /* 본문 */
+  --strong: #191f28;     /* 제목 */
+  --sheet: #f7f7f7;      /* 제목 칸·상자·카드 같은 종이 */
+  --sheet-lit: #fff;     /* 가리킨 종이 */
 
   --ifm-color-primary: #000000;
   --ifm-color-primary-dark: #A2704C;
@@ -129,6 +134,42 @@
   --ifm-h1-font-size: 32px;
 }
 
+/* 불을 끈 화면 (전등 줄: src/components/Lamp.astro) */
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --background-color: #1c1c1b;
+  --ifm-background-color: #1c1c1b;
+  --ink: 255 255 255;
+  --text: #d2d2cc;
+  --strong: #f1f1ec;
+  --sheet: #272726;
+  --sheet-lit: #30302e;
+  --ifm-color-primary: #fff;
+  --ifm-font-color-base: #d2d2cc;
+  --ifm-link-color: #7cbcff;
+  --docusaurus-highlighted-code-line-bg: rgba(255, 255, 255, 0.1);
+  --code-text-color: #ff9d8f;
+  --mark-highlight-shadow: #8cff3c4d;
+  --hiri-scroll-bar: #55554f;
+}
+
+html[data-theme='dark'] ::selection {
+  background-color: #35566a;
+}
+
+/* 코드 색은 Shiki 가 글자마다 style 로 적어 둔다 */
+html[data-theme='dark'] .astro-code span {
+  color: #d2d2cc !important;
+}
+
+html[data-theme='dark'] .astro-code span[style*='italic'] {
+  color: #93938c !important;
+}
+
+html[data-theme='dark'] .markdown img {
+  filter: brightness(0.88);
+}
+
 a {
   transition: none;
 }
@@ -137,7 +178,7 @@ a {
   /* 한국어 문장이 단어 중간에서 끊기지 않게. 긴 URL 은 넘치지 않도록 줄바꿈 허용. */
   word-break: keep-all;
   overflow-wrap: break-word;
-  color: #2b2f36;
+  color: var(--text);
 }
 
 .markdown p,
@@ -149,7 +190,7 @@ a {
 .markdown a {
   color: inherit;
   text-decoration: underline;
-  text-decoration-color: #b0b8c1;
+  text-decoration-color: rgb(var(--ink) / 0.32);
   text-underline-offset: 3px;
   text-decoration-thickness: 1px;
 }
@@ -200,7 +241,7 @@ strong {
 .alert {
   border: 1px solid var(--ifm-tabs-color-active-border);
   padding: var(--ifm-alert-padding-vertical) 1rem;
-  color: #4a5157;
+  color: var(--text);
 }
 
 .alert {
@@ -267,7 +308,7 @@ code {
   color: var(--code-text-color);
   /* border: 1px solid #e1e4e8;   */
   border: none;
-  background-color: rgba(0, 0, 0, 0.07);
+  background-color: rgb(var(--ink) / 0.07);
   border-radius: 5px;
   font-family: Consolas, ui-monospace, SFMono-Regular, Menlo, 'Pretendard', monospace;
   font-size: 0.9em;
@@ -287,7 +328,7 @@ pre code {
 }
 
 .token {
-  color: #3e3e3e !important;
+  color: var(--text) !important;
 }
 
 .token.comment {
@@ -296,7 +337,7 @@ pre code {
 }
 
 .markdown em {
-  color: #6b6b6b;
+  color: rgb(var(--ink) / 0.6);
   font-size: 0.9em;
 }
 
@@ -388,7 +429,7 @@ table td {
 
 .markdown hr {
   border: none;
-  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  border-top: 1px solid rgb(var(--ink) / 0.1);
   position: relative;
   margin: 3rem 0;
   overflow: visible;
@@ -403,7 +444,7 @@ table td {
   background: var(--background-color, #fcfcfc);
   padding: 0 0.8rem;
   font-size: 0.68rem;
-  color: rgba(0, 0, 0, 0.25);
+  color: rgb(var(--ink) / 0.25);
   font-family: 'JetBrains Mono', monospace;
 }
 
@@ -429,7 +470,7 @@ table td {
   font-size: 26px;
   font-weight: 700;
   line-height: 1.55;
-  color: #191f28;
+  color: var(--strong);
   margin: 40px 0 24px;
   scroll-margin-top: 60px;
 }
@@ -438,7 +479,7 @@ table td {
   font-size: 21px;
   font-weight: 700;
   line-height: 1.6;
-  color: #191f28;
+  color: var(--strong);
   margin: 24px 0 24px;
   scroll-margin-top: 60px;
 }
@@ -447,7 +488,7 @@ table td {
   font-size: 17px;
   font-weight: 700;
   line-height: 1.6;
-  color: #191f28;
+  color: var(--strong);
   margin: 24px 0 24px;
 }
 
@@ -458,7 +499,7 @@ table td {
   margin: 24px 0 8px;
   border-collapse: collapse;
   font-size: 15px;
-  color: #333d4b;
+  color: var(--text);
 }
 
 .markdown tr,
@@ -470,7 +511,7 @@ table td {
 .markdown th,
 .markdown td {
   padding: 7px 9px;
-  border: 1px solid #d1d6db;
+  border: 1px solid rgb(var(--ink) / 0.18);
   background: none;
   text-align: left;
   vertical-align: top;
@@ -485,11 +526,11 @@ table td {
 .markdown .admonition {
   margin: 24px 0 8px;
   padding: 20px 24px;
-  border: 1px solid rgba(0, 0, 0, 0.1);
+  border: 1px solid rgb(var(--ink) / 0.1);
   border-radius: 16px;
-  background: #f7f7f7;
+  background: var(--sheet);
   box-shadow: none;
-  color: #333d4b;
+  color: var(--text);
   font-family: 'Pretendard', sans-serif;
   font-size: 15px;
 }
@@ -497,7 +538,7 @@ table td {
 .admonitionHeading {
   font-weight: 700;
   line-height: 1.6;
-  color: #191f28;
+  color: var(--strong);
 }
 
 @media (max-width: 768px) {
@@ -531,7 +572,7 @@ table td {
   display: block;
   min-width: 100%;
   padding: var(--ifm-pre-padding);
-  border: 1px solid rgb(194, 194, 194);
+  border: 1px solid rgb(var(--ink) / 0.24);
   border-radius: var(--ifm-code-border-radius);
   letter-spacing: 0;
 }
@@ -554,7 +595,7 @@ table td {
   border: 1px solid var(--ifm-color-emphasis-300);
   border-radius: var(--ifm-global-radius);
   background: var(--background-color);
-  color: #3e3e3e;
+  color: var(--text);
   line-height: 0;
   cursor: pointer;
   opacity: 0;
@@ -612,7 +653,7 @@ pre.astro-code:hover .copyButton {
 ::view-transition-group(paper) {
   overflow: clip;
   border-radius: 14px;
-  background: #f7f7f7;
+  background: var(--sheet);
   box-shadow: 0 18px 40px -18px rgba(30, 28, 24, 0.35);
 }
 
@@ -630,6 +671,26 @@ pre.astro-code:hover .copyButton {
   animation-duration: 0.45s;
 }
 
+/* ── 불 켜고 끄기: 화면 전체를 한 장으로 찍고 Lamp.astro 가 동그랗게 자른다 ── */
+
+html[data-lights] * {
+  view-transition-name: none !important;
+}
+
+html[data-lights]::view-transition-old(root),
+html[data-lights]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html[data-lights='off']::view-transition-old(root) {
+  z-index: 1;
+}
+
+html[data-lights='off']::view-transition-new(root) {
+  z-index: 0;
+}
+
 /* ── 모든 페이지 공통 효과 — src/layouts/Base.astro 의 스크립트 ── */
 
 /* ── 스크롤 진행바 ───────────────────────────────────── */
@@ -640,14 +701,14 @@ pre.astro-code:hover .copyButton {
   left: 0;
   right: 0;
   height: 2px;
-  background: rgba(0, 0, 0, 0.1);
+  background: rgb(var(--ink) / 0.1);
   z-index: 9997;
   pointer-events: none;
 }
 
 .progressFill {
   height: 100%;
-  background: rgba(0, 0, 0, 0.45);
+  background: rgb(var(--ink) / 0.45);
   transition: width 0.08s linear;
 }
 
@@ -659,7 +720,7 @@ pre.astro-code:hover .copyButton {
   left: 0;
   height: 2px;
   width: 0;
-  background: rgba(0, 0, 0, 0.55);
+  background: rgb(var(--ink) / 0.55);
   z-index: 9999;
   pointer-events: none;
   animation: loadAnim 0.55s ease-out forwards;
@@ -680,7 +741,7 @@ pre.astro-code:hover .copyButton {
   width: 0;
   height: 0;
   border-radius: 50%;
-  border: 1px solid rgba(0, 0, 0, 0.2);
+  border: 1px solid rgb(var(--ink) / 0.2);
   pointer-events: none;
   z-index: 9999;
   animation: rippleOut 0.7s ease-out forwards;
@@ -711,7 +772,7 @@ pre.astro-code:hover .copyButton {
   font-family: 'JetBrains Mono', monospace;
   font-size: 10px;
   letter-spacing: 0.10em;
-  color: rgba(0, 0, 0, 0.4);
+  color: rgb(var(--ink) / 0.4);
   pointer-events: none;
   user-select: none;
   z-index: 9996;

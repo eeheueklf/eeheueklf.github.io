@@ -1,0 +1,231 @@
+---
+// 오른쪽 위에 늘어진 전등 줄. 당기면 불이 꺼지고(어두운 화면) 다시 당기면 켜진다.
+// 색은 global.css 와 각 모듈의 [data-theme='dark'], 첫 화면 전에 테마를 붙이는 일은 Base.astro 의 head 가 한다
+---
+
+<div class="ceiling">
+  <div class="lamp" data-lamp>
+    <i class="rope" data-rope></i>
+    <button type="button" class="knob" data-knob aria-label="불 끄기" aria-pressed="false" title="당기면 불이 꺼져요"><i></i></button>
+  </div>
+</div>
+
+<style>
+  /* 줄이 흔들려 화면 밖으로 나가도 가로 스크롤이 생기지 않게 자른다 */
+  .ceiling {
+    --len: 74px;
+    position: absolute;
+    z-index: 6;
+    inset: 0 0 auto;
+    height: 260px;
+    overflow: clip;
+    pointer-events: none;
+  }
+
+  /* 휴대폰의 글에서는 제목 칸을 가리지 않게 짧게 */
+  @media (max-width: 768px) {
+    :global(.page-wrapper) ~ .ceiling {
+      --len: 46px;
+    }
+  }
+
+  .lamp {
+    position: absolute;
+    top: 0;
+    right: clamp(24px, 3vw, 44px);
+    width: 0;
+    height: 0;
+  }
+
+  .rope {
+    position: absolute;
+    top: 0;
+    left: -1px;
+    width: 2px;
+    height: var(--len);
+    background: repeating-linear-gradient(#77756f 0 3px, #a5a39c 3px 5px);
+    transform-origin: 50% 0;
+  }
+
+  /* 눈에 보이는 손잡이는 12px, 누르는 자리는 44px */
+  .knob {
+    position: absolute;
+    top: var(--len);
+    left: -22px;
+    width: 44px;
+    height: 44px;
+    margin-top: -10px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: grab;
+    pointer-events: auto;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .knob:active {
+    cursor: grabbing;
+  }
+
+  .knob:focus-visible {
+    border-radius: 12px;
+    outline: 2px solid currentColor;
+  }
+
+  .knob i {
+    position: absolute;
+    top: 9px;
+    left: 15px;
+    width: 14px;
+    height: 24px;
+    border: 1px solid rgba(0, 0, 0, 0.55);
+    border-radius: 5px 5px 8px 8px;
+    background: linear-gradient(90deg, #c4ff7d, #a3f244 45%, #7cc42a);
+    box-shadow: 0 3px 5px rgba(0, 0, 0, 0.22);
+  }
+
+  :global(html[data-theme='dark']) .knob i {
+    background: linear-gradient(90deg, #6f716b, #575953 45%, #3f413c);
+  }
+
+  :global(html[data-theme='dark']) .rope {
+    background: repeating-linear-gradient(#55544f 0 3px, #74726c 3px 5px);
+  }
+
+  @media print {
+    .lamp {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const PULL_AT = 22; // 이만큼 당겼다 놓으면 딸깍
+  const MAX_PULL = 64;
+  const SWITCH_MS = 620;
+
+  const root = document.documentElement;
+  const lamp = document.querySelector<HTMLElement>('[data-lamp]')!;
+  const rope = lamp.querySelector<HTMLElement>('[data-rope]')!;
+  const knob = lamp.querySelector<HTMLButtonElement>('[data-knob]')!;
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const len = rope.offsetHeight;
+
+  // 손잡이의 위치(줄이 늘어진 자리에서 얼마나 벗어났나)와 속도
+  let x = 0, y = 0, vx = 0, vy = 0, frame = 0, last = 0;
+  let grip: { id: number; x: number; y: number; moved: boolean } | null = null;
+
+  const isDark = () => root.dataset.theme === 'dark';
+
+  function draw() {
+    const dist = Math.hypot(x, len + y);
+    rope.style.transform = `rotate(${Math.atan2(-x, len + y)}rad) scaleY(${dist / len})`;
+    knob.style.transform = `translate(${x}px, ${y}px) rotate(${Math.atan2(-x, len + y)}rad)`;
+  }
+
+  function step(now: number) {
+    const dt = Math.min(0.032, (now - last) / 1000);
+    last = now;
+    vx += (-90 * x - 2.6 * vx) * dt;
+    vy += (-420 * y - 15 * vy) * dt;
+    x += vx * dt;
+    y += vy * dt;
+    if (Math.abs(x) + Math.abs(y) < 0.1 && Math.abs(vx) + Math.abs(vy) < 2) x = y = vx = vy = 0;
+    draw();
+    frame = x || y || vx || vy ? requestAnimationFrame(step) : 0;
+  }
+
+  function swing() {
+    if (calm.matches) x = y = vx = vy = 0;
+    draw();
+    if (frame || calm.matches) return;
+    last = performance.now();
+    frame = requestAnimationFrame(step);
+  }
+
+  function show(dark: boolean) {
+    root.dataset.theme = dark ? 'dark' : 'light';
+    knob.setAttribute('aria-pressed', String(dark));
+    knob.title = dark ? '당기면 불이 켜져요' : '당기면 불이 꺼져요';
+    document.dispatchEvent(new CustomEvent('lights'));
+  }
+
+  // 불빛이 손잡이에서 퍼지거나(켜기) 손잡이로 모여든다(끄기)
+  function toggle() {
+    const dark = !isDark();
+    try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch {}
+    navigator.vibrate?.(8);
+    if (calm.matches || !document.startViewTransition) { show(dark); return; }
+    const { left, top } = lamp.getBoundingClientRect();
+    const cy = top + len;
+    const r = Math.hypot(Math.max(left, innerWidth - left), Math.max(cy, innerHeight - cy));
+    root.dataset.lights = dark ? 'off' : 'on';
+    const transition = document.startViewTransition(() => show(dark));
+    transition.ready.then(() => {
+      const circles = [`circle(0 at ${left}px ${cy}px)`, `circle(${r}px at ${left}px ${cy}px)`];
+      root.animate(
+        { clipPath: dark ? circles.reverse() : circles },
+        { duration: SWITCH_MS, easing: 'cubic-bezier(.5,0,.2,1)', fill: 'both', pseudoElement: `::view-transition-${dark ? 'old' : 'new'}(root)` },
+      );
+    }, () => {});
+    const done = () => { delete root.dataset.lights; };
+    transition.finished.then(done, done);
+  }
+
+  knob.addEventListener('pointerdown', e => {
+    if (e.button !== 0 || !e.isPrimary) return;
+    cancelAnimationFrame(frame);
+    frame = 0;
+    vx = vy = 0;
+    grip = { id: e.pointerId, x: e.clientX - x, y: e.clientY - y, moved: false };
+    knob.setPointerCapture(e.pointerId);
+  });
+  knob.addEventListener('pointermove', e => {
+    if (grip?.id !== e.pointerId) return;
+    const dx = e.clientX - grip.x;
+    const dy = e.clientY - grip.y;
+    if (!grip.moved && Math.hypot(dx - x, dy - y) < 4) return;
+    grip.moved = true;
+    // 줄은 옆으로 끌어도 따라오지만 아래로는 갈수록 뻑뻑하다
+    x = Math.max(-70, Math.min(70, dx * 0.7));
+    y = dy > 0 ? MAX_PULL * (1 - Math.exp(-dy / MAX_PULL)) : Math.max(-len / 2, dy * 0.4);
+    draw();
+  });
+  let dragged = false;
+  const release = (e: PointerEvent) => {
+    if (grip?.id !== e.pointerId) return;
+    dragged = grip.moved;
+    grip = null;
+    if (dragged && e.type === 'pointerup' && y >= PULL_AT) toggle();
+    swing();
+  };
+  knob.addEventListener('pointerdown', () => { dragged = false; });
+  knob.addEventListener('pointerup', release);
+  knob.addEventListener('pointercancel', release);
+  // 그냥 누르거나 키보드로 눌러도 줄이 한 번 당겨진다
+  knob.addEventListener('click', e => {
+    if (dragged && e.detail !== 0) { dragged = false; return; }
+    vy = 620;
+    vx += 40;
+    toggle();
+    swing();
+  });
+
+  const sync = () => {
+    let dark = false;
+    try { dark = localStorage.getItem('theme') === 'dark'; } catch {}
+    if (dark !== isDark()) show(dark);
+  };
+  // 뒤로 가기 캐시로 돌아왔거나 다른 탭에서 바꿨을 때
+  window.addEventListener('pageshow', e => { if (e.persisted) sync(); });
+  window.addEventListener('storage', e => { if (e.key === 'theme') sync(); });
+  show(isDark());
+
+  // 들어오면 줄이 살짝 흔들려 만질 수 있다는 걸 알린다
+  vx = 110;
+  swing();
+</script>

@@ -8,6 +8,7 @@
   border-radius: 14px;
   background: #f7f7f7;
   margin-bottom: 2rem;
+  view-transition-name: paper;
 }
 
 .tabbed {
@@ -72,6 +73,7 @@
 }
 
 .header :global(h1) {
+  view-transition-name: paper-title;
   margin-bottom: 0;
   word-break: keep-all;
   overflow-wrap: anywhere;

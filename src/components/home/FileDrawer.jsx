@@ -60,7 +60,7 @@ const POCKET_FACE = (
   <>
     <div className={clsx(styles['fh-side'], styles['is-l'])} aria-hidden="true"><i /><i /><i /></div>
     <div className={clsx(styles['fh-side'], styles['is-r'])} aria-hidden="true"><i /><i /><i /></div>
-    <div className={styles['fh-peek']} aria-hidden="true">
+    <div className={styles['fh-peek']} data-paper-slot aria-hidden="true">
       <span />
     </div>
     <div className={styles['fh-film']} aria-hidden="true" />
@@ -405,6 +405,7 @@ export default function FileDrawer({ posts }) {
             <a
               key={file.key}
               href={file.to}
+              data-paper
               className={clsx(
                 styles['fh-sheet'], styles['fh-px'], isHit(file) && styles['is-hit'], tall.has(file.key) && styles['is-tall'],
                 i < from && styles['is-folded'], i >= to && styles['is-after'],
@@ -417,7 +418,7 @@ export default function FileDrawer({ posts }) {
               {...(file.external && { target: '_blank', rel: 'noopener noreferrer' })}
             >
               <span className={styles['fh-no']}>{file.num}</span>
-              <span className={styles['fh-title']} data-key={file.key}>{plain(file.title)}</span>
+              <span className={styles['fh-title']} data-key={file.key} data-paper-title>{plain(file.title)}</span>
               {file.fresh && <span className={styles['fh-new']}>NEW</span>}
               <span className={styles['fh-date']}>{file.side}</span>
             </a>

@@ -33,7 +33,7 @@ const number = fileNumber(index, total);
 <Base title={title} description={excerpt(post)}>
   <div class="page-wrapper">
     <nav class={frame.top} aria-label="사이트 메뉴">
-      <a href={category ? `/#${encodeURIComponent(category)}` : '/'}>← files</a>
+      <a data-files href={category ? `/#${encodeURIComponent(category)}` : '/'}>← files</a>
     </nav>
     <main>
       <article class:list={["container", frame.article]}>
@@ -109,6 +109,18 @@ const number = fileNumber(index, total);
       <span class={frame.footerText}>© 2026 히리로그</span>
     </footer>
   </div>
+  <script>
+    // 홈에서 바로 들어온 글이면 '← files' 는 뒤로 가기다. 보던 칸·쪽이 그대로 살아 있어 종이가 제자리에 꽂힌다
+    const files = document.querySelector<HTMLAnchorElement>('[data-files]')!;
+    files.addEventListener('click', e => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const from = window.navigation?.activation?.from?.url;
+      if (!from || new URL(from).origin !== location.origin || new URL(from).pathname !== '/') return;
+      if (location.hash) return; // 목차를 눌렀으면 바로 앞 기록이 홈이 아니다
+      e.preventDefault();
+      history.back();
+    });
+  </script>
   <script>
     // 코드 블록 오른쪽 위 복사 버튼 (Docusaurus 때와 같은 자리·모양)
     const COPY = '<svg viewBox="0 0 24 24" class="copyIcon"><path d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"/></svg>';

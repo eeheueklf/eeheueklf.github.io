@@ -49,6 +49,9 @@ const canonical = new URL(Astro.url.pathname.replace(/(\/index)?\.html$/, '') ||
         </script>
       </>
     )}
+    {/* 쪽 사이 전환을 켠다. 외부 CSS 가 늦으면 전환이 취소돼서 head 에 바로 둔다 */}
+    <style is:inline>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+    <slot name="head" />
   </head>
   <body class={bodyClass}>
     <slot />

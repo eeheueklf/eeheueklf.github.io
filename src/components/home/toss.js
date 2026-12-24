@@ -32,7 +32,7 @@ export function createToss(files, draggingClass) {
   let wall = 0;
   let scale = 1;
 
-  // 화면 폭에 따라 달라지는 값 (--s, --gap 은 FileDrawer 의 place() 가 쓴다)
+  // 화면 폭에 따라 달라지는 값 (--s, --gap 은 stage-layout.js 가 쓴다)
   function layout() {
     scale = parseFloat(folder.style.getPropertyValue('--s')) || 1;
     const gap = parseFloat(folder.style.getPropertyValue('--gap')) || 86;

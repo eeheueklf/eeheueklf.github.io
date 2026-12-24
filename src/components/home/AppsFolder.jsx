@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import clsx from 'clsx';
+import { pad } from '@/src/lib/format';
 import { fanY } from './folder-layout';
 import { createToss } from './toss';
-import styles from './FileDrawer.module.css';
+import styles from './AppsFolder.module.css';
 
 // 링크 없는 장식 아이콘: 폴더 보기에서만 부채꼴 맨 앞에 끼운다 (서류철·개수에는 없음)
 export const DECOR = [
@@ -17,7 +18,7 @@ const rank = file => {
   return i < 0 ? ORDER.length : i;
 };
 
-// 펼친 간격 --gap 은 좁은 화면에서 양 끝이 잘리지 않게 FileDrawer 의 place() 가 줄인다.
+// 펼친 간격 --gap 은 좁은 화면에서 양 끝이 잘리지 않게 stage-layout.js 가 줄인다.
 // 닫히면 폴더 폭에 나란히 깊숙이 꽂히고, 열리면 가운데가 가장 높은 포물선을 따라 일정한 간격으로 펼쳐진다
 function pose(t, open) {
   if (!open) return `translate(${16 * t}px, ${60 + 2 * Math.abs(t)}px) rotate(${2 * t}deg) scale(0.78)`;
@@ -39,7 +40,7 @@ function Card({ file, hit, onPoint, drag }) {
   );
 }
 
-// 폴더 모드: apps 칸 하나만 폴더로. 열림은 서류철과 같은 sel 이고, 위치(left/top/--s)는 FileDrawer 의 place() 가 쓴다.
+// 폴더 모드: apps 칸 하나만 폴더로. 열림은 서류철과 같은 sel 이고, 위치(left/top/--s)는 stage-layout.js 가 쓴다.
 export default function AppsFolder({ cat, open, query, isHit, onToggle, onShowAll }) {
   const hits = cat.ps.filter(isHit).length;
   const count = query ? hits : cat.ps.length;
@@ -93,7 +94,7 @@ export default function AppsFolder({ cat, open, query, isHit, onToggle, onShowAl
         <button type="button" className={styles.fTrigger} aria-expanded={open} aria-label={`${cat.c} 폴더, ${count}개${query ? ' 맞음' : ''}`} onClick={onToggle} />
         <div className={styles.fFoot}>
           <p className={clsx(styles.fLabel, query && hits === 0 && styles.miss)} aria-hidden="true">
-            {active ? active.title : <>{cat.c} <span>/ {String(count).padStart(2, '0')}</span></>}
+            {active ? active.title : <>{cat.c} <span>/ {pad(count)}</span></>}
           </p>
           <button type="button" className={styles.fMore} inert={!open} onClick={onShowAll}>서류철에서 보기 →</button>
         </div>

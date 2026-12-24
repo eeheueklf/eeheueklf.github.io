@@ -1,6 +1,7 @@
 import type { APIContext } from 'astro';
 import { drawCard } from '@/src/lib/og.mjs';
-import { getPosts, categoryOf, fileNumber, formatDate, readingMinutes } from '@/src/lib/posts';
+import { getPosts, categoryOf, readingMinutes } from '@/src/lib/posts';
+import { fileNumber, formatDate } from '@/src/lib/format';
 
 // 글은 /og/<글 주소>.png, 나머지 쪽은 /og/home.png
 export async function getStaticPaths() {

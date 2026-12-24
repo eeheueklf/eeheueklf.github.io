@@ -1,6 +1,8 @@
 ---
 import Base from '@/src/layouts/Base.astro';
 import FileDrawer from '@/src/components/home/FileDrawer.jsx';
+import { ResumePreview } from '@/src/components/about/Resume.jsx';
+import { APPS } from '@/src/lib/apps.js';
 import { getPosts, permalink, categoryOf, preview } from '@/src/lib/posts';
 
 const posts = (await getPosts()).map(post => ({
@@ -45,6 +47,8 @@ const posts = (await getPosts()).map(post => ({
       addEventListener('pagereveal', e => mark(window.navigation?.activation?.from?.url, e.viewTransition));
     })();
   </script>
-  <FileDrawer client:load posts={posts} />
+  <FileDrawer client:load posts={posts} apps={APPS}>
+    <ResumePreview />
+  </FileDrawer>
   <div id="home-end"></div>
 </Base>

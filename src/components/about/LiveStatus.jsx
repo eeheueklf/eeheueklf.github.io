@@ -1,5 +1,5 @@
 // /about 의 실시간 요소: 업데이트 카드와 GitHub 잔디. 화면에서만 보이는 섬(client:visible)으로 붙는다.
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from 'preact/hooks';
 
 import { ExtLink } from './links';
 import styles from './Resume.module.css';

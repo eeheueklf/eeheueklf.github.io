@@ -67,9 +67,9 @@ const canonical = new URL(Astro.url.pathname.replace(/(\/index)?\.html$/, '') ||
         target instanceof Element ? target.closest<HTMLAnchorElement>('a[href]') : null;
 
       document.addEventListener('click', e => {
-        // 목차처럼 같은 쪽 안에서 움직이는 링크는 불러올 것이 없다
+        // 목차처럼 같은 쪽 안에서 움직이는 링크나, 아이콘을 던진 것처럼 취소된 클릭은 불러올 것이 없다
         const link = linkOf(e.target);
-        if (link && !link.getAttribute('href')!.startsWith('#')) {
+        if (link && !e.defaultPrevented && !link.getAttribute('href')!.startsWith('#')) {
           loading.hidden = false;
           loading.style.animation = 'none';
           void loading.offsetWidth;

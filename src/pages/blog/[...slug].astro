@@ -31,7 +31,7 @@ const category = categoryOf(post);
 const number = fileNumber(index, total);
 ---
 
-<Base title={title} description={excerpt(post)}>
+<Base title={title} description={excerpt(post)} image={`/og/${post.id}.png`} article={{ date, tags }}>
   <div class="page-wrapper">
     <nav class={frame.top} aria-label="사이트 메뉴">
       <a data-files href={category ? `/#${encodeURIComponent(category)}` : '/'}>← files</a>

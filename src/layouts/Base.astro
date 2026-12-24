@@ -1,22 +1,47 @@
 ---
 import '../styles/global.css';
 import Lamp from '../components/Lamp.astro';
+import { OG_SIZE } from '../lib/og.mjs';
 
 interface Props {
   title?: string;
   description?: string;
   bodyClass?: string;
+  /** 링크를 공유할 때 뜨는 대표 이미지 (src/pages/og) */
+  image?: string;
+  /** 글이면 날짜와 태그 */
+  article?: { date: Date; tags: string[] };
   /** 검색 결과에 안 나오게 (about 은 개인정보라) */
   noindex?: boolean;
   /** 전등 줄(어두운 화면). 이력서는 종이라 늘 밝게 둔다 */
   lamp?: boolean;
 }
 
-const { title, description, bodyClass, noindex = false, lamp = true } = Astro.props;
+const { title, description, bodyClass, image = '/og/home.png', article, noindex = false, lamp = true } = Astro.props;
 const siteName = '히리로그';
 const fullTitle = title ? `${title} | ${siteName}` : siteName;
 // build.format 'file' 이라 빌드 때 경로가 /blog/x.html 로 들어온다. 실제 주소(/blog/x)로
 const canonical = new URL(Astro.url.pathname.replace(/(\/index)?\.html$/, '') || '/', Astro.site).href;
+const home = new URL('/', Astro.site).href;
+const imageUrl = new URL(image, Astro.site).href;
+
+// 검색엔진이 사이트 이름과 글 정보를 읽는 구조화 데이터
+const site = { '@type': 'WebSite', name: siteName, url: home };
+const structured = article
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      headline: title,
+      description,
+      image: imageUrl,
+      datePublished: article.date.toISOString(),
+      keywords: article.tags,
+      inLanguage: 'ko',
+      mainEntityOfPage: canonical,
+      author: { '@type': 'Person', name: siteName, url: home },
+      isPartOf: site,
+    }
+  : canonical === home && { '@context': 'https://schema.org', ...site, description, inLanguage: 'ko' };
 ---
 
 <!doctype html>
@@ -27,10 +52,21 @@ const canonical = new URL(Astro.url.pathname.replace(/(\/index)?\.html$/, '') ||
     <title>{fullTitle}</title>
     {description && <meta name="description" content={description} />}
     {noindex && <meta name="robots" content="noindex" />}
-    <meta property="og:title" content={fullTitle} />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:title" content={title ?? siteName} />
     {description && <meta property="og:description" content={description} />}
     <meta property="og:url" content={canonical} />
-    <meta property="og:locale" content="ko" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content={String(OG_SIZE.width)} />
+    <meta property="og:image:height" content={String(OG_SIZE.height)} />
+    <meta property="og:image:alt" content={title ?? siteName} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {article && <meta property="article:published_time" content={article.date.toISOString()} />}
+    {article?.tags.map(tag => <meta property="article:tag" content={tag} />)}
+    {/* 글 안의 </script> 가 태그를 닫지 못하게 < 를 바꿔 적는다 */}
+    {structured && <script is:inline type="application/ld+json" set:html={JSON.stringify(structured).replaceAll('<', '\\u003c')} />}
     <meta name="google-site-verification" content="fhdIMfm7eKRtHRKiRQ5quuM9xGeD5qNnWKm-hnjb-Qc" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/img/favicon.svg" type="image/svg+xml" />

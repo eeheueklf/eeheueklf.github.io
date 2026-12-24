@@ -1,4 +1,4 @@
-// 종이 당겨 보기: 서류철의 종이를 잡아 끌어 올리면 아래에 가려 있던 본문 첫머리가 드러나고, 끝까지 당겨 놓으면 글이 열린다.
+// 종이 당겨 보기: [data-pull] 이 붙은 종이(목록·이력서·표지 구멍의 최근 글)를 잡아 끌어 올리면 아래에 가려 있던 본문 첫머리가 드러나고, 끝까지 당겨 놓으면 글이 열린다.
 // 마우스는 바로 위로 끌고, 터치는 스크롤과 구분하려고 잠깐 누르고 있다가 끈다.
 // 당긴 거리는 매 프레임 style 에 바로 쓴다 (모양은 FileDrawer.module.css 의 [data-pulled]).
 const DRAG_START = 6;
@@ -49,7 +49,8 @@ export function attachPull(root) {
     for (const paper of [...back.keys()]) clean(paper);
     g.active = true;
     g.paper.dataset.pulled = '';
-    pocketOf(g.paper).dataset.pulling = '';
+    const pocket = pocketOf(g.paper);
+    if (pocket) pocket.dataset.pulling = '';
     g.paper.setPointerCapture(g.id);
     draw(g.x, g.y);
   }
@@ -59,6 +60,8 @@ export function attachPull(root) {
   }
 
   function hint() {
+    // 폴더 보기면 서류철은 가려져 있다 (inert). 못 본 안내를 본 것으로 치지 않는다
+    if (root.inert) return;
     const paper = root.querySelector('[data-pull-open] [data-paper]:not([inert])');
     const { top = -1, bottom = 0 } = paper?.getBoundingClientRect() ?? {};
     if (g || document.hidden || !paper?.querySelector('[data-preview]') || !paper.checkVisibility({ visibilityProperty: true })) return;
@@ -90,7 +93,7 @@ export function attachPull(root) {
   function down(e) {
     swallow = false;
     if (g || e.button !== 0 || !e.isPrimary || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-    const paper = e.target.closest('[data-paper]');
+    const paper = e.target.closest('[data-pull]');
     if (!paper || !paper.querySelector('[data-preview]')) return;
     g = { paper, id: e.pointerId, x: e.clientX, y: e.clientY, touch: e.pointerType !== 'mouse', active: false, pull: 0 };
     if (g.touch) g.hold = setTimeout(grab, HOLD_MS);
@@ -125,9 +128,10 @@ export function attachPull(root) {
     swallow = true;
     if (e.type !== 'pointerup' || pull < OPEN_AT) { putBack(paper); return; }
     // 새 탭으로 열리면 이 화면이 남으니 종이를 돌려놓는다. 같은 탭이면 당긴 자리에서 글로 이어진다
-    if (paper.target === '_blank') putBack(paper);
+    const link = paper.querySelector('[data-pull-link]') ?? paper;
+    if (link.target === '_blank') putBack(paper);
     swallow = false;
-    paper.click();
+    link.click();
     swallow = true;
   }
 
@@ -140,7 +144,8 @@ export function attachPull(root) {
 
   // 종이를 쥔 동안은 화면이 스크롤되지 않고, 길게 누르기 메뉴도 뜨지 않게
   const hold = e => { if (g?.active) e.preventDefault(); };
-  const noDrag = e => { if (e.target.closest('[data-paper]')) e.preventDefault(); };
+  // 브라우저가 링크를 끌고 가면 pointercancel 이 나서 당기기가 끊긴다. 서류철 안에서는 어떤 링크·그림도 끌려 나오지 않게
+  const noDrag = e => e.preventDefault();
   // 뒤로 가기 캐시로 돌아오면 당겨 둔 종이를 제자리에 (돌아오는 전환이 그 자리를 찍기 전에)
   const restore = () => {
     clearTimeout(hintTimer);

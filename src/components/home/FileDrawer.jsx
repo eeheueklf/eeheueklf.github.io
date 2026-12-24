@@ -444,7 +444,7 @@ export default function FileDrawer({ posts }) {
   return (
     <main className={styles.fh}>
       <header className={styles['fh-bar']}>
-        <p className={styles['fh-brand']}><b>HIRI.LOG</b> · 프론트엔드 개발자</p>
+        <p className={styles['fh-brand']}><b>HIRI.LOG</b> · 개발자</p>
         <div className={styles['fh-keys']}>{mode === 'folder' ? '/ 찾기 · Esc 닫기' : '←→ 칸 · ↑↓ 쪽 · / 찾기 · Esc 닫기'}</div>
         <div className={styles['fh-view']} role="group" aria-label="보기 방식">
           <button type="button" aria-pressed={mode === 'drawer'} onClick={() => switchMode('drawer')}>서류철</button>
@@ -535,9 +535,9 @@ export default function FileDrawer({ posts }) {
               <h1 className={styles['fh-logo']}>HIRI.LOG</h1>
               <p className={styles['fh-meta']} role="status">
                 {sel < 0 ? (
-                  <><b>프론트엔드 개발자</b><br />{files.length} files, {Math.min(...years)} — {Math.max(...years)}</>
+                  <><b>개발자</b><br />{files.length} files, {Math.min(...years)} — {Math.max(...years)}</>
                 ) : isDoc ? (
-                  <><b>{cats[sel].c}</b> / A4<br />프론트엔드 개발자</>
+                  <><b>{cats[sel].c}</b> / A4<br />개발자</>
                 ) : (
                   <><b>{cats[sel].c}</b> / {pad3(total)}{mode === 'drawer' && ` · ${page + 1}쪽`}<br />{periodOf(cats[sel].ps)}</>
                 )}

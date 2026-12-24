@@ -1,13 +1,14 @@
 ---
 import Base from '@/src/layouts/Base.astro';
 import FileDrawer from '@/src/components/home/FileDrawer.jsx';
-import { getPosts, permalink, categoryOf } from '@/src/lib/posts';
+import { getPosts, permalink, categoryOf, preview } from '@/src/lib/posts';
 
 const posts = (await getPosts()).map(post => ({
   title: post.data.title,
   permalink: permalink(post),
   date: post.data.date.toISOString(),
   category: categoryOf(post),
+  preview: preview(post),
 }));
 ---
 

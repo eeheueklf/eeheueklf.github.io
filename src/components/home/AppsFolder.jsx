@@ -1,8 +1,21 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import clsx from 'clsx';
 import styles from './FileDrawer.module.css';
 
 const DRAG_START = 4;
+
+// 링크 없는 장식 아이콘: 폴더 보기에서만 부채꼴 맨 앞에 끼운다 (서류철·개수에는 없음)
+const DECOR = [
+  { key: 'old-icon', title: '아이콘을 끌어서 옮겨 보세요', icon: '/img/icon.png' },
+  { key: 'old-mars', title: 'MARS 옛 아이콘', icon: '/img/apps/mars.png' },
+];
+
+// 폴더 보기의 앱 순서 (서류철은 최신 개발순 그대로). 여기 없는 앱은 뒤에 붙는다
+const ORDER = ['ddingtown', 'hirilog', 'mars', 'noiton', 'tyle'];
+const rank = file => {
+  const i = ORDER.indexOf(file.key);
+  return i < 0 ? ORDER.length : i;
+};
 
 // 펼친 아이콘을 끌어 옮긴다. 옮긴 만큼은 translate 에 쓰고(펼친 자세 transform 과 따로), 끌었으면 놓을 때 링크를 열지 않는다
 const drag = {
@@ -38,14 +51,21 @@ const drag = {
 
 // 닫히면 폴더 폭에 나란히 깊숙이 꽂히고, 열리면 가운데가 가장 높은 포물선을 따라 일정한 간격으로 펼쳐진다
 function pose(t, open) {
-  if (!open) return `translate(${28 * t}px, ${60 + 2 * Math.abs(t)}px) rotate(${3 * t}deg) scale(0.78)`;
+  if (!open) return `translate(${16 * t}px, ${60 + 2 * Math.abs(t)}px) rotate(${2 * t}deg) scale(0.78)`;
   return `translate(${86 * t}px, ${-150 + 7 * t * t}px) rotate(${9 * t}deg) scale(0.9)`;
 }
 
-function Card({ file, hit }) {
+function Card({ file, hit, onPoint }) {
+  const point = () => onPoint(file);
+  const leave = () => onPoint(null);
+  const className = clsx(styles.fCard, styles.fApp, hit && styles.hit);
+  const img = <img src={file.icon} alt="" draggable="false" decoding="async" />;
+  if (!file.to) {
+    return <span className={className} aria-hidden="true" onMouseEnter={point} onMouseLeave={leave} {...drag}>{img}</span>;
+  }
   return (
-    <a href={file.to} target="_blank" rel="noopener noreferrer" className={clsx(styles.fCard, styles.fApp, hit && styles.hit)} aria-label={file.title} draggable="false" {...drag}>
-      <img src={file.icon} alt="" draggable="false" decoding="async" />
+    <a href={file.to} {...(file.external && { target: '_blank', rel: 'noopener noreferrer' })} className={className} aria-label={file.title} draggable="false" onMouseEnter={point} onMouseLeave={leave} onFocus={point} onBlur={leave} {...drag}>
+      {img}
     </a>
   );
 }
@@ -55,10 +75,13 @@ export default function AppsFolder({ cat, open, query, isHit, onToggle, onShowAl
   const hits = cat.ps.filter(isHit).length;
   const count = query ? hits : cat.ps.length;
   const filesRef = useRef(null);
+  const shown = [...DECOR, ...[...cat.ps].sort((a, b) => rank(a) - rank(b))];
+  const [active, setActive] = useState(null);
 
   // 닫으면 옮겨 둔 아이콘을 폴더 속 제자리로 돌린다
   useEffect(() => {
     if (open) return;
+    setActive(null);
     filesRef.current.querySelectorAll(`.${styles.fApp}`).forEach(el => {
       el.drag = null;
       el.style.translate = '';
@@ -69,11 +92,11 @@ export default function AppsFolder({ cat, open, query, isHit, onToggle, onShowAl
       <div className={styles.fInner}>
         <div className={styles.fBack} />
         <ul ref={filesRef} className={styles.fFiles} inert={open ? undefined : ''} aria-label={`${cat.c} 파일`}>
-          {cat.ps.map((file, j) => {
-            const t = j - (cat.ps.length - 1) / 2;
+          {shown.map((file, j) => {
+            const t = j - (shown.length - 1) / 2;
             return (
               <li key={file.key} style={{ zIndex: 10 - Math.round(Math.abs(t) * 2), '--d': `${j * 40}ms`, '--t': t, '--pose': pose(t, open) }}>
-                <Card file={file} hit={isHit(file)} />
+                <Card file={file} hit={!DECOR.includes(file) && isHit(file)} onPoint={setActive} />
               </li>
             );
           })}
@@ -91,7 +114,7 @@ export default function AppsFolder({ cat, open, query, isHit, onToggle, onShowAl
         <button type="button" className={styles.fTrigger} aria-expanded={open} aria-label={`${cat.c} 폴더, ${count}개${query ? ' 맞음' : ''}`} onClick={onToggle} />
         <div className={styles.fFoot}>
           <p className={clsx(styles.fLabel, query && hits === 0 && styles.miss)} aria-hidden="true">
-            {cat.c} <span>/ {String(count).padStart(2, '0')}</span>
+            {active ? active.title : <>{cat.c} <span>/ {String(count).padStart(2, '0')}</span></>}
           </p>
           <button type="button" className={styles.fMore} inert={open ? undefined : ''} onClick={onShowAll}>서류철에서 보기 →</button>
         </div>

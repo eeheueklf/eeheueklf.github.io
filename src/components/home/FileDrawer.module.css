@@ -9,7 +9,7 @@
 /* ===== 1. 토큰 ===== */
 .fh{
   --fh-ink:#161616; --fh-ink-soft:#2a2b2b; --fh-muted:#565654;
-  --fh-lime:#a3f244; --fh-paper:#f3f5f5; --fh-line:rgba(84,94,104,.1);
+  --fh-lime:#a3f244; --fh-paper:#fafbfb; --fh-line:rgba(84,94,104,.1);
   --fh-gutter:clamp(12px,2.6vw,32px);      /* 표지가 필름보다 튀어나오는 폭 */
   --fh-pleat:clamp(11px,2.3vw,28px);       /* 옆면 주름 폭 */
   --fh-pad:clamp(9px,2vw,24px);            /* 필름 안쪽 여백 */
@@ -36,7 +36,7 @@
 .fh-search::placeholder{color:#4c4c49;opacity:1}
 
 /* ===== 3. 서류철 ===== */
-.fh-folder{max-width:680px;margin:80px auto 0}
+.fh-folder{max-width:680px;margin:112px auto 0}
 .fh-stack{position:relative;margin:0 var(--fh-gutter)}
 .fh-back{position:absolute;left:calc(var(--fh-gutter)*-1);right:calc(var(--fh-gutter)*-1);top:-52px;height:62px;background:#1d1d1d;clip-path:polygon(0.0px 16.0px,0.3px 12.3px,1.0px 9.0px,2.3px 6.3px,4.0px 4.0px,6.3px 2.3px,9.0px 1.0px,12.3px 0.3px,16.0px 0.0px,20.0px 0.0px,23.3px 0.2px,26.1px 0.9px,28.5px 2.0px,30.5px 3.5px,32.0px 5.5px,33.1px 7.9px,33.8px 10.7px,34.0px 14.0px,34.0px 10.0px,34.2px 12.8px,34.8px 15.3px,35.7px 17.3px,37.0px 19.0px,38.7px 20.3px,40.8px 21.3px,43.2px 21.8px,46.0px 22.0px,calc(100% - 46.0px) 22.0px,calc(100% - 43.2px) 21.8px,calc(100% - 40.8px) 21.3px,calc(100% - 38.7px) 20.3px,calc(100% - 37.0px) 19.0px,calc(100% - 35.7px) 17.3px,calc(100% - 34.8px) 15.3px,calc(100% - 34.2px) 12.8px,calc(100% - 34.0px) 10.0px,calc(100% - 34.0px) 14.0px,calc(100% - 33.8px) 10.7px,calc(100% - 33.1px) 7.9px,calc(100% - 32.0px) 5.5px,calc(100% - 30.5px) 3.5px,calc(100% - 28.5px) 2.0px,calc(100% - 26.1px) 0.9px,calc(100% - 23.3px) 0.2px,calc(100% - 20.0px) 0.0px,calc(100% - 16.0px) 0.0px,calc(100% - 12.3px) 0.3px,calc(100% - 9.0px) 1.0px,calc(100% - 6.3px) 2.3px,calc(100% - 4.0px) 4.0px,calc(100% - 2.3px) 6.3px,calc(100% - 1.0px) 9.0px,calc(100% - 0.3px) 12.3px,calc(100% - 0.0px) 16.0px,calc(100% - 0.0px) calc(100% - 2.0px),calc(100% - 0.0px) calc(100% - 1.5px),calc(100% - 0.1px) calc(100% - 1.1px),calc(100% - 0.3px) calc(100% - 0.8px),calc(100% - 0.5px) calc(100% - 0.5px),calc(100% - 0.8px) calc(100% - 0.3px),calc(100% - 1.1px) calc(100% - 0.1px),calc(100% - 1.5px) calc(100% - 0.0px),calc(100% - 2.0px) calc(100% - 0.0px),2.0px calc(100% - 0.0px),1.5px calc(100% - 0.0px),1.1px calc(100% - 0.1px),0.8px calc(100% - 0.3px),0.5px calc(100% - 0.5px),0.3px calc(100% - 0.8px),0.1px calc(100% - 1.1px),0.0px calc(100% - 1.5px),0.0px calc(100% - 2.0px))}
 
@@ -69,6 +69,7 @@
   font:400 12px/20px var(--fh-px);letter-spacing:0;white-space:nowrap}
 .fh-tab b{flex:1;display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;padding:0 8px;border-radius:2px;background:#fff;box-shadow:0 0 0 .75px rgba(60,60,56,.12);font-weight:400;transition:background .3s}
 .fh-tab em{font:inherit}
+.fh-tab.is-blank{cursor:default;pointer-events:none}
 .fh-pocket.is-open .fh-tab b{background:var(--fh-lime)}
 
 /* 펼쳐지는 부분 */
@@ -82,10 +83,10 @@
 .fh-sheet,.fh-last{position:relative;border-radius:6px 6px 0 0;background:var(--fh-paper);box-shadow:0 -1px 0 var(--fh-line),0 -7px 14px -9px rgba(50,58,66,.2)}
 .fh-sheet{display:flex;align-items:center;gap:14px;height:72px;margin-bottom:-30px;padding:0 var(--fh-row-x) 30px;color:#1c1d1d;line-height:20px;white-space:nowrap;transition:transform .25s var(--fh-ease),background .25s,color .25s}
 .fh-sheet:hover,.fh-sheet:focus-visible{transform:translateY(-7px);background:#fff;color:#111}
-.fh-no{flex:0 0 57px}
-.fh-title{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.fh-no{flex:0 0 57px;color:var(--fh-muted)}
+.fh-title{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font:400 15px/20px "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;letter-spacing:-.02em}
 .fh-new{flex:none;padding:0 6px;border-radius:3px;background:var(--fh-lime);color:var(--fh-ink)}
-.fh-date{flex:none;margin-left:auto}
+.fh-date{flex:none;margin-left:auto;color:var(--fh-muted)}
 .fh-last{display:flex;align-items:center;height:84px;padding:0 var(--fh-row-x) 42px;color:#1c1d1d}
 .fh-nx{display:flex;align-items:center;gap:14px;width:100%;height:42px;padding:0;border:0;background:none;text-align:left;font:400 12px/20px var(--fh-px)!important;letter-spacing:0!important}
 button.fh-nx{cursor:pointer}
@@ -113,7 +114,7 @@ button.fh-nx{cursor:pointer}
 
 /* ===== 5. 초점, 휴대폰, 움직임 줄이기 ===== */
 .fh :focus-visible{outline:3px solid var(--fh-ink);outline-offset:-4px;border-radius:8px}
-.fh-search:focus,.fh-search:focus-visible{outline:none}
+.fh-search:focus,.fh-search:focus-visible{outline:none;border-radius:0}
 .fh-toggle:focus-visible,.fh-grip:focus-visible{outline-color:var(--fh-lime)}
 .fh-grip:focus-visible .fh-grip-paper{background:var(--fh-lime)}
 @media (max-width:700px){
@@ -121,13 +122,13 @@ button.fh-nx{cursor:pointer}
   .fh-keys,.fh-tab em{display:none}
   .fh-bar{justify-content:flex-start}
   .fh-search{flex:1 1 0;min-width:0;font-size:16px} /* iOS 는 16px 보다 작은 입력칸에 초점이 가면 화면을 확대한다 */
-  .fh-folder{margin-top:88px}
+  .fh-folder{margin-top:120px}
   .fh-tab b{justify-content:center;padding:0 4px}
   /* 좁은 화면: 첫 줄 제목, 둘째 줄 번호 + 날짜 + NEW */
   .fh-sheet{flex-wrap:wrap;align-content:center;gap:3px 12px;height:94px}
   .fh-title{order:-1;flex:0 0 100%}
-  .fh-no{flex:none;opacity:.72}
-  .fh-date{order:1;margin-left:0;opacity:.72}
+  .fh-no{flex:none}
+  .fh-date{order:1;margin-left:0}
   .fh-new{order:2;margin-left:auto}
   .fh-logo{font-size:24px}
   .fh-grip{top:32%}

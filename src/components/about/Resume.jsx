@@ -36,7 +36,7 @@ function Project({ project }) {
       <div className={styles.body}>
         {project.desc && <p className={styles.lede}>{project.desc}</p>}
         <p className={styles.stack}>{project.stack.join(' · ')}</p>
-        <ul className={styles.items}>{project.items.map((it, i) => <li key={i}>{it}</li>)}</ul>
+        {project.items.length > 0 && <ul className={styles.items}>{project.items.map((it, i) => <li key={i}>{it}</li>)}</ul>}
       </div>
     </article>
   );

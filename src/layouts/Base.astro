@@ -31,7 +31,8 @@ const canonical = new URL(Astro.url.pathname.replace(/(\/index)?\.html$/, '') ||
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content="ko" />
     <meta name="google-site-verification" content="fhdIMfm7eKRtHRKiRQ5quuM9xGeD5qNnWKm-hnjb-Qc" />
-    <link rel="icon" href="/img/icon.png" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/img/favicon.svg" type="image/svg+xml" />
     <link rel="canonical" href={canonical} />
     <link rel="alternate" type="application/rss+xml" href="/blog/rss.xml" title="히리로그 RSS Feed" />
     <link rel="alternate" type="application/atom+xml" href="/blog/atom.xml" title="히리로그 Atom Feed" />

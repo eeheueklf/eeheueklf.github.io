@@ -4,6 +4,7 @@ import { CATEGORIES } from '@/src/data/categories';
 import { AI_AUTOMATION, PROJECTS } from '../about/content';
 import { ResumePreview } from '../about/Resume';
 import AppsFolder from './AppsFolder';
+import { FOLDER_BOTTOM, FOLDER_TOP } from './folder-layout';
 import styles from './FileDrawer.module.css';
 
 const pad = n => String(n).padStart(2, '0');
@@ -42,8 +43,6 @@ const A4_WIDTH_PX = 210 * 96 / 25.4;
 const MORPH_MS = 480;
 const PAGE_MS = 600;
 const TITLE_LINE = 20;
-const FOLDER_TOP = 300;
-const FOLDER_BOTTOM = 220;
 // 폴더 보기에서 펼친 아이콘 사이 간격과, 맨 끝 아이콘의 반폭(기울기 포함)
 const ICON_GAP = 86;
 const ICON_HALF = 52;

@@ -322,7 +322,20 @@ button.fh-nx{cursor:pointer}
 
 .fApp.dragging {
   cursor: grabbing;
+}
+
+/* 던진 아이콘은 toss.js 가 매 프레임 옮긴다 */
+.folder[data-open] .fApp[data-loose] {
   transition: none;
+}
+
+/* 닫으면 흩어진 아이콘이 폴더로 빨려 들어간다 */
+.folder:not([data-open]) .fApp {
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), translate 0.42s cubic-bezier(0.5, 0, 0.2, 1), rotate 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.folder:not([data-open]) .fApp img {
+  transition: rotate 0.42s cubic-bezier(0.5, 0, 0.2, 1);
 }
 
 .fFiles li:has(> .dragging) {
@@ -435,6 +448,8 @@ button.fh-nx{cursor:pointer}
   .fBack,
   .fCard,
   .folder[data-open] .fCard,
+  .folder:not([data-open]) .fApp,
+  .folder:not([data-open]) .fApp img,
   .fFront,
   .folder[data-open] .fFront,
   .fMore,

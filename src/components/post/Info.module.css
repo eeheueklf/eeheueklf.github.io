@@ -17,10 +17,10 @@
 
 .metaLabel {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.62rem;
+  font-size: 0.7rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  opacity: 0.38;
+  color: rgba(0, 0, 0, 0.58);
   white-space: nowrap;
 }
 
@@ -40,7 +40,7 @@
 
 .tag {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.62rem;
+  font-size: 0.7rem;
   padding: 0 5px;
   border: 1px solid rgba(0, 0, 0, 0.18);
   border-radius: 3px;

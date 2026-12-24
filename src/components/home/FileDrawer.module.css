@@ -82,7 +82,7 @@
 /* 글 한 줄 = 종이 한 장. 보이는 높이 42px, 나머지 30px은 다음 장 밑으로 들어감 */
 .fh-sheet,.fh-last{position:relative;border-radius:6px 6px 0 0;background:var(--fh-paper);box-shadow:0 -1px 0 var(--fh-line),0 -7px 14px -9px rgba(50,58,66,.2)}
 .fh-sheet{display:flex;align-items:center;gap:14px;height:72px;margin-bottom:-30px;padding:0 var(--fh-row-x) 30px;color:#1c1d1d;line-height:20px;white-space:nowrap;transition:transform .25s var(--fh-ease),background .25s,color .25s}
-.fh-sheet:hover,.fh-sheet:focus-visible{transform:translateY(-7px);background:#fff;color:#111}
+.fh-sheet:hover,.fh-sheet:focus-visible,.fh-doc:focus-within{transform:translateY(-7px);background:#fff;color:#111}
 .fh-no{flex:0 0 57px;color:var(--fh-muted)}
 .fh-title{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font:400 15px/20px "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;letter-spacing:-.02em}
 .fh-new{flex:none;padding:0 6px;border-radius:3px;background:var(--fh-lime);color:var(--fh-ink)}
@@ -157,8 +157,9 @@ button.fh-nx{cursor:pointer}
 /* 종이에 포인터를 올리면 포인터 쪽만 들린다 (--tilt: 종이 왼쪽 끝 -1 ~ 오른쪽 끝 1) */
 .fh-sheet{transform-origin:50% 100%}
 @media (hover:hover){.fh-sheet:hover{transform:translateY(-7px) rotate(calc(var(--tilt,0)*-1.2deg))}}
-.fh-doc{display:block;height:230px;padding:0;overflow:hidden}
+.fh-doc{display:block;white-space:normal;height:230px;padding:0;overflow:hidden}
 .fh-doc-scale{width:210mm;transform:scale(var(--scale,.45));transform-origin:0 0;pointer-events:none}
+.fh-doc-link{position:absolute;inset:0;z-index:1}
 .fh-sheet.is-hit{background:var(--fh-lime)}
 .fh-tab.is-miss span{color:var(--fh-muted)}
 

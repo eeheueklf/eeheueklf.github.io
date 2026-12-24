@@ -1,18 +1,30 @@
 ---
 import { render } from 'astro:content';
 import Base from '@/src/layouts/Base.astro';
-import { getPosts, categoryOf, fileNumber, formatDate, excerpt, readingMinutes } from '@/src/lib/posts';
+import { getPosts, permalink, categoryOf, fileNumber, formatDate, excerpt, readingMinutes } from '@/src/lib/posts';
 import frame from '@/src/components/post/Post.module.css';
 import header from '@/src/components/post/Header.module.css';
 import info from '@/src/components/post/Info.module.css';
+import Toc from '@/src/components/post/Toc.astro';
+import nav from '@/src/components/post/PostNav.module.css';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
-  return posts.map((post, index) => ({ params: { slug: post.id }, props: { post, index, total: posts.length } }));
+  const card = (post?: (typeof posts)[number]) =>
+    post && { href: permalink(post), title: post.data.title, number: fileNumber(posts.indexOf(post), posts.length) };
+  return posts.map((post, index) => {
+    // 이전·다음 글은 같은 칸(카테고리) 안에서. posts 는 최신순이라 뒤쪽이 이전 글
+    const siblings = posts.filter(other => categoryOf(other) === categoryOf(post));
+    const at = siblings.indexOf(post);
+    return {
+      params: { slug: post.id },
+      props: { post, index, total: posts.length, older: card(siblings[at + 1]), newer: card(siblings[at - 1]) },
+    };
+  });
 }
 
-const { post, index, total } = Astro.props;
-const { Content } = await render(post);
+const { post, index, total, older, newer } = Astro.props;
+const { Content, headings } = await render(post);
 const { title, date, tags } = post.data;
 const category = categoryOf(post);
 const number = fileNumber(index, total);
@@ -24,7 +36,7 @@ const number = fileNumber(index, total);
       <a href={category ? `/#${encodeURIComponent(category)}` : '/'}>← files</a>
     </nav>
     <main>
-      <article class="container">
+      <article class:list={["container", frame.article]}>
         <header class={header.header}>
           {category && (
             <div class={header.tab}>
@@ -50,10 +62,27 @@ const number = fileNumber(index, total);
             )}
           </div>
         </header>
+        <Toc headings={headings} />
         <div class="markdown">
           <Content />
         </div>
       </article>
+      {(older || newer) && (
+        <nav class={nav.nav} aria-label="이전·다음 글">
+          {older && (
+            <a class={nav.card} href={older.href} rel="prev">
+              <span class={nav.label}>← 이전 글 <span>{older.number}</span></span>
+              <span class={nav.title}>{older.title}</span>
+            </a>
+          )}
+          {newer && (
+            <a class:list={[nav.card, nav.newer]} href={newer.href} rel="next">
+              <span class={nav.label}><span>{newer.number}</span> 다음 글 →</span>
+              <span class={nav.title}>{newer.title}</span>
+            </a>
+          )}
+        </nav>
+      )}
       <section class={frame.comments} aria-label="댓글">
         <script
           is:inline

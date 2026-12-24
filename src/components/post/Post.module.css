@@ -39,7 +39,7 @@
 .footerText {
   font-family: 'Pretendard', sans-serif;
   font-size: 0.78rem;
-  color: rgba(0, 0, 0, 0.25);
+  color: rgba(0, 0, 0, 0.58);
   letter-spacing: 0.06em;
 }
 
@@ -53,4 +53,9 @@
   .comments {
     display: none;
   }
+}
+
+/* 목차(Toc.module.css 의 .side)가 붙는 기준 */
+.article {
+  position: relative;
 }

@@ -46,8 +46,8 @@
 .tabNum {
   font-family: 'JetBrains Mono', monospace;
   font-feature-settings: 'tnum';
-  font-size: 10.5px;
-  color: rgba(0, 0, 0, 0.3);
+  font-size: 11px;
+  color: rgba(0, 0, 0, 0.58);
 }
 
 .ticketTop {
@@ -59,16 +59,22 @@
 
 .readTime {
   font-family: 'Pretendard', sans-serif;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   letter-spacing: 0.06em;
-  color: rgba(0, 0, 0, 0.35);
+  color: rgba(0, 0, 0, 0.58);
 }
 
 .ticketDate {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   letter-spacing: 0.1em;
-  color: rgba(0, 0, 0, 0.3);
+  color: rgba(0, 0, 0, 0.58);
+}
+
+.header :global(h1) {
+  margin-bottom: 0;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
 .header :global(h1)::after {
@@ -81,4 +87,24 @@
 @keyframes cursorBlink {
   0%, 100% { opacity: 0.45; }
   50%       { opacity: 0; }
+}
+
+@media (max-width: 768px) {
+  .header {
+    padding-top: 1rem;
+  }
+
+  .ticket {
+    padding: 1.1rem 1.2rem 1.3rem;
+  }
+
+  .header :global(h1) {
+    font-size: 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header :global(h1)::after {
+    animation: none;
+  }
 }

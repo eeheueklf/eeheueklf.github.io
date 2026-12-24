@@ -1,13 +1,56 @@
 ---
 import Base from '@/src/layouts/Base.astro';
-import styles from '@/src/components/home/FileDrawer.module.css';
+import header from '@/src/components/post/Header.module.css';
 ---
 
 <Base title="페이지를 찾을 수 없습니다">
-  <main class={styles.fh}>
-    <div class={styles['fh-folder']}>
-      <p class={styles['fh-px']}>FILES / 404</p>
-      <p>찾는 파일이 서류철에 없어요. <a class={styles['fh-px']} href="/">← files</a></p>
-    </div>
-  </main>
+  <div class="page-wrapper">
+    <main class="missing">
+      <div class="container">
+        <div class={header.tab}>
+          <span>FILES</span>
+          <span class={header.tabNum}>No.404</span>
+        </div>
+        <div class:list={[header.ticket, header.tabbed]}>
+          <h1>찾는 파일이 서류철에 없어요</h1>
+          <p>주소가 바뀌었거나 지워진 글일 수 있어요.</p>
+          <a href="/">← 서류철로 돌아가기</a>
+        </div>
+      </div>
+    </main>
+  </div>
 </Base>
+
+<style>
+  .missing {
+    display: grid;
+    align-items: center;
+  }
+
+  h1 {
+    margin-bottom: 0.5rem;
+    font-size: 26px;
+    word-break: keep-all;
+  }
+
+  p {
+    margin-bottom: 1.5rem;
+    color: rgba(0, 0, 0, 0.6);
+  }
+
+  a {
+    display: inline-block;
+    padding: 9px 16px;
+    border: 1px solid #191f28;
+    border-radius: 8px;
+    background: #191f28;
+    color: #fff;
+    font-size: 14px;
+    text-decoration: none;
+  }
+
+  a:hover {
+    background: #8cff3c;
+    color: #191f28;
+  }
+</style>

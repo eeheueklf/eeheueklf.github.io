@@ -1,0 +1,59 @@
+---
+import type { MarkdownHeading } from 'astro';
+import styles from './Toc.module.css';
+
+interface Props {
+  headings: MarkdownHeading[];
+}
+
+// 제목이 셋은 되어야 목차가 쓸모 있다
+const items = Astro.props.headings.filter(({ depth }) => depth === 2 || depth === 3);
+const show = items.length >= 3;
+---
+
+{show && (
+  <>
+    {/* 좁은 화면: 접힌 목차 */}
+    <details class={styles.fold}>
+      <summary>목차 <span>{items.length}</span></summary>
+      <ul>
+        {items.map(({ depth, slug, text }) => <li class:list={[depth === 3 && styles.sub]}><a href={`#${slug}`}>{text}</a></li>)}
+      </ul>
+    </details>
+    {/* 넓은 화면: 본문 오른쪽에 붙어 따라온다 */}
+    <aside class={styles.side}>
+      <nav aria-label="목차" data-toc>
+        <ul>
+          {items.map(({ depth, slug, text }) => <li class:list={[depth === 3 && styles.sub]}><a href={`#${slug}`}>{text}</a></li>)}
+        </ul>
+      </nav>
+    </aside>
+  </>
+)}
+
+<script>
+  // 지금 읽는 절을 목차에 표시한다: 화면 위쪽 기준선을 지난 마지막 제목
+  const LINE = 120;
+  const toc = document.querySelector<HTMLElement>('[data-toc]');
+  if (toc) {
+    const pairs = [...toc.querySelectorAll<HTMLAnchorElement>('a')].flatMap(link => {
+      const heading = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+      return heading ? [{ link, heading }] : [];
+    });
+    let current: HTMLAnchorElement | undefined;
+    const update = () => {
+      const atEnd = window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      const passed = pairs.filter(({ heading }) => heading.getBoundingClientRect().top <= LINE);
+      const next = (atEnd ? pairs : passed).at(-1)?.link;
+      if (next === current) return;
+      current?.removeAttribute('aria-current');
+      next?.setAttribute('aria-current', 'location');
+      current = next;
+      // 목차가 화면보다 길면 표시한 줄이 보이게 목차만 굴린다
+      if (next) toc.scrollTop = next.offsetTop - toc.clientHeight / 2;
+    };
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+</script>

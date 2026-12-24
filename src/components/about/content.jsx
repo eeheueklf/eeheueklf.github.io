@@ -44,7 +44,7 @@ export const PROJECTS = [
   {
     id: 'noiton',
     name: 'Noiton',
-    icon: '/img/apps/noiton.png',
+    icon: '/img/apps/noiton.webp',
     image: { src: '/img/resume/noiton-home.webp', alt: 'Noiton 메인 화면' },
     sub: '노션 템플릿 공유 서비스 · 개인 프로젝트 (기획/개발) · 2026.01 - 2026.03 (2026.12 성능 개선)',
     stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Supabase', 'NextAuth(Google)', 'TanStack Query'],

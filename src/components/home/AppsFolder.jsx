@@ -6,8 +6,8 @@ import styles from './FileDrawer.module.css';
 
 // 링크 없는 장식 아이콘: 폴더 보기에서만 부채꼴 맨 앞에 끼운다 (서류철·개수에는 없음)
 export const DECOR = [
-  { key: 'old-icon', name: '옛 아이콘', title: '아이콘을 던져 보세요', icon: '/img/icon.png' },
-  { key: 'old-mars', name: 'MARS 옛 아이콘', title: 'MARS 옛 아이콘', icon: '/img/apps/mars.png' },
+  { key: 'old-icon', name: '옛 아이콘', title: '아이콘을 던져 보세요', icon: '/img/icon.webp' },
+  { key: 'old-mars', name: 'MARS 옛 아이콘', title: 'MARS 옛 아이콘', icon: '/img/apps/mars.webp' },
 ];
 
 // 폴더 보기의 앱 순서 (서류철은 최신 개발순 그대로). 여기 없는 앱은 뒤에 붙는다

@@ -30,4 +30,4 @@ $ yarn typecheck # 타입 검사 (PR 마다 CI 에서도 돈다)
 
 ### 배포
 
-main 에 올라가면(직접 push 든 PR 이든) GitHub Actions 가 빌드해서 gh-pages 로 올린다. 글 저장소가 바뀌어도(`posts-updated`) 다시 배포한다.
+main 에 올라가면(직접 push 든 PR 이든) GitHub Actions 가 빌드해서 Pages 에 바로 배포한다 (Pages 설정의 Source 는 GitHub Actions). 글 저장소가 바뀌어도(`posts-updated`) 다시 배포한다.

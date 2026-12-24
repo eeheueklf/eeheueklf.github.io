@@ -326,11 +326,13 @@ export default function FileDrawer({ posts }) {
     if (cat.doc) {
       return (
         <>
-          <a ref={docRef} href="/about" className={clsx(styles['fh-sheet'], styles['fh-doc'])} aria-label="이력서 전체 보기">
+          {/* 이력서 안에도 링크가 있어 a 로 감싸면 a 가 겹친다 (브라우저가 HTML 을 고쳐 hydration 이 깨진다). 링크는 종이 위에 덮는다 */}
+          <div ref={docRef} className={clsx(styles['fh-sheet'], styles['fh-doc'])}>
             <div className={styles['fh-doc-scale']} aria-hidden="true" inert="">
               <ResumePreview />
             </div>
-          </a>
+            <a href="/about" className={styles['fh-doc-link']} aria-label="이력서 전체 보기" />
+          </div>
           <div className={styles['fh-last']} />
         </>
       );

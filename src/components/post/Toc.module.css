@@ -1,0 +1,108 @@
+.fold ul,
+.side ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fold a,
+.side a {
+  display: block;
+  color: rgba(0, 0, 0, 0.6);
+  text-decoration: none;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.fold a:hover,
+.side a:hover {
+  color: #191f28;
+}
+
+/* 좁은 화면 */
+.fold {
+  margin-bottom: 2rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  font-size: 14px;
+}
+
+.fold summary {
+  padding: 10px 2px;
+  font-weight: 600;
+  color: #191f28;
+  cursor: pointer;
+}
+
+.fold summary span {
+  margin-left: 4px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 400;
+  color: rgba(0, 0, 0, 0.58);
+}
+
+.fold ul {
+  padding-bottom: 12px;
+}
+
+.fold a {
+  padding: 7px 2px;
+  line-height: 1.5;
+}
+
+.fold .sub a {
+  padding-left: 18px;
+}
+
+/* 넓은 화면: 본문(720px) 옆에 자리가 날 때만 */
+.side {
+  display: none;
+}
+
+@media (min-width: 1240px) {
+  .fold {
+    display: none;
+  }
+
+  .side {
+    position: absolute;
+    top: 2rem;
+    bottom: 0;
+    left: calc(100% + 24px);
+    display: block;
+    width: 200px;
+  }
+
+  .side nav {
+    position: sticky;
+    top: 48px;
+    max-height: calc(100vh - 96px);
+    overflow-y: auto;
+    border-left: 1px solid rgba(0, 0, 0, 0.1);
+    font-size: 13px;
+    line-height: 1.5;
+    scrollbar-width: none;
+  }
+
+  .side a {
+    padding: 4px 8px 4px 14px;
+    border-left: 2px solid transparent;
+  }
+
+  .side .sub a {
+    padding-left: 26px;
+  }
+
+  .side a[aria-current] {
+    border-left-color: #191f28;
+    color: #191f28;
+    font-weight: 600;
+  }
+}
+
+@media print {
+  .fold,
+  .side {
+    display: none;
+  }
+}

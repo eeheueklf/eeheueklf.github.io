@@ -167,8 +167,9 @@ main {
 }
 
 @media (max-width: 768px) {
+  /* 좌우 여백은 안쪽 .container 가 준다 (겹치면 글 폭이 너무 좁다) */
   main {
-    padding: 1rem;
+    padding: 1rem 0;
   }
 }
 
@@ -295,7 +296,7 @@ pre code {
 }
 
 .markdown em {
-  color: #818181;
+  color: #6b6b6b;
   font-size: 0.9em;
 }
 
@@ -439,6 +440,7 @@ table td {
   line-height: 1.6;
   color: #191f28;
   margin: 24px 0 24px;
+  scroll-margin-top: 60px;
 }
 
 .markdown > h4 {
@@ -569,6 +571,17 @@ pre.astro-code:hover .copyButton {
   opacity: 1 !important;
 }
 
+/* 터치 화면에는 가리키기가 없어 늘 보이게 하고, 첫 줄을 가리지 않게 위를 비운다 */
+@media (hover: none) {
+  .copyButton {
+    opacity: 0.6;
+  }
+
+  .markdown pre.astro-code > code {
+    padding-top: 3rem;
+  }
+}
+
 .copyButton svg {
   width: 1.125rem;
   height: 1.125rem;
@@ -644,6 +657,17 @@ pre.astro-code:hover .copyButton {
 @keyframes rippleOut {
   0%   { width: 0;    height: 0;    opacity: 0.7; }
   100% { width: 56px; height: 56px; opacity: 0;   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ripple,
+  .loadingBar {
+    display: none;
+  }
+
+  .hanna-text:hover {
+    animation: none;
+  }
 }
 
 /* ── 링크 미리보기 ───────────────────────────────────── */

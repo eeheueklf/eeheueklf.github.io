@@ -1,0 +1,70 @@
+/* 글 끝의 이전·다음 글: 제목 칸(Header.module.css 의 ticket)과 같은 종이 */
+.nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  max-width: var(--ifm-container-width);
+  margin: 0 auto;
+  padding: 64px var(--ifm-spacing-horizontal) 0;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 16px 18px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 14px;
+  background: #f7f7f7;
+  color: #191f28;
+  text-decoration: none;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.card:hover {
+  border-color: rgba(0, 0, 0, 0.3);
+  background: #fff;
+  color: #191f28;
+  text-decoration: none;
+}
+
+.newer {
+  grid-column: 2;
+  text-align: right;
+}
+
+.label {
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.58);
+}
+
+.label span {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px;
+}
+
+.title {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+  .nav {
+    grid-template-columns: 1fr;
+    padding-top: 48px;
+  }
+
+  .newer {
+    grid-column: auto;
+  }
+}
+
+@media print {
+  .nav {
+    display: none;
+  }
+}

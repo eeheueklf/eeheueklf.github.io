@@ -3,6 +3,7 @@ import react from '@astrojs/react';
 import { unified } from '@astrojs/markdown-remark';
 import { transformerMetaHighlight } from '@shikijs/transformers';
 import remarkDirective from 'remark-directive';
+import subsetFonts from './src/lib/subset-fonts.mjs';
 import remarkAdmonitions from './src/lib/remark-admonitions.mjs';
 
 // 옛 목록 주소(목록·보관함·태그, docs 목록)는 홈 서류철로.
@@ -24,7 +25,7 @@ export default defineConfig({
   trailingSlash: 'never',
   outDir: 'build',
   build: { format: 'file' },
-  integrations: [react()],
+  integrations: [react(), subsetFonts()],
   redirects: {
     ...Object.fromEntries(toHome.map(from => [from, '/'])),
   },

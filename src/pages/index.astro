@@ -12,7 +12,7 @@ const posts = (await getPosts()).map(post => ({
 }));
 ---
 
-<Base description="프론트엔드 개발블로그" fullPretendard>
+<Base description="프론트엔드 개발블로그">
   <script is:inline>try{if(localStorage.getItem('home-view')==='folder')document.documentElement.dataset.homeView='folder'}catch{}</script>
   {/* 글로 가는 전환이 서류철을 다 그린 뒤 시작하게 (지원하는 브라우저만) */}
   <link slot="head" rel="expect" href="#home-end" blocking="render" />

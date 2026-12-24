@@ -1,41 +1,23 @@
 /* Infima: Docusaurus 때부터 쓰던 기본 스타일. 본문 모양을 그대로 두려고 패키지로만 남겨 둔다 */
 @import 'infima/dist/css/default/default.css';
+/* Pretendard·Galmuri·A2z: 빌드할 때 쓰는 글자만 남겨 만든다 (src/lib/subset-fonts.mjs) */
+@import '../generated/fonts/fonts.css';
 
 
 /* You can override the default Infima variables here. */
 @font-face {
-  font-family: 'Pretendard';
-  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Regular.woff2') format('woff2');
-  font-weight: 400;
-  font-display: swap;
-}
-
-/* strong 이 Regular 를 가짜로 두껍게 그리지 않도록 */
-@font-face {
-  font-family: 'Pretendard';
-  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-SemiBold.woff2') format('woff2');
-  font-weight: 600;
+  font-family: 'JetBrains Mono';
+  src: url('@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 800;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'Pretendard';
-  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Bold.woff2') format('woff2');
-  font-weight: 700;
-  font-display: swap;
-}
-
-/* 목록 제목용 */
-@font-face {
-  font-family: 'PretendardSemiBold';
-  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-SemiBold.woff2') format('woff2');
-  font-weight: 600;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'A2z';
-  src: url('/fonts/A2Z-7Bold.woff2') format('woff2');
+  font-family: 'JetBrains Mono';
+  src: url('@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-italic.woff2') format('woff2');
+  font-style: italic;
+  font-weight: 100 800;
   font-display: swap;
 }
 

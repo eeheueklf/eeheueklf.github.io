@@ -660,7 +660,7 @@ pre.astro-code:hover .copyButton {
   animation-duration: 0.45s;
 }
 
-/* ── 불 켜고 끄기: 화면 전체를 한 장으로 찍고 Lamp.astro 가 동그랗게 자른다 ── */
+/* ── 불 켜고 끄기: 화면 전체를 한 장으로 찍어 동그랗게 자른다 (자리와 크기는 Lamp.astro) ── */
 
 html[data-lights] * {
   view-transition-name: none !important;
@@ -672,8 +672,20 @@ html[data-lights]::view-transition-new(root) {
   mix-blend-mode: normal;
 }
 
+/* 새 화면이 위에 놓이므로, 움직임이 한 장면이라도 늦으면 통째로 비쳐 번쩍인다. 그래서 처음부터 가려 둔다 */
+html[data-lights='on']::view-transition-new(root) {
+  clip-path: circle(0 at var(--lamp-at));
+  animation: lights 0.62s cubic-bezier(0.5, 0, 0.2, 1) both;
+}
+
 html[data-lights='off']::view-transition-old(root) {
   z-index: 1;
+  animation: lights 0.62s cubic-bezier(0.8, 0, 0.5, 1) both reverse;
+}
+
+@keyframes lights {
+  from { clip-path: circle(0 at var(--lamp-at)); }
+  to { clip-path: circle(var(--lamp-r) at var(--lamp-at)); }
 }
 
 html[data-lights='off']::view-transition-new(root) {

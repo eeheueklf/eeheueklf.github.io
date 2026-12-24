@@ -10,7 +10,7 @@
 $ yarn
 ```
 
-Node 22.24 이상 (`.github/workflows` 와 같은 버전).
+Node 22.24 이상 (`.github/actions/setup` 과 같은 버전).
 
 ### 개발 서버
 
@@ -25,6 +25,7 @@ $ yarn dev
 ```
 $ yarn build     # build/ 에 정적 파일
 $ yarn preview   # 빌드 결과를 로컬에서 보기
+$ yarn typecheck # 타입 검사 (PR 마다 CI 에서도 돈다)
 ```
 
 ### 배포

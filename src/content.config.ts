@@ -13,6 +13,8 @@ const blog = defineCollection({
   // draft 초안은 제목·날짜가 없을 수 있다 (빌드에서는 src/lib/posts.ts 가 뺀다)
   schema: z.object({
     title: z.string().optional(),
+    // 검색 결과·링크 공유에 뜨는 설명. 없으면 본문 첫머리를 쓴다
+    description: z.string().optional(),
     date: z.coerce.date().optional(),
     tags: z.array(z.string()).default([]),
     status: z.string().optional(),

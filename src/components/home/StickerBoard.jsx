@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import clsx from 'clsx';
 import styles from './StickerBoard.module.css';
 
@@ -213,8 +213,8 @@ export default function StickerBoard({ icons }) {
     const fold = peel && foldOf(peel);
     return (
       <>
-        <span className={styles.front} style={fold?.front}><img src={src} alt="" draggable="false" /></span>
-        {fold && <span className={styles.back} style={fold.back}><img src={src} alt="" draggable="false" /></span>}
+        <span className={styles.front} style={fold?.front}><img src={src} alt="" draggable={false} /></span>
+        {fold && <span className={styles.back} style={fold.back}><img src={src} alt="" draggable={false} /></span>}
       </>
     );
   };
@@ -234,7 +234,7 @@ export default function StickerBoard({ icons }) {
               key={s.id}
               type="button"
               className={clsx(styles.sticker, styles.stuck, turned && styles.peeling)}
-              style={{ left: `${s.x * 100}%`, top: s.y, '--r': `${s.r}deg` }}
+              style={{ left: `${s.x * 100}%`, top: `${s.y}px`, '--r': `${s.r}deg` }}
               aria-label={`${iconOf(s.key).name} 스티커. 화살표로 옮기고 Delete 로 떼기`}
               onPointerDown={e => fromCover(e, s)}
               onKeyDown={e => onStickerKey(e, s)}
@@ -244,7 +244,7 @@ export default function StickerBoard({ icons }) {
           );
         })}
         {falling.map(s => (
-          <span key={s.id} className={clsx(styles.sticker, styles.falling)} style={{ left: s.px, top: s.py, '--r': `${s.r}deg` }} aria-hidden="true">{face(s.key)}</span>
+          <span key={s.id} className={clsx(styles.sticker, styles.falling)} style={{ left: `${s.px}px`, top: `${s.py}px`, '--r': `${s.r}deg` }} aria-hidden="true">{face(s.key)}</span>
         ))}
         {lifted && (
           <span className={clsx(styles.sticker, styles.lifted)} style={{ transform: `translate(${lifted.x}px, ${lifted.y}px) rotate(${lifted.sticker.r}deg) scale(1.14)` }} aria-hidden="true">
@@ -256,7 +256,7 @@ export default function StickerBoard({ icons }) {
         <div className={styles.icons}>
           {icons.map(icon => (
             <button key={icon.key} type="button" disabled={full} aria-label={`${icon.name} 스티커 붙이기`} onPointerDown={e => fromSheet(e, icon.key)} onClick={() => onSheetClick(icon.key)}>
-              <img src={icon.icon} alt="" draggable="false" loading="lazy" />
+              <img src={icon.icon} alt="" draggable={false} loading="lazy" />
             </button>
           ))}
         </div>

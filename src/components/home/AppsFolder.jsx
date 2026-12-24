@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import clsx from 'clsx';
 import { fanY } from './folder-layout';
 import { createToss } from './toss';
@@ -28,12 +28,12 @@ function Card({ file, hit, onPoint, drag }) {
   const point = () => onPoint(file);
   const leave = () => onPoint(null);
   const className = clsx(styles.fCard, styles.fApp, hit && styles.hit);
-  const img = <img src={file.icon} alt="" draggable="false" decoding="async" />;
+  const img = <img src={file.icon} alt="" draggable={false} decoding="async" />;
   if (!file.to) {
     return <span className={className} aria-hidden="true" onMouseEnter={point} onMouseLeave={leave} {...drag}>{img}</span>;
   }
   return (
-    <a href={file.to} {...(file.external && { target: '_blank', rel: 'noopener noreferrer' })} className={className} aria-label={file.title} draggable="false" onMouseEnter={point} onMouseLeave={leave} onFocus={point} onBlur={leave} {...drag}>
+    <a href={file.to} {...(file.external && { target: '_blank', rel: 'noopener noreferrer' })} className={className} aria-label={file.title} draggable={false} onMouseEnter={point} onMouseLeave={leave} onFocus={point} onBlur={leave} {...drag}>
       {img}
     </a>
   );
@@ -70,7 +70,7 @@ export default function AppsFolder({ cat, open, query, isHit, onToggle, onShowAl
     <div className={styles.folder} data-folder data-open={open || undefined}>
       <div className={styles.fInner}>
         <div className={styles.fBack} />
-        <ul ref={filesRef} className={styles.fFiles} inert={open ? undefined : ''} aria-label={`${cat.c} 파일`}>
+        <ul ref={filesRef} className={styles.fFiles} inert={!open} aria-label={`${cat.c} 파일`}>
           {shown.map((file, j) => {
             const t = j - (shown.length - 1) / 2;
             return (
@@ -83,19 +83,19 @@ export default function AppsFolder({ cat, open, query, isHit, onToggle, onShowAl
         <svg className={styles.fFront} viewBox="0 0 430 290" aria-hidden="true">
           <defs>
             <linearGradient id="fv-g" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#7d7d7b" stopOpacity=".86" />
-              <stop offset=".5" stopColor="#434342" stopOpacity=".95" />
-              <stop offset="1" stopColor="#161616" />
+              <stop offset="0" stop-color="#7d7d7b" stop-opacity=".86" />
+              <stop offset=".5" stop-color="#434342" stop-opacity=".95" />
+              <stop offset="1" stop-color="#161616" />
             </linearGradient>
           </defs>
-          <path d="M16 66 H146 C166 66 168 92 188 92 H398 C416 92 426 104 425 122 L416 256 C415 278 402 288 382 288 H48 C28 288 15 278 14 256 L2 84 C1 72 6 66 16 66 Z" fill="url(#fv-g)" stroke="#a9a9a6" strokeOpacity=".7" strokeWidth="1.2" />
+          <path d="M16 66 H146 C166 66 168 92 188 92 H398 C416 92 426 104 425 122 L416 256 C415 278 402 288 382 288 H48 C28 288 15 278 14 256 L2 84 C1 72 6 66 16 66 Z" fill="url(#fv-g)" stroke="#a9a9a6" stroke-opacity=".7" stroke-width="1.2" />
         </svg>
         <button type="button" className={styles.fTrigger} aria-expanded={open} aria-label={`${cat.c} 폴더, ${count}개${query ? ' 맞음' : ''}`} onClick={onToggle} />
         <div className={styles.fFoot}>
           <p className={clsx(styles.fLabel, query && hits === 0 && styles.miss)} aria-hidden="true">
             {active ? active.title : <>{cat.c} <span>/ {String(count).padStart(2, '0')}</span></>}
           </p>
-          <button type="button" className={styles.fMore} inert={open ? undefined : ''} onClick={onShowAll}>서류철에서 보기 →</button>
+          <button type="button" className={styles.fMore} inert={!open} onClick={onShowAll}>서류철에서 보기 →</button>
         </div>
       </div>
     </div>

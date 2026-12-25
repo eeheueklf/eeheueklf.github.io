@@ -1,0 +1,221 @@
+---
+// 프로젝트 하나: 색을 깐 화면, 아이콘 스티커, 만든 이유, 수치와 과정
+import { ExtLink } from '@/src/components/about/links.jsx';
+
+const { work } = Astro.props;
+const demo = work.links.find((link: { label: string }) => link.label.startsWith('Demo'));
+const label = (text: string) => text.replace(' ↗', '').replace('Demo', '사이트 열기');
+---
+
+<article class="sheet" id={work.id} style={`--tone:${work.tone}`} data-work>
+  <a class="stage" href={demo.href} target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+    <img src={work.image.src} alt="" width={work.image.width} height="608" />
+  </a>
+  <img class="sticker" src={work.icon} alt="" width="104" height="104" />
+  <div class="body">
+    <h2>{work.name} <small>{work.kind}</small></h2>
+    <p class="intro">{work.intro}</p>
+    <p class="meta">{work.role}, {work.period}<br />{work.stack.join(', ')}</p>
+    <p class="links">
+      {work.links.toReversed().map((link: { label: string; href: string }) => <ExtLink href={link.href}>{label(link.label)}</ExtLink>)}
+    </p>
+    <div class="cases">
+      {work.cases.map((item: Record<string, string>) => (
+        <section>
+          <p class="metric">{item.metric}{item.before && <span>{item.before}에서</span>}</p>
+          <p class="after"><span>{item.after}</span></p>
+          <h3>{item.title}</h3>
+          <p>{item.body}</p>
+          {item.learned && <p class="learned">{item.learned}</p>}
+          {item.post && <a class="post" href={item.post} aria-label={`${item.title} 과정 읽기`}>과정 읽기</a>}
+        </section>
+      ))}
+    </div>
+  </div>
+</article>
+
+<style>
+  .stage {
+    display: block;
+    height: 400px;
+    padding-top: 44px;
+    overflow: hidden;
+    border-radius: 12px 12px 0 0;
+    background: var(--tone);
+  }
+
+  .stage img {
+    display: block;
+    width: 78%;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 10px 10px 0 0;
+    box-shadow: 0 18px 40px -10px rgb(20 20 30 / 0.4);
+    transition: transform 0.35s cubic-bezier(0.2, 0.85, 0.2, 1);
+  }
+
+  /* 키보드까지 보이게 조금 작게 */
+  #tyle .stage img {
+    width: 64%;
+  }
+
+  .stage:hover img {
+    transform: translateY(-10px);
+  }
+
+  .sticker {
+    position: absolute;
+    top: 344px;
+    right: 36px;
+    width: 104px;
+    height: 104px;
+    object-fit: contain;
+    rotate: 9deg;
+    filter: drop-shadow(0 6px 8px rgb(0 0 0 / 0.22));
+    pointer-events: none;
+    transition: rotate 0.3s;
+  }
+
+  .sheet:hover .sticker {
+    rotate: -5deg;
+  }
+
+  .body {
+    padding: 34px 40px 40px;
+  }
+
+  h2 {
+    padding-right: 110px;
+    font-size: 34px;
+    letter-spacing: -0.03em;
+  }
+
+  h2 small {
+    margin-left: 6px;
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--pf-muted);
+  }
+
+  .intro {
+    max-width: 36em;
+    margin-top: 10px;
+    font-size: 17px;
+  }
+
+  .meta {
+    margin: 12px 0 8px;
+    font-size: 15px;
+    color: var(--pf-muted);
+  }
+
+  .links {
+    display: flex;
+    gap: 20px;
+  }
+
+  .cases {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 28px;
+    padding-top: 28px;
+    border-top: 1px solid var(--pf-line);
+  }
+
+  .metric {
+    font-size: 15px;
+    color: var(--pf-muted);
+  }
+
+  .metric span {
+    margin-left: 8px;
+  }
+
+  .after {
+    margin: 2px 0 14px;
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.04em;
+  }
+
+  .after span {
+    padding-right: 4px;
+    background: linear-gradient(transparent 66%, var(--pf-mark) 66% 94%, transparent 94%);
+  }
+
+  h3 {
+    margin-bottom: 6px;
+    font-size: 18px;
+  }
+
+  .learned {
+    margin-top: 10px;
+    font-weight: 600;
+  }
+
+  .post {
+    display: inline-block;
+    margin-top: 10px;
+  }
+
+  @media (max-width: 900px) {
+    .stage {
+      height: 232px;
+      padding-top: 26px;
+    }
+
+    .stage img {
+      width: 84%;
+    }
+
+    .sticker {
+      top: 196px;
+      right: 18px;
+      width: 72px;
+      height: 72px;
+    }
+
+    .body {
+      padding: 24px 20px 28px;
+    }
+
+    h2 {
+      padding-right: 72px;
+      font-size: 28px;
+    }
+
+    h2 small {
+      display: block;
+      margin: 2px 0 0;
+    }
+
+    .cases {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 36px;
+      margin-top: 24px;
+      padding-top: 22px;
+    }
+
+    .after {
+      font-size: 40px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stage img,
+    .sticker {
+      transition: none;
+    }
+
+    .stage:hover img {
+      transform: none;
+    }
+
+    .sheet:hover .sticker {
+      rotate: 9deg;
+    }
+  }
+</style>

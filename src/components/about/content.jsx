@@ -1,4 +1,4 @@
-// /about 계열 페이지가 함께 쓰는 내용. 문장·수치는 여기 한 곳에만 둔다.
+// 이력서(/resume)의 내용. 이름·링크·기간·스택은 포트폴리오(/about)도 여기서 가져다 쓴다 (portfolio/stories.js).
 import { ExtLink } from './links';
 import styles from './content.module.css';
 
@@ -25,7 +25,7 @@ export const PROJECTS = [
     id: 'ddingtown',
     name: '띵타운',
     icon: '/img/apps/ddingtown.svg',
-    image: { src: '/img/resume/ddingtown-calculator.webp', alt: '띵타운 제작 계산기 화면' },
+    image: { src: '/img/resume/ddingtown-calculator.webp', width: 768, alt: '띵타운 제작 계산기 화면' },
     sub: '띵타이쿤(게임) 유틸리티 사이트 · 개인 프로젝트 (기획/개발/운영) · 2026.05 - 운영 중',
     stack: ['Next.js', 'TypeScript', 'Supabase', 'Tailwind CSS', 'Vercel', 'Cloudflare R2', 'Discord OAuth 2.0', 'Jest'],
     desc: '마인크래프트 서버 띵타이쿤의 아이템 조합 계산기, 아이템 시세, 수익 영수증 등을 제공하는 웹사이트입니다. 2026년 6월 28일부터 5개월간 누적 방문자 3.8만 명, 최고 DAU 778명을 기록했습니다.',
@@ -45,7 +45,7 @@ export const PROJECTS = [
     id: 'noiton',
     name: 'Noiton',
     icon: '/img/apps/noiton.webp',
-    image: { src: '/img/resume/noiton-home.webp', alt: 'Noiton 메인 화면' },
+    image: { src: '/img/resume/noiton-home.webp', width: 965, alt: 'Noiton 메인 화면' },
     sub: '노션 템플릿 공유 서비스 · 개인 프로젝트 (기획/개발) · 2026.01 - 2026.03 (2026.12 성능 개선)',
     stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Supabase', 'NextAuth(Google)', 'TanStack Query'],
     desc: '노션 템플릿을 탐색하고 공유할 수 있는 플랫폼입니다. 템플릿을 카테고리별로 탐색하고, Google 로그인 후 직접 템플릿을 등록하거나 마음에 드는 템플릿을 좋아요로 저장할 수 있습니다.',
@@ -64,7 +64,7 @@ export const PROJECTS = [
     id: 'tyle',
     name: 'TYLE',
     icon: '/img/apps/tyle.svg',
-    image: { src: '/img/resume/tyle-typing.webp', alt: 'TYLE 타자 연습 화면' },
+    image: { src: '/img/resume/tyle-typing.webp', width: 768, alt: 'TYLE 타자 연습 화면' },
     sub: '한국어 타자 연습 플랫폼 · 2인 팀 프로젝트 (Frontend) · 2025.07 - 2025.10 (2026.01 - 2026.12 개선)',
     stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Hangul.js', 'Web Audio API', 'Jest'],
     desc: '한국어 문장으로 타자를 연습하고 타수와 정확도를 확인하는 타자 연습 플랫폼입니다.',

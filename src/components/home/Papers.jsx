@@ -6,16 +6,16 @@ import styles from './Papers.module.css';
 const FOLD_STEP = 4;
 const FOLDS = 3;
 
-// 이력서 칸의 A4 종이. children: 이력서 미리보기
-export function ResumeSheet({ docRef, children }) {
+// 포트폴리오 칸의 종이. children: 포트폴리오 미리보기
+export function PortfolioSheet({ docRef, children }) {
   return (
     <>
-      {/* 이력서 안에도 링크가 있어 a 로 감싸면 a 가 겹친다 (브라우저가 HTML 을 고쳐 hydration 이 깨진다). 링크는 종이 위에 덮는다 */}
+      {/* 미리보기를 a 로 감싸지 않고 링크를 종이 위에 덮는다 (안에 링크가 생겨도 a 가 겹치지 않게) */}
       <div ref={docRef} data-pull className={clsx(styles['fh-sheet'], styles['fh-doc'])}>
         <div className={styles['fh-doc-scale']} aria-hidden="true" inert>
           {children}
         </div>
-        <a href="/about" draggable={false} data-pull-link className={styles['fh-doc-link']} aria-label="이력서 전체 보기" />
+        <a href="/about" draggable={false} data-pull-link className={styles['fh-doc-link']} aria-label="포트폴리오 전체 보기" />
         <span className={styles['fh-preview']} data-preview aria-hidden="true"><i /></span>
       </div>
       <div className={styles['fh-last']} />

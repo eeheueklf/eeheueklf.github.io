@@ -1,4 +1,4 @@
-// /about — 화면에서는 A4 폭의 종이로 보이고, Ctrl+P('PDF로 저장')로 그대로 A4 PDF 가 나온다.
+// /resume — 화면에서는 A4 폭의 종이로 보이고, Ctrl+P('PDF로 저장')로 그대로 A4 PDF 가 나온다.
 // 글 중심: 이름 → 정보·기간 → 소개 → 스택 → 항목 → 링크. 쪽은 손으로 나누지 않고 흐르는 대로 나뉜다
 // (항목 하나는 갈라지지 않고, 제목은 바로 아래 내용과 붙어 다닌다).
 import { CONTACTS, ExtLink } from './links';
@@ -51,7 +51,7 @@ function Rows({ items }) {
   ));
 }
 
-// children: 실시간 요소(about.astro 가 섬으로 넣는 LiveStatus). 홈의 미리보기는 PDF 처럼 빼고 그린다
+// children: 실시간 요소(resume.astro 가 섬으로 넣는 LiveStatus). 인쇄·PDF 에는 없다
 export function ResumePaper({ children }) {
   return (
         <div className={styles.paper}>
@@ -79,15 +79,6 @@ export function ResumePaper({ children }) {
             <Rows items={ACTIVITIES} />
           </Section>
         </div>
-  );
-}
-
-// 홈 서류철의 '이력서' 칸: 좁은 화면에서도 A4 배치 그대로(fluid 없음)
-export function ResumePreview() {
-  return (
-    <div className={`${styles.desk} ${styles.preview}`}>
-      <ResumePaper />
-    </div>
   );
 }
 

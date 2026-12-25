@@ -1,0 +1,63 @@
+/* ── 종이가 글로 펼쳐지는 전환 (cross-document view transition) ──
+   서류철의 종이와 글의 제목 칸이 같은 이름(paper)이라 브라우저가 둘 사이를 이어 준다.
+   홈 쪽 이름은 src/pages/index.astro 가 누른 종이에만 붙인다. 전환을 켜는 규칙은 Base.astro 의 head 에 있다.
+   지원하지 않는 브라우저는 그냥 넘어간다 */
+
+::view-transition-group(paper),
+::view-transition-group(paper-title) {
+  animation-duration: 0.65s;
+  animation-timing-function: cubic-bezier(0.45, 0, 0.12, 1);
+}
+
+::view-transition-group(paper) {
+  overflow: clip;
+  border-radius: 14px;
+  background: var(--sheet);
+  box-shadow: 0 18px 40px -18px rgba(30, 28, 24, 0.35);
+}
+
+/* 크기가 달라도 글자가 늘어나지 않게 왼쪽 위에 맞춘다 */
+::view-transition-old(paper),
+::view-transition-new(paper) {
+  height: 100%;
+  object-fit: none;
+  object-position: 0 0;
+}
+
+/* 종이가 뽑혀 나오는 동안 배경은 조금 더 천천히 바뀐다 */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.45s;
+}
+
+/* ── 불 켜고 끄기: 화면 전체를 한 장으로 찍어 동그랗게 자른다 (자리와 크기는 Lamp.astro) ── */
+
+html[data-lights] * {
+  view-transition-name: none !important;
+}
+
+html[data-lights]::view-transition-old(root),
+html[data-lights]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* 새 화면이 위에 놓이므로, 움직임이 한 장면이라도 늦으면 통째로 비쳐 번쩍인다. 그래서 처음부터 가려 둔다 */
+html[data-lights='on']::view-transition-new(root) {
+  clip-path: circle(0 at var(--lamp-at));
+  animation: lights 0.62s cubic-bezier(0.5, 0, 0.2, 1) both;
+}
+
+html[data-lights='off']::view-transition-old(root) {
+  z-index: 1;
+  animation: lights 0.62s cubic-bezier(0.8, 0, 0.5, 1) both reverse;
+}
+
+@keyframes lights {
+  from { clip-path: circle(0 at var(--lamp-at)); }
+  to { clip-path: circle(var(--lamp-r) at var(--lamp-at)); }
+}
+
+html[data-lights='off']::view-transition-new(root) {
+  z-index: 0;
+}

@@ -9,7 +9,7 @@ export const permalink = (post: Post) => `/blog/${post.id}`;
 export const categoryOf = (post: Post): string | undefined =>
   CATEGORIES.find(category => post.id.startsWith(`${category.folder}/`))?.name;
 
-// 최신순. 번호(No.)는 이 순서로 매긴다.
+// 최신순. 번호(No.)는 이 순서로 매긴다 (format.ts 의 fileNumber).
 // draft 는 개발 서버에서만 보인다. 제목·날짜 없는 초안은 주소·0 날짜로 채운다
 export async function getPosts(): Promise<Post[]> {
   const entries = await getCollection('blog', entry => import.meta.env.DEV || !entry.data.draft);
@@ -17,8 +17,6 @@ export async function getPosts(): Promise<Post[]> {
     .map(entry => ({ ...entry, data: { ...entry.data, title: entry.data.title ?? entry.id, date: entry.data.date ?? new Date(0) } }))
     .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 }
-
-export const fileNumber = (index: number, total: number) => `No.${String(total - index).padStart(3, '0')}`;
 
 const ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', '#x26': '&', '#x3C': '<', '#x27': "'", '#39': "'" };
 
@@ -60,6 +58,3 @@ export function readingMinutes(post: Post) {
   const text = (post.rendered?.html ?? '').replace(/<[^>]+>/g, '').replace(/\s+/g, '');
   return Math.max(1, Math.round(text.length / 500));
 }
-
-const pad = (n: number) => String(n).padStart(2, '0');
-export const formatDate = (date: Date) => `${date.getFullYear()}.${pad(date.getMonth() + 1)}.${pad(date.getDate())}`;

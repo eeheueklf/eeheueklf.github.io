@@ -1,5 +1,5 @@
 // 폰트에서 이 사이트가 쓰는 글자만 남긴다. 한글 폰트는 굵기 하나가 수백 KB라 통째로 받으면 홈이 4.8MB 가 된다.
-// 원본(fonts/, galmuri 패키지) → src/generated/fonts/*.woff2 + fonts.css (gitignore). global.css 가 불러온다.
+// 원본(fonts/, galmuri 패키지) → src/generated/fonts/*.woff2 + fonts.css (gitignore). src/styles/fonts.css 가 불러온다.
 import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { glob, mkdir, readFile, rm, writeFile } from 'node:fs/promises';

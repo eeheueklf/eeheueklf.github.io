@@ -1,0 +1,75 @@
+/* 색·글꼴·크기 값. --ifm-* 는 Infima 가 읽는 이름이다 */
+
+:root {
+  --background-color: #fcfcfc;
+  --ink: 0 0 0;          /* 선·옅은 글자: rgb(var(--ink) / 투명도) */
+  --text: #2f353e;       /* 본문 */
+  --strong: #191f28;     /* 제목 */
+  --muted: rgba(0, 0, 0, 0.6); /* 날짜·번호·목차 같은 작은 글자 */
+  --sheet: #f7f7f7;      /* 제목 칸·상자·카드 같은 종이 */
+  --sheet-lit: #fff;     /* 가리킨 종이 */
+
+  --ifm-color-primary: #000000;
+
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+  --ifm-font-family-base: 'Pretendard', -apple-system;
+  --ifm-heading-font-family: 'A2z';
+
+  /* 스크롤바 */
+  --hiri-scroll-bar: #9e9e9e;
+
+  /* 본문 글 간격 */
+  --ifm-leading-desktop: 1.25;
+
+  /* 구분선 */
+  --ifm-hr-margin-vertical: 3rem;
+
+  /* 목록 */
+  --ifm-list-item-margin: 0;
+
+  /* 코드 블록 */
+  --ifm-font-family-monospace: "JetBrains Mono", 'Courier New', 'Pretendard', monospace;
+  --ifm-pre-padding: 1.5rem;
+
+  --code-text-color: #d63d2c;
+
+  /* 코드 */
+  --ifm-code-font-size: 14px;
+  --ifm-code-padding-vertical: 0.1em;
+  --ifm-code-padding-horizontal: 0.4em;
+  --ifm-code-border-radius: 10px;
+
+  /* 마크 */
+  --mark-highlight-shadow: #8cff3c80;
+
+  /* 하이퍼링크 */
+  --ifm-link-color: #1e90ff;
+
+  /* 폰트 */
+  --ifm-container-width: 720px;
+  --ifm-container-width-xl: 720px;
+  --ifm-font-size-base: 16px;
+
+  --ifm-h1-font-size: 32px;
+}
+
+/* 불을 끈 화면 (전등 줄: src/components/Lamp.astro) */
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --background-color: #171717;
+  --ifm-background-color: #171717;
+  --ink: 255 255 255;
+  --text: #e6e6e6;
+  --strong: #fafafa;
+  --muted: #b9b9b9;
+  --sheet: #252525;
+  --sheet-lit: #313131;
+  --ifm-color-primary: #fff;
+  --ifm-font-color-base: #e6e6e6;
+  --ifm-heading-color: #fafafa;
+  --ifm-link-color: #7cbcff;
+  --docusaurus-highlighted-code-line-bg: rgba(255, 255, 255, 0.1);
+  --code-text-color: #ffb3a7;
+  --mark-highlight-shadow: #8cff3c4d;
+  --hiri-scroll-bar: #555555;
+}

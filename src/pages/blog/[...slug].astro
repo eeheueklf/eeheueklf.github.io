@@ -1,7 +1,8 @@
 ---
 import { render } from 'astro:content';
 import Base from '@/src/layouts/Base.astro';
-import { getPosts, permalink, categoryOf, fileNumber, formatDate, excerpt, readingMinutes } from '@/src/lib/posts';
+import { getPosts, permalink, categoryOf, excerpt, readingMinutes } from '@/src/lib/posts';
+import { fileNumber, formatDate } from '@/src/lib/format';
 import frame from '@/src/components/post/Post.module.css';
 import header from '@/src/components/post/Header.module.css';
 import info from '@/src/components/post/Info.module.css';

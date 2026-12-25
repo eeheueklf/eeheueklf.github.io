@@ -1,0 +1,25 @@
+/* 위쪽 막대 */
+.fh-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:12px 32px;font:400 12px/18px var(--fh-px);letter-spacing:0;color:#4c4c49}
+.fh-brand{margin:0 auto 0 0}
+.fh-brand b{font-weight:400;color:var(--fh-ink)}
+.fh-view{display:flex;gap:16px}
+.fh-view>*{display:flex;align-items:center;height:44px;padding:0 2px;border:0;background:none;cursor:pointer}
+.fh-view>[aria-pressed=true]{color:var(--fh-ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.fh-find{position:relative;flex:0 1 240px;min-width:140px}
+.fh-none{position:absolute;left:2px;top:calc(100% + 6px);margin:0;color:var(--fh-ink)}
+.fh-search{width:100%;height:44px;padding:0 2px;border:0;border-bottom:1px solid var(--fh-ink);border-radius:0;background:none;color:var(--fh-ink)}
+.fh-search::placeholder{color:#4c4c49;opacity:1}
+.fh-search:focus,.fh-search:focus-visible{outline:none;border-radius:0}
+@media (max-width:1100px){.fh-keys{display:none}}
+@media (max-width:700px) {
+  .fh-brand{flex:0 0 100%}
+  .fh-bar{row-gap:0;justify-content:flex-start}
+  .fh-find{flex:1 1 0;min-width:0}
+  .fh-search{font-size:16px} /* iOS 는 16px 보다 작은 입력칸에 초점이 가면 화면을 확대한다 */
+}
+/* 전등 줄이 걸릴 자리 */
+.fh-bar{padding-right:52px}
+@media (max-width:700px){.fh-bar{padding-right:0}.fh-find{margin-right:44px}}
+
+/* 불을 끈 화면 */
+:global(html[data-theme='dark']) .fh-bar,:global(html[data-theme='dark']) .fh-search::placeholder{color:#c3c3c3}

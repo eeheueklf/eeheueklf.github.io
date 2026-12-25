@@ -101,8 +101,6 @@
   padding: 18mm;
   background: #fff;
   border: 1px solid #141414;
-  --px: 18mm; /* 종이 여백. 사례 쪽 사이의 띠가 이 값만큼 밖으로 나간다 */
-  --py: 18mm;
 }
 
 /* 홈 서류철 미리보기: 책상 여백·배경 없이 종이만 */
@@ -383,12 +381,9 @@
   color: var(--mu);
 }
 
-/* 좁은 화면에서는 종이 폭을 화면에 맞춘다 (인쇄에는 영향 없음) */
-/* 좁은 화면에서 종이를 화면 폭에 맞춘다 — /about 에만(.fluid). 홈의 미리보기는 A4 그대로 */
+/* 좁은 화면에서 종이를 화면 폭에 맞춘다 — /about 에만(.fluid). 홈의 미리보기는 A4 그대로 (인쇄에는 영향 없음) */
 @media screen and (max-width: 840px) {
   .fluid .paper {
-    --px: 16px;
-    --py: 20px;
     width: auto;
     min-height: 0;
     margin: 0 12px;

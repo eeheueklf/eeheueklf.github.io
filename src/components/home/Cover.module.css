@@ -1,0 +1,49 @@
+/* 표지: 로고, 지금 칸 설명, 구멍으로 보이는 최근 글 */
+/* 칸이 여닫히는 동안 표지가 계속 밀려 내려간다. 따로 층으로 두어 큰 그림자를 프레임마다 다시 그리지 않게 한다 */
+.fh-cover{user-select:none;-webkit-user-select:none;will-change:transform;position:relative;margin-top:calc(-34px + var(--b,0px));height:340px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.2)) drop-shadow(0 26px 26px rgba(30,28,24,.24))}
+.fh-cover-paper{position:absolute;left:40px;right:34px;top:26px;height:130px;border-radius:3px;background:#fff;box-shadow:0 -3px 0 #f6f0d4,0 -6px 0 #dfe8f1;color:var(--fh-ink-soft)}
+.fh-cover-paper span{position:absolute;right:24px;top:36px}
+.fh-cover-edge,.fh-cover-face{position:absolute;inset:0;clip-path:polygon(0.0px 16.0px,0.3px 12.3px,1.0px 9.0px,2.3px 6.3px,4.0px 4.0px,6.3px 2.3px,9.0px 1.0px,12.3px 0.3px,16.0px 0.0px,20.0px 0.0px,23.3px 0.2px,26.1px 0.9px,28.5px 2.0px,30.5px 3.5px,32.0px 5.5px,33.1px 7.9px,33.8px 10.7px,34.0px 14.0px,34.0px 26.0px,34.2px 29.3px,34.9px 32.1px,36.0px 34.5px,37.5px 36.5px,39.5px 38.0px,41.9px 39.1px,44.7px 39.8px,48.0px 40.0px,calc(100% - 126.0px) 40.0px,calc(100% - 122.7px) 40.2px,calc(100% - 119.9px) 40.9px,calc(100% - 117.5px) 42.0px,calc(100% - 115.5px) 43.5px,calc(100% - 114.0px) 45.5px,calc(100% - 112.9px) 47.9px,calc(100% - 112.2px) 50.7px,calc(100% - 112.0px) 54.0px,calc(100% - 112.0px) 86.0px,calc(100% - 111.7px) 90.2px,calc(100% - 110.9px) 93.9px,calc(100% - 109.5px) 97.0px,calc(100% - 107.5px) 99.5px,calc(100% - 105.0px) 101.5px,calc(100% - 101.9px) 102.9px,calc(100% - 98.2px) 103.7px,calc(100% - 94.0px) 104.0px,calc(100% - 60.0px) 104.0px,calc(100% - 55.8px) 103.7px,calc(100% - 52.1px) 102.9px,calc(100% - 49.0px) 101.5px,calc(100% - 46.5px) 99.5px,calc(100% - 44.5px) 97.0px,calc(100% - 43.1px) 93.9px,calc(100% - 42.3px) 90.2px,calc(100% - 42.0px) 86.0px,calc(100% - 42.0px) 14.0px,calc(100% - 41.8px) 10.7px,calc(100% - 41.1px) 7.9px,calc(100% - 40.0px) 5.5px,calc(100% - 38.5px) 3.5px,calc(100% - 36.5px) 2.0px,calc(100% - 34.1px) 0.9px,calc(100% - 31.3px) 0.2px,calc(100% - 28.0px) 0.0px,calc(100% - 16.0px) 0.0px,calc(100% - 12.3px) 0.3px,calc(100% - 9.0px) 1.0px,calc(100% - 6.3px) 2.3px,calc(100% - 4.0px) 4.0px,calc(100% - 2.3px) 6.3px,calc(100% - 1.0px) 9.0px,calc(100% - 0.3px) 12.3px,calc(100% - 0.0px) 16.0px,calc(100% - 0.0px) calc(100% - 30.0px),calc(100% - 0.5px) calc(100% - 23.0px),calc(100% - 1.9px) calc(100% - 16.9px),calc(100% - 4.2px) calc(100% - 11.7px),calc(100% - 7.5px) calc(100% - 7.5px),calc(100% - 11.7px) calc(100% - 4.2px),calc(100% - 16.9px) calc(100% - 1.9px),calc(100% - 23.0px) calc(100% - 0.5px),calc(100% - 30.0px) calc(100% - 0.0px),30.0px calc(100% - 0.0px),23.0px calc(100% - 0.5px),16.9px calc(100% - 1.9px),11.7px calc(100% - 4.2px),7.5px calc(100% - 7.5px),4.2px calc(100% - 11.7px),1.9px calc(100% - 16.9px),0.5px calc(100% - 23.0px),0.0px calc(100% - 30.0px))}
+.fh-cover-edge{background:#3d3d3c}
+.fh-cover-edge,.fh-cover-face{cursor:pointer}
+.fh-cover-face{top:1.5px;background:linear-gradient(160deg,#222221,#151515 60%)}
+.fh-logo{position:absolute;left:clamp(22px,3.6vw,44px);bottom:clamp(24px,3.2vw,38px);margin:0;font-family:var(--fh-px);font-size:36px;line-height:1;font-weight:700;letter-spacing:0;color:#fff} /* Galmuri11 Bold는 12px 배수 */
+.fh-meta{position:absolute;right:clamp(22px,3.6vw,44px);bottom:clamp(22px,3vw,35px);margin:0;font:400 12px/18px var(--fh-px);letter-spacing:0;text-align:right;color:#c4c4c0}
+.fh-meta b{font-weight:400;color:#fff}
+.fh-toggle{position:absolute;inset:110px 0 0;padding:0;border:0;border-radius:0 0 30px 30px;background:none;cursor:pointer}
+.fh-grip{position:absolute;left:50%;top:36%;width:300px;height:96px;margin-left:-150px;background:#cfcdc8;clip-path:polygon(42.0px 2.0px,45.6px 2.1px,49.2px 2.4px,52.8px 2.9px,56.4px 3.4px,60.0px 3.9px,63.6px 4.3px,67.2px 4.5px,70.8px 4.5px,74.4px 4.3px,78.0px 3.9px,81.6px 3.4px,85.2px 2.9px,88.8px 2.4px,92.4px 2.1px,96.0px 2.0px,99.6px 2.1px,103.2px 2.4px,106.8px 2.9px,110.4px 3.4px,114.0px 3.9px,117.6px 4.3px,121.2px 4.5px,124.8px 4.5px,128.4px 4.3px,132.0px 3.9px,135.6px 3.4px,139.2px 2.9px,142.8px 2.4px,146.4px 2.1px,150.0px 2.0px,153.6px 2.1px,157.2px 2.4px,160.8px 2.9px,164.4px 3.4px,168.0px 3.9px,171.6px 4.3px,175.2px 4.5px,178.8px 4.5px,182.4px 4.3px,186.0px 3.9px,189.6px 3.4px,193.2px 2.9px,196.8px 2.4px,200.4px 2.1px,204.0px 2.0px,207.6px 2.1px,211.2px 2.4px,214.8px 2.9px,218.4px 3.4px,222.0px 3.9px,225.6px 4.3px,229.2px 4.5px,232.8px 4.5px,236.4px 4.3px,240.0px 3.9px,243.6px 3.4px,247.2px 2.9px,250.8px 2.4px,254.4px 2.1px,258.0px 2.0px,258.0px 2.0px,263.5px 2.4px,268.9px 3.4px,274.1px 5.1px,279.0px 7.5px,283.6px 10.5px,287.7px 14.0px,291.3px 18.0px,294.4px 22.5px,296.8px 27.3px,298.6px 32.4px,299.6px 37.6px,300.0px 43.0px,299.6px 48.4px,298.6px 53.6px,296.8px 58.7px,294.4px 63.5px,291.3px 68.0px,287.7px 72.0px,283.6px 75.5px,279.0px 78.5px,274.1px 80.9px,268.9px 82.6px,263.5px 83.6px,258.0px 84.0px,258.0px 84.0px,254.4px 84.3px,250.8px 85.3px,247.2px 86.8px,243.6px 88.4px,240.0px 90.0px,236.4px 91.2px,232.8px 91.9px,229.2px 91.9px,225.6px 91.2px,222.0px 90.0px,218.4px 88.4px,214.8px 86.8px,211.2px 85.3px,207.6px 84.3px,204.0px 84.0px,200.4px 84.3px,196.8px 85.3px,193.2px 86.8px,189.6px 88.4px,186.0px 90.0px,182.4px 91.2px,178.8px 91.9px,175.2px 91.9px,171.6px 91.2px,168.0px 90.0px,164.4px 88.4px,160.8px 86.8px,157.2px 85.3px,153.6px 84.3px,150.0px 84.0px,146.4px 84.3px,142.8px 85.3px,139.2px 86.8px,135.6px 88.4px,132.0px 90.0px,128.4px 91.2px,124.8px 91.9px,121.2px 91.9px,117.6px 91.2px,114.0px 90.0px,110.4px 88.4px,106.8px 86.8px,103.2px 85.3px,99.6px 84.3px,96.0px 84.0px,92.4px 84.3px,88.8px 85.3px,85.2px 86.8px,81.6px 88.4px,78.0px 90.0px,74.4px 91.2px,70.8px 91.9px,67.2px 91.9px,63.6px 91.2px,60.0px 90.0px,56.4px 88.4px,52.8px 86.8px,49.2px 85.3px,45.6px 84.3px,42.0px 84.0px,42.0px 84.0px,36.5px 83.6px,31.1px 82.6px,25.9px 80.9px,21.0px 78.5px,16.4px 75.5px,12.3px 72.0px,8.7px 68.0px,5.6px 63.5px,3.2px 58.7px,1.4px 53.6px,0.4px 48.4px,0.0px 43.0px,0.4px 37.6px,1.4px 32.4px,3.2px 27.3px,5.6px 22.5px,8.7px 18.0px,12.3px 14.0px,16.4px 10.5px,21.0px 7.5px,25.9px 5.1px,31.1px 3.4px,36.5px 2.4px,42.0px 2.0px)}
+.fh-grip-paper{position:absolute;inset:0 0 -10px;padding:17px 34px 0 40px;background:#fff;color:var(--fh-ink)!important;line-height:17px;transition:transform .35s var(--fh-ease)}
+.fh-grip:hover .fh-grip-paper{transform:translateY(-7px)}
+.fh-grip-paper small{display:block;font-size:12px;color:var(--fh-ink-soft)}
+.fh-grip-paper b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-weight:400}
+.fh-grip svg{position:absolute;left:0;top:0;pointer-events:none}
+.fh-toggle:focus-visible,.fh-grip:focus-visible{outline-color:var(--fh-lime)}
+.fh-grip:focus-visible .fh-grip-paper{background:var(--fh-lime)}
+@media (max-width:700px) {
+  .fh-logo{font-size:24px}
+  .fh-grip{top:32%}
+}
+@media (max-width:380px){.fh-logo{left:18px}.fh-meta{right:16px;letter-spacing:-.5px}}
+@media (prefers-reduced-motion:reduce){.fh-grip-paper{transition:none}}
+.fh-cover a{-webkit-user-drag:none}
+
+/* 표지 구멍의 최근 글: 구멍은 그대로 두고 안쪽 종이만 올라온다 */
+.fh-grip-more{display:block;visibility:hidden;margin-top:12px;white-space:normal}
+.fh-grip-more>span{display:-webkit-box;height:102px;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden}
+.fh-grip-more i{display:inline-block;margin-top:8px;padding:0 6px;border-radius:3px;font-style:normal;line-height:20px;color:var(--fh-muted);background:rgba(0,0,0,.05)}
+.fh-grip-more i::before{content:'↑ 더 당기면 열려요'}
+.fh-grip[data-pulled='open'] .fh-grip-more i{background:var(--fh-lime);color:var(--fh-ink)}
+.fh-grip[data-pulled='open'] .fh-grip-more i::before{content:'놓으면 열려요'}
+.fh-grip[data-pulled]{cursor:grabbing}
+.fh-grip[data-pulled] .fh-grip-more{visibility:visible}
+.fh-grip[data-pulled] .fh-grip-paper{bottom:auto;height:360px;transform:translateY(calc(var(--pull,0px)*-1));transition:none}
+.fh-grip[data-pulled='back'] .fh-grip-paper{transition:transform .36s cubic-bezier(.3,.9,.3,1)}
+
+/* 불을 끈 화면 */
+:global(html[data-theme='dark']) .fh-grip-more i{background:rgba(255,255,255,.1)}
+:global(html[data-theme='dark']) :is(.fh-cover-paper,.fh-grip-paper){background:#3b3b3b}
+:global(html[data-theme='dark']) .fh-cover-paper{box-shadow:0 -3px 0 #4e4e4e,0 -6px 0 #424242}
+:global(html[data-theme='dark']) .fh-cover-edge{background:#5c5c5c}
+:global(html[data-theme='dark']) .fh-cover-face{background:linear-gradient(160deg,#2b2b2b,#1f1f1f 60%)}
+/* 형광 연두는 불을 꺼도 그대로라 그 위 글자는 늘 검정 */
+:global(html[data-theme='dark']) :is(.fh-grip[data-pulled='open'] .fh-grip-more i,.fh-grip:focus-visible .fh-grip-paper){--fh-ink:#161616;--fh-ink-soft:#2a2b2b;--fh-muted:#3f4a30;background:var(--fh-lime);color:#161616}

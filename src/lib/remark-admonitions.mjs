@@ -1,6 +1,6 @@
 import { visit } from 'unist-util-visit';
 
-// :::note … ::: 상자를 Docusaurus 때와 같은 구조·클래스로 (global.css 의 .admonition 규칙이 이 모양을 꾸민다). 아이콘 없이, 제목이 있을 때만 제목 줄을 둔다
+// :::note … ::: 상자를 Docusaurus 때와 같은 구조·클래스로 (src/styles/markdown.css 의 .admonition 규칙이 이 모양을 꾸민다). 아이콘 없이, 제목이 있을 때만 제목 줄을 둔다
 export const ADMONITIONS = {
   note: { alert: 'secondary' },
   tip: { alert: 'success' },

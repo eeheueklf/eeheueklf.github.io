@@ -1,0 +1,62 @@
+/* 칸 하나 */
+.fh-pocket{position:relative;padding-top:42px}
+.fh-film{position:absolute;left:0;right:0;top:0;bottom:-10px;border-radius:10px 10px 0 0;
+  background:linear-gradient(180deg,rgba(255,255,255,.44),rgba(206,215,222,.4) 60px,rgba(206,215,222,.46));
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.95),inset 0 0 0 1px rgba(255,255,255,.55),0 0 0 1px rgba(60,68,76,.2),0 -5px 12px -4px rgba(40,46,54,.13)}
+
+/* 옆면 주름: 세 겹 */
+.fh-side{position:absolute;top:2px;bottom:-4px;width:var(--fh-pleat)}
+.fh-side.is-l{right:calc(100% - 2px)}
+.fh-side.is-r{left:calc(100% - 2px);transform:scaleX(-1)}
+.fh-side i{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.66),rgba(150,162,172,.34) 50%,rgba(104,116,128,.38) 50%,rgba(226,232,236,.5))}
+.fh-side i:nth-child(1){clip-path:polygon(100% 0,0 50%,100% 100%)}
+.fh-side i:nth-child(2){clip-path:polygon(100% 0,34% 50%,100% 100%)}
+.fh-side i:nth-child(3){clip-path:polygon(100% 0,66% 50%,100% 100%)}
+
+/* 닫힌 칸에 비치는 종이 */
+.fh-peek{position:absolute;left:var(--fh-pad);right:var(--fh-pad);top:7px;height:calc(59px + var(--b,0px));overflow:hidden;border-radius:4px 4px 0 0;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity 0s}
+.fh-peek span{position:absolute;inset:5px 0 0;background:var(--p);box-shadow:0 -1px 3px rgba(0,0,0,.14);filter:blur(1.1px);transition:filter .35s cubic-bezier(.2,.8,.2,1)}
+/* 열면 흐린 종이가 또렷해지며 첫 문서 종이 자리로 내려가고, 펼쳐진 문서 종이가 덮은 뒤 숨는다 */
+.fh-pocket.is-open .fh-peek{transform:translateY(12px);opacity:0;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity 0s .45s}
+.fh-pocket.is-open .fh-peek span{filter:none}
+
+/* 탭: 버튼은 46px, 눈에 보이는 부분은 32px */
+.fh-tab{position:absolute;z-index:1;top:-31px;left:calc(18px + (100% - 36px - var(--fh-tab-w))*var(--i)/var(--last));width:var(--fh-tab-w);height:46px;padding:0;border:0;background:none;cursor:pointer}
+.fh-tab span{position:absolute;inset:0 0 auto;height:32px;padding:5px 5px 0;display:flex;border-radius:9px 9px 0 0;
+  background:rgba(226,233,238,.5);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 0 0 1px rgba(255,255,255,.55),0 0 0 1px rgba(60,68,76,.2);clip-path:inset(-10px -10px 0 -10px);
+  font:400 12px/20px var(--fh-px);letter-spacing:0;white-space:nowrap}
+.fh-tab b{flex:1;display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;padding:0 8px;border-radius:2px;background:#fff;box-shadow:0 0 0 .75px rgba(60,60,56,.12);font-weight:400;transition:background .3s}
+.fh-tab em{font:inherit}
+.fh-tab.is-blank{cursor:default;pointer-events:none}
+.fh-pocket.is-open .fh-tab b{background:var(--fh-lime)}
+
+/* 펼쳐지는 부분 */
+/* 펼친 높이·margin-top 은 pocket-spring.js 가 용수철로 매 프레임 쓴다 (열면 margin-top -30px) */
+.fh-open{position:relative;visibility:hidden}
+.fh-pocket.is-open .fh-open{visibility:visible}
+.fh-clip{height:0;min-height:0;overflow:hidden}
+.fh-papers{position:relative;padding:12px var(--fh-pad) 0}
+@media (max-width:700px) {
+  .fh-tab em{display:none}
+  .fh-tab b{justify-content:center;padding:0 4px}
+}
+@media (prefers-reduced-motion:reduce){.fh-open,.fh-tab b,.fh-peek,.fh-peek span{transition:none}}
+
+.fh-tab{user-select:none;-webkit-user-select:none}
+/* 모두 닫힌 채 포인터를 올리면 칸 사이가 --b 만큼 벌어진다 */
+.fh-pocket+.fh-pocket{margin-top:var(--b,0px)}
+/* 당기는 동안만 칸 위로 삐져나올 수 있게 (아래쪽은 그대로 자른다) */
+.fh-open[data-pulling]{z-index:1}
+.fh-open[data-pulling] .fh-clip{overflow:visible;clip-path:inset(-600px -60px 0)}
+.fh-tab.is-miss span{color:var(--fh-muted)}
+
+/* 불을 끈 화면 */
+:global(html[data-theme='dark']) .fh-film{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(150,160,168,.07) 60px,rgba(150,160,168,.08));
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.2),inset 0 0 0 1px rgba(255,255,255,.08),0 0 0 1px rgba(0,0,0,.4),0 -5px 12px -4px rgba(0,0,0,.4)}
+:global(html[data-theme='dark']) .fh-side{opacity:.28}
+:global(html[data-theme='dark']) .fh-peek span{filter:blur(1.1px) brightness(.16)}
+:global(html[data-theme='dark']) .fh-pocket.is-open .fh-peek span{filter:brightness(.16)}
+:global(html[data-theme='dark']) .fh-tab span{background:rgba(120,128,134,.32);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(255,255,255,.08),0 0 0 1px rgba(0,0,0,.4)}
+:global(html[data-theme='dark']) .fh-tab b{background:#454545;box-shadow:none}
+/* 형광 연두는 불을 꺼도 그대로라 그 위 글자는 늘 검정 */
+:global(html[data-theme='dark']) .fh-pocket.is-open .fh-tab b{background:var(--fh-lime);color:#161616}

@@ -1,6 +1,6 @@
 ---
 // 오른쪽 위에 늘어진 전등 줄. 당기면 불이 꺼지고(어두운 화면) 다시 당기면 켜진다.
-// 색은 global.css 와 각 모듈의 [data-theme='dark'], 첫 화면 전에 테마를 붙이는 일은 Base.astro 의 head 가 한다
+// 색은 src/styles 와 각 모듈의 [data-theme='dark'], 첫 화면 전에 테마를 붙이는 일은 Base.astro 의 head 가 한다
 ---
 
 <div class="ceiling">
@@ -153,7 +153,7 @@
     document.dispatchEvent(new CustomEvent('lights'));
   }
 
-  // 불빛이 손잡이에서 퍼지거나(켜기) 손잡이로 모여든다(끄기). 움직임은 global.css 에 있다
+  // 불빛이 손잡이에서 퍼지거나(켜기) 손잡이로 모여든다(끄기). 움직임은 src/styles/transitions.css 에 있다
   function toggle() {
     const dark = !isDark();
     try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch {}

@@ -6,6 +6,7 @@ import remarkDirective from 'remark-directive';
 import subsetFonts from './src/lib/subset-fonts.mjs';
 import preloadIslands from './src/lib/preload-islands.mjs';
 import remarkAdmonitions from './src/lib/remark-admonitions.mjs';
+import editor from './src/dev/editor/index.mjs';
 
 // 옛 목록 주소(목록·보관함·태그, docs 목록)는 홈 서류철로.
 const toHome = ['/blog', '/blog/archive', '/blog/tags', '/docs', '/docs/dev', '/docs/fe-roadmap', '/docs/framework', '/docs/js-deep-dive', '/docs/programmers'];
@@ -26,7 +27,7 @@ export default defineConfig({
   trailingSlash: 'never',
   outDir: 'build',
   build: { format: 'file' },
-  integrations: [preact(), subsetFonts(), preloadIslands()],
+  integrations: [preact(), subsetFonts(), preloadIslands(), editor()],
   redirects: {
     ...Object.fromEntries(toHome.map(from => [from, '/'])),
   },

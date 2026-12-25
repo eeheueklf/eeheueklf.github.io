@@ -19,6 +19,11 @@ const label = (text: string) => text.replace(' ↗', '').replace('Demo', '사이
     <p class="links">
       {work.links.toReversed().map((link: { label: string; href: string }) => <ExtLink href={link.href}>{label(link.label)}</ExtLink>)}
     </p>
+    {work.facts && (
+      <dl class="facts">
+        {work.facts.map(([name, value]: string[]) => <div><dt>{name}</dt><dd>{value}</dd></div>)}
+      </dl>
+    )}
     <div class="cases">
       {work.cases.map((item: Record<string, string>) => (
         <section>
@@ -31,6 +36,15 @@ const label = (text: string) => text.replace(' ↗', '').replace('Demo', '사이
         </section>
       ))}
     </div>
+    <ul class="more">
+      {work.more.map((item: Record<string, string>) => (
+        <li>
+          <h3>{item.title}</h3>
+          <p>{item.body}</p>
+          {item.post && <a class="post" href={item.post} aria-label={`${item.title} 과정 읽기`}>과정 읽기</a>}
+        </li>
+      ))}
+    </ul>
   </div>
 </article>
 
@@ -115,7 +129,28 @@ const label = (text: string) => text.replace(' ↗', '').replace('Demo', '사이
     gap: 20px;
   }
 
-  .cases {
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 40px;
+    margin: 22px 0 0;
+  }
+
+  .facts dt {
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--pf-muted);
+  }
+
+  .facts dd {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .cases,
+  .more {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 40px;
@@ -156,6 +191,15 @@ const label = (text: string) => text.replace(' ↗', '').replace('Demo', '사이
     font-weight: 600;
   }
 
+  .more {
+    row-gap: 28px;
+    margin-top: 36px;
+  }
+
+  .more h3 {
+    font-size: 16px;
+  }
+
   .post {
     display: inline-block;
     margin-top: 10px;
@@ -192,11 +236,22 @@ const label = (text: string) => text.replace(' ↗', '').replace('Demo', '사이
       margin: 2px 0 0;
     }
 
-    .cases {
+    .facts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 20px;
+    }
+
+    .cases,
+    .more {
       grid-template-columns: minmax(0, 1fr);
       gap: 36px;
       margin-top: 24px;
       padding-top: 22px;
+    }
+
+    .more {
+      gap: 24px;
     }
 
     .after {

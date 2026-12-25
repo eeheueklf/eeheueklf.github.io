@@ -153,6 +153,31 @@ footer p[data-bad] {
   font-size: 13px;
 }
 
+.more.series {
+  margin: 0 0 24px;
+}
+
+.names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 12px 12px 4px;
+}
+
+.editor .names button {
+  border: 1px solid rgb(var(--ink) / 0.2);
+  background: var(--sheet-lit);
+}
+
+.editor .names button[aria-pressed='true'] {
+  background: var(--strong);
+  color: var(--background-color);
+}
+
+.names + .photo {
+  border-top: 0;
+}
+
 .handle:hover,
 .more:hover {
   color: var(--strong);

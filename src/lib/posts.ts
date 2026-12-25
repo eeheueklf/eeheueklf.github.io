@@ -9,13 +9,20 @@ export const permalink = (post: Post) => `/blog/${post.id}`;
 export const categoryOf = (post: Post): string | undefined =>
   CATEGORIES.find(category => post.id.startsWith(`${category.folder}/`))?.name;
 
-// 최신순. 번호(No.)는 이 순서로 매긴다 (format.ts 의 fileNumber).
+// 같은 시리즈 글을 1편부터. posts 는 최신순이라 뒤집는다. 혼자뿐이면 아직 시리즈가 아니다
+export function seriesOf(post: Post, posts: Post[]): Post[] {
+  if (!post.data.series) return [];
+  const series = posts.filter(other => other.data.series === post.data.series).reverse();
+  return series.length > 1 ? series : [];
+}
+
+// 최신순. 날짜가 같으면 주소순. 번호(No.)는 이 순서로 매긴다 (format.ts 의 fileNumber).
 // draft 는 개발 서버에서만 보인다. 제목·날짜 없는 초안은 주소·0 날짜로 채운다
 export async function getPosts(): Promise<Post[]> {
   const entries = await getCollection('blog', entry => import.meta.env.DEV || !entry.data.draft);
   return entries
     .map(entry => ({ ...entry, data: { ...entry.data, title: entry.data.title ?? entry.id, date: entry.data.date ?? new Date(0) } }))
-    .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+    .sort((a, b) => b.data.date.getTime() - a.data.date.getTime() || (a.id < b.id ? -1 : 1));
 }
 
 const ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', '#x26': '&', '#x3C': '<', '#x27': "'", '#39': "'" };

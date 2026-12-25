@@ -17,6 +17,8 @@ const blog = defineCollection({
     description: z.string().optional(),
     date: z.coerce.date().optional(),
     tags: z.array(z.string()).default([]),
+    // 같은 이름을 적은 글끼리 시리즈가 된다 (src/lib/posts.ts 의 seriesOf)
+    series: z.string().optional(),
     status: z.string().optional(),
     draft: z.boolean().default(false),
   }),

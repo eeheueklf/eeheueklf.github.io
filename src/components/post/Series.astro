@@ -1,0 +1,37 @@
+---
+// 시리즈 목록. 글머리에 series 만 적으면 같은 이름의 글을 모아 만든다. 본문 상자(:::note)와 같은 모양
+interface Props {
+  name: string;
+  posts: { href: string; title: string; current: boolean }[];
+}
+
+const { name, posts } = Astro.props;
+---
+
+<nav class="markdown" aria-label={`${name} 시리즈`}>
+  <div class="theme-admonition theme-admonition-note admonition alert alert--secondary">
+    <div class="admonitionHeading">{name} 시리즈</div>
+    <div class="admonitionContent">
+      <ol>
+        {posts.map(({ href, title, current }) => (
+          <li>{current ? <><strong aria-current="page">{title}</strong> <span>← 지금 글</span></> : <a href={href}>{title}</a>}</li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</nav>
+
+<style>
+  /* 본문이 바로 이어지므로 아래를 본문 문단보다 넉넉히 띄운다 */
+  nav {
+    margin-bottom: 24px;
+  }
+
+  nav .admonition {
+    margin: 0;
+  }
+
+  span {
+    white-space: nowrap;
+  }
+</style>

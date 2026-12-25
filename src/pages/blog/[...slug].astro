@@ -1,11 +1,12 @@
 ---
 import { render } from 'astro:content';
 import Base from '@/src/layouts/Base.astro';
-import { getPosts, permalink, categoryOf, excerpt, readingMinutes } from '@/src/lib/posts';
+import { getPosts, permalink, categoryOf, seriesOf, excerpt, readingMinutes } from '@/src/lib/posts';
 import { fileNumber, formatDate } from '@/src/lib/format';
 import frame from '@/src/components/post/Post.module.css';
 import header from '@/src/components/post/Header.module.css';
 import info from '@/src/components/post/Info.module.css';
+import Series from '@/src/components/post/Series.astro';
 import Toc from '@/src/components/post/Toc.astro';
 import Highlighter from '@/src/components/post/Highlighter.astro';
 import nav from '@/src/components/post/PostNav.module.css';
@@ -15,17 +16,25 @@ export async function getStaticPaths() {
   const card = (post?: (typeof posts)[number]) =>
     post && { href: permalink(post), title: post.data.title, number: fileNumber(posts.indexOf(post), posts.length) };
   return posts.map((post, index) => {
-    // 이전·다음 글은 같은 칸(카테고리) 안에서. posts 는 최신순이라 뒤쪽이 이전 글
-    const siblings = posts.filter(other => categoryOf(other) === categoryOf(post));
+    // 이전·다음 글은 같은 시리즈 안에서, 시리즈가 아니면 같은 칸(카테고리) 안에서. 둘 다 오래된 글부터
+    const series = seriesOf(post, posts);
+    const siblings = series.length ? series : posts.filter(other => categoryOf(other) === categoryOf(post)).reverse();
     const at = siblings.indexOf(post);
     return {
       params: { slug: post.id },
-      props: { post, index, total: posts.length, older: card(siblings[at + 1]), newer: card(siblings[at - 1]) },
+      props: {
+        post,
+        index,
+        total: posts.length,
+        older: card(siblings[at - 1]),
+        newer: card(siblings[at + 1]),
+        series: series.map(other => ({ href: permalink(other), title: other.data.title, current: other === post })),
+      },
     };
   });
 }
 
-const { post, index, total, older, newer } = Astro.props;
+const { post, index, total, older, newer, series } = Astro.props;
 const { Content, headings } = await render(post);
 const { title, date, tags } = post.data;
 const category = categoryOf(post);
@@ -65,6 +74,7 @@ const number = fileNumber(index, total);
           </div>
         </header>
         <Toc headings={headings} />
+        {series.length > 0 && <Series name={post.data.series!} posts={series} />}
         <div class="markdown" data-highlight={post.id}>
           <Content />
         </div>

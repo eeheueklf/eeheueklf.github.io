@@ -1,0 +1,250 @@
+---
+// 초안 서랍: 다음에 마무리할 초안을 고르는 쪽. 새로 고칠 때마다 글을 다시 검사한다.
+// 글에 없는 사진이 하나만 있어도 astro:content 를 쓰는 쪽은 모두 오류가 난다. 그때도 열려야 해서 posts.ts 대신 검사 결과만 쓴다
+import Base from '@/src/layouts/Base.astro';
+import header from '@/src/components/post/Header.module.css';
+import { CATEGORIES } from '@/src/data/categories.js';
+import { formatDate } from '@/src/lib/format';
+import { POSTS_DIR, checkPosts } from './check-posts.mjs';
+import { modifiedTimes } from './modified.mjs';
+
+const DAY = 24 * 60 * 60 * 1000;
+const startOfDay = (time: number) => new Date(time).setHours(0, 0, 0, 0);
+
+function ago(time: number) {
+  const days = Math.round((startOfDay(Date.now()) - startOfDay(time)) / DAY);
+  if (days <= 0) return '오늘';
+  return days < 30 ? `${days}일 전` : formatDate(new Date(time));
+}
+
+const posts = await checkPosts();
+const modified = await modifiedTimes(POSTS_DIR, posts.map(post => `${post.id}.md`));
+
+const rows = posts
+  .map(post => ({
+    ...post,
+    href: `/blog/${post.id}`,
+    category: CATEGORIES.find(category => post.id.startsWith(`${category.folder}/`))?.name ?? '분류 없음',
+    minutes: Math.max(1, Math.round(post.length / 500)),
+    modified: modified.get(`${post.id}.md`) ?? 0,
+  }))
+  .sort((a, b) => b.modified - a.modified);
+
+const drafts = rows.filter(row => row.draft);
+const published = rows.filter(row => !row.draft && row.issues.length);
+const sections = [
+  { id: 'drafts', rows: drafts },
+  { id: 'published', heading: '공개된 글에서 고칠 곳', rows: published },
+].filter(section => section.rows.length);
+---
+
+<Base title="초안 서랍" noindex>
+  <div class="page-wrapper">
+    <main class="container drawer">
+      <a class="back" href="/">← files</a>
+      <div class={header.tab}>
+        <span>초안</span>
+        <span class={header.tabNum}>{drafts.length}편</span>
+      </div>
+      <div class:list={[header.ticket, header.tabbed]}>
+        <h1>초안 서랍</h1>
+        <p>고칠 곳이 없는 초안이 {drafts.filter(row => !row.issues.length).length}편 있어요. 이 쪽은 내 컴퓨터에서만 보여요.</p>
+        {published.length > 0 && <p><a href="#published">공개된 글 {published.length}편</a>에도 고칠 곳이 있어요.</p>}
+      </div>
+
+      <div class="sorts" role="group" aria-label="초안 순서">
+        <button type="button" data-sort="modified" aria-pressed="true">최근에 고친 순</button>
+        <button type="button" data-sort="length" aria-pressed="false">긴 순</button>
+        <button type="button" data-sort="issues" aria-pressed="false">고칠 곳 적은 순</button>
+      </div>
+
+      {sections.map(section => (
+        <section>
+          {section.heading && <h2 id={section.id}>{section.heading}</h2>}
+          <ul class="rows" data-rows={section.id}>
+            {section.rows.map(row => (
+              <li data-modified={row.modified} data-length={row.length} data-issues={row.issues.length}>
+                <a class="title" href={row.href}>{row.title}</a>
+                <p class="meta">
+                  <span>{row.category}</span>
+                  <span>{row.length.toLocaleString('ko')}자, 약 {row.minutes}분</span>
+                  <time datetime={new Date(row.modified).toISOString()} title={formatDate(new Date(row.modified))}>{ago(row.modified)}</time>
+                </p>
+                {row.issues.length > 0 && (
+                  <details open={section.id === 'published'}>
+                    <summary>고칠 곳 {row.issues.length}</summary>
+                    <ul class="issues">
+                      {row.issues.map(issue => (
+                        <li>
+                          <button type="button" data-open={`${row.path}:${issue.line}`} title="편집기에서 이 줄 열기">
+                            <span class="line">{issue.line}줄</span>
+                            <span><b>{issue.kind}</b> {issue.message}</span>
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </main>
+  </div>
+</Base>
+
+<script>
+  // 순서 바꾸기. 고른 순서는 다음에 열 때도 그대로
+  const list = document.querySelector<HTMLElement>('[data-rows="drafts"]');
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-sort]')];
+
+  function sortBy(key: string) {
+    if (!list) return;
+    // 고칠 곳만 적은 쪽이 먼저고, 같으면 최근에 고친 글이 먼저다
+    const direction = key === 'issues' ? 1 : -1;
+    const value = (row: HTMLElement, name: string) => Number(row.dataset[name]);
+    const rows = [...list.children] as HTMLElement[];
+    rows.sort((a, b) => direction * (value(a, key) - value(b, key)) || value(b, 'modified') - value(a, 'modified'));
+    list.append(...rows);
+    for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.sort === key));
+  }
+
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      sortBy(button.dataset.sort!);
+      try { localStorage.setItem('drafts-sort', button.dataset.sort!); } catch {}
+    });
+  }
+  try {
+    const saved = localStorage.getItem('drafts-sort');
+    if (buttons.some(button => button.dataset.sort === saved)) sortBy(saved!);
+  } catch {}
+
+  // Vite 개발 서버가 지금 켜져 있는 편집기(VS Code 등)에서 그 줄을 연다
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-open]')) {
+    button.addEventListener('click', () => fetch(`/__open-in-editor?file=${encodeURIComponent(button.dataset.open!)}`));
+  }
+</script>
+
+<style>
+  .drawer {
+    padding-top: 1.5rem;
+    padding-bottom: 5rem;
+  }
+
+  .back {
+    display: inline-block;
+    margin-bottom: 1.5rem;
+    color: var(--muted);
+    font-size: 13px;
+    text-decoration: none;
+  }
+
+  h1 {
+    margin-bottom: 0.4rem;
+    font-size: 26px;
+  }
+
+  h2 {
+    margin: 3rem 0 0.5rem;
+    font-size: 20px;
+  }
+
+  p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+    word-break: keep-all;
+  }
+
+  button {
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .sorts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 18px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .sorts button {
+    padding: 8px 0;
+  }
+
+  .sorts [aria-pressed='true'] {
+    color: var(--strong);
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .rows > li {
+    padding: 14px 0;
+    border-bottom: 1px solid rgb(var(--ink) / 0.1);
+  }
+
+  .title {
+    color: var(--strong);
+    font-size: 16px;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 14px;
+    margin-top: 2px;
+    font-size: 13px;
+  }
+
+  details {
+    margin-top: 6px;
+    font-size: 13px;
+  }
+
+  summary {
+    width: fit-content;
+    padding: 1px 8px;
+    border-radius: 4px;
+    background: #a3f244;
+    color: #161616;
+    cursor: pointer;
+  }
+
+  .issues {
+    margin-top: 4px;
+  }
+
+  .issues button {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    padding: 5px 8px;
+    border-radius: 6px;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+
+  .issues button:hover {
+    background: var(--sheet);
+  }
+
+  .line {
+    flex: 0 0 44px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+</style>

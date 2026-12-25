@@ -21,6 +21,8 @@ export default function Toolbar({ mode, query, noHit, searchRef, onDrawer, onFol
       <div className={styles['fh-view']} role="group" aria-label="보기 방식">
         <button type="button" aria-pressed={mode === 'drawer'} onClick={onDrawer}>서류철</button>
         <button type="button" aria-pressed={mode === 'folder'} onClick={onFolder}>폴더</button>
+        {/* 개발 서버에만 있는 초안 서랍 (src/dev/drafts) */}
+        {import.meta.env.DEV && <a href="/drafts">초안</a>}
       </div>
       <div className={styles['fh-find']}>
         <input

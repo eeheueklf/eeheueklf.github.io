@@ -1,0 +1,340 @@
+---
+// 사진 크게 보기: 본문 사진을 누르면 화면 가득 열린다. 누르면 확대·맞춤, 끌면 이동, 두 손가락·Ctrl+휠·+/- 로 확대.
+// 본문 사진이 이미 원본 크기 파일이라 새로 받는 것은 없다. 링크가 걸린 사진과 작은 그림(icon)은 뺀다
+---
+
+<dialog class="viewer" data-viewer aria-label="사진 크게 보기">
+  <div class="shade" data-shade></div>
+  <div class="stage" data-stage><img data-photo alt="" draggable="false" /></div>
+  <div class="bar" data-bar>
+    <button type="button" data-zoom>확대</button>
+    <button type="button" data-close>닫기</button>
+  </div>
+</dialog>
+
+<style>
+  :global(.markdown img[data-zoomable]) {
+    cursor: zoom-in;
+  }
+
+  :global(.markdown img[data-zoomable]:focus-visible) {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  .viewer {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .viewer::backdrop {
+    background: none;
+  }
+
+  .shade,
+  .stage {
+    position: absolute;
+    inset: 0;
+  }
+
+  /* 투명한 그림도 본문에서와 똑같이 보이게 쪽 배경색을 쓴다 */
+  .shade {
+    background: var(--background-color);
+  }
+
+  .stage {
+    overflow: hidden;
+    touch-action: none;
+    cursor: zoom-in;
+  }
+
+  .stage[data-zoomed] {
+    cursor: grab;
+  }
+
+  .stage[data-zoomed]:active {
+    cursor: grabbing;
+  }
+
+  /* 원본 크기로 한가운데 두고 transform 으로 옮기고 키운다 */
+  .stage img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    max-width: none;
+  }
+
+  /* 형광펜 단추(Highlighter.astro)와 같은 모양 */
+  .bar {
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    display: flex;
+    padding: 4px;
+    border-radius: 10px;
+    background: #191f28;
+    box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.45);
+    transform: translateX(-50%);
+  }
+
+  :global(html[data-theme='dark']) .bar {
+    background: #454545;
+  }
+
+  .bar button {
+    min-width: 72px;
+    height: 44px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 7px;
+    background: none;
+    color: #fff;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  .bar button:hover,
+  .bar button:focus-visible {
+    background: rgba(255, 255, 255, 0.16);
+  }
+
+  .bar button:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: -2px;
+  }
+</style>
+
+<script>
+  const MARGIN = 72; // 맞춤일 때 아래 단추와 겹치지 않게 위아래로 비우는 높이
+  const READABLE = 1700; // 확대했을 때 사진 전체 폭의 상한. 이보다 큰 원본은 글씨도 그만큼 커서 덜 키워도 읽힌다
+  const SMALL = 1.5; // 작은 사진을 맞춤에서 늘리는 한도
+  const EASE = { duration: 260, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' };
+
+  const pick = <T extends HTMLElement>(name: string) => document.querySelector<T>(`[data-${name}]`)!;
+  const viewer = pick<HTMLDialogElement>('viewer');
+  const shade = pick('shade');
+  const stage = pick('stage');
+  const photo = pick<HTMLImageElement>('photo');
+  const bar = pick('bar');
+  const zoomButton = pick<HTMLButtonElement>('zoom');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+  let source: HTMLImageElement | null = null;
+  let closing = false;
+  let w = 0, h = 0; // 원본 크기
+  let x = 0, y = 0, scale = 1; // 화면 한가운데에서 벗어난 거리와 배율
+
+  const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(max, value));
+  const fit = () => Math.min(stage.clientWidth / w, Math.max(120, stage.clientHeight - MARGIN * 2) / h, SMALL);
+  const near = () => Math.max(fit() * 2, Math.min(1, READABLE / w));
+  const most = () => Math.max(near(), 1) * 2;
+  const isZoomed = () => scale > fit() * 1.01;
+  const transform = (px: number, py: number, s: number) => `translate(-50%, -50%) translate(${px}px, ${py}px) scale(${s})`;
+
+  function draw(smooth = false) {
+    const roomX = Math.max(0, (w * scale - stage.clientWidth) / 2);
+    const roomY = Math.max(0, (h * scale - stage.clientHeight) / 2);
+    x = clamp(x, -roomX, roomX);
+    y = clamp(y, -roomY, roomY);
+    const from = getComputedStyle(photo).transform;
+    for (const animation of photo.getAnimations()) animation.cancel();
+    photo.style.transform = transform(x, y, scale);
+    if (smooth && !calm.matches) photo.animate([{ transform: from }, { transform: photo.style.transform }], EASE);
+    stage.toggleAttribute('data-zoomed', isZoomed());
+    zoomButton.textContent = isZoomed() ? '맞춤' : '확대';
+  }
+
+  /** 화면의 (px, py) 에 있던 곳이 제자리에 남게 배율을 바꾼다 */
+  function zoomTo(next: number, px = stage.clientWidth / 2, py = stage.clientHeight / 2, smooth = false) {
+    next = clamp(next, fit(), most());
+    const dx = px - stage.clientWidth / 2;
+    const dy = py - stage.clientHeight / 2;
+    x = dx - ((dx - x) * next) / scale;
+    y = dy - ((dy - y) * next) / scale;
+    scale = next;
+    draw(smooth);
+  }
+
+  const toggle = (px?: number, py?: number) => zoomTo(isZoomed() ? fit() : near(), px, py, true);
+
+  /** 본문 속 사진과 겹치는 자리 */
+  function inPlace(img: HTMLImageElement) {
+    const rect = img.getBoundingClientRect();
+    return transform(rect.left + rect.width / 2 - stage.clientWidth / 2, rect.top + rect.height / 2 - stage.clientHeight / 2, rect.width / w);
+  }
+
+  function open(img: HTMLImageElement, clientX?: number, clientY?: number) {
+    w = img.naturalWidth || Number(img.getAttribute('width'));
+    h = img.naturalHeight || Number(img.getAttribute('height'));
+    if (!w || !h || viewer.open) return;
+    source = img;
+    photo.src = img.currentSrc || img.src;
+    photo.alt = img.alt;
+    photo.style.width = `${w}px`;
+    photo.style.height = `${h}px`;
+    viewer.showModal();
+
+    const rect = img.getBoundingClientRect();
+    scale = fit();
+    x = y = 0;
+    // 휴대폰에서 가로로 긴 사진은 화면에 맞춰도 본문과 크기가 같다. 그때는 누른 곳을 바로 확대해 보여 준다
+    if (w * scale < rect.width * 1.3) {
+      scale = near();
+      if (clientX !== undefined && clientY !== undefined) {
+        x = (0.5 - (clientX - rect.left) / rect.width) * w * scale;
+        y = (0.5 - (clientY - rect.top) / rect.height) * h * scale;
+      }
+    }
+    photo.style.transform = inPlace(img);
+    draw(true);
+    if (!calm.matches) for (const el of [shade, bar]) el.animate([{ opacity: 0 }, { opacity: 1 }], EASE);
+  }
+
+  async function close() {
+    if (!viewer.open || closing) return;
+    if (source && !calm.matches) {
+      closing = true;
+      const options = { ...EASE, duration: 200, fill: 'forwards' } as const;
+      const from = getComputedStyle(photo).transform;
+      const leaving = [
+        photo.animate([{ transform: from }, { transform: inPlace(source) }], options),
+        ...[shade, bar].map(el => el.animate([{ opacity: 0 }], options)),
+      ];
+      await Promise.allSettled(leaving.map(animation => animation.finished));
+      viewer.close();
+      for (const animation of leaving) animation.cancel();
+      closing = false;
+    } else {
+      viewer.close();
+    }
+  }
+
+  // ── 본문 사진 ──
+  for (const img of document.querySelectorAll<HTMLImageElement>('.markdown img:not([alt="icon"])')) {
+    if (img.closest('a')) continue;
+    img.dataset.zoomable = '';
+    img.tabIndex = 0;
+    img.role = 'button';
+    img.ariaHasPopup = 'dialog';
+    img.ariaLabel = `${img.alt && img.alt !== 'alt text' ? img.alt : '사진'} 크게 보기`;
+    img.addEventListener('click', e => open(img, e.clientX, e.clientY));
+    img.addEventListener('keydown', e => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      open(img);
+    });
+  }
+
+  // ── 끌기와 두 손가락 ──
+  const fingers = new Map<number, { x: number; y: number }>();
+  let start = { x: 0, y: 0 };
+  let dragged = false;
+
+  stage.addEventListener('pointerdown', e => {
+    if (e.button !== 0 || closing) return;
+    if (!fingers.size) {
+      dragged = false;
+      start = { x: e.clientX, y: e.clientY };
+    }
+    fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (fingers.size > 1) dragged = true;
+    stage.setPointerCapture(e.pointerId);
+  });
+
+  stage.addEventListener('pointermove', e => {
+    const finger = fingers.get(e.pointerId);
+    if (!finger || closing) return;
+    if (!dragged && Math.hypot(e.clientX - start.x, e.clientY - start.y) < 6) return;
+    dragged = true;
+    const other = [...fingers].find(([id]) => id !== e.pointerId)?.[1];
+    if (other) {
+      const before = Math.hypot(finger.x - other.x, finger.y - other.y);
+      const after = Math.hypot(e.clientX - other.x, e.clientY - other.y);
+      x += (e.clientX - finger.x) / 2;
+      y += (e.clientY - finger.y) / 2;
+      zoomTo((scale * after) / Math.max(1, before), (e.clientX + other.x) / 2, (e.clientY + other.y) / 2);
+    } else {
+      x += e.clientX - finger.x;
+      y += e.clientY - finger.y;
+      draw();
+    }
+    finger.x = e.clientX;
+    finger.y = e.clientY;
+  });
+
+  const lift = (e: PointerEvent) => fingers.delete(e.pointerId);
+  stage.addEventListener('pointerup', lift);
+  stage.addEventListener('pointercancel', lift);
+
+  let tapped = 0;
+  stage.addEventListener('click', e => {
+    // 끌기 끝의 클릭과, 두 번 두드렸을 때의 두 번째는 넘긴다
+    if (dragged || closing || e.timeStamp - tapped < 350) return;
+    tapped = e.timeStamp;
+    const rect = photo.getBoundingClientRect();
+    const inside = e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom;
+    if (inside) toggle(e.clientX, e.clientY);
+    else close();
+  });
+
+  // ── 휠·키보드·단추 ──
+  viewer.addEventListener('wheel', e => {
+    e.preventDefault();
+    if (closing) return;
+    // 트랙패드로 오므리고 벌리면 ctrlKey 가 켜진 휠로 들어온다
+    if (e.ctrlKey || e.metaKey) return zoomTo(scale * Math.exp(-clamp(e.deltaY, -50, 50) * 0.01), e.clientX, e.clientY);
+    x -= e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX;
+    y -= e.shiftKey && !e.deltaX ? 0 : e.deltaY;
+    draw();
+  }, { passive: false });
+
+  const STEP = 120;
+  const KEYS: Record<string, () => void> = {
+    '+': () => zoomTo(scale * 1.4, undefined, undefined, true),
+    '=': () => zoomTo(scale * 1.4, undefined, undefined, true),
+    '-': () => zoomTo(scale / 1.4, undefined, undefined, true),
+    ArrowLeft: () => { x += STEP; draw(true); },
+    ArrowRight: () => { x -= STEP; draw(true); },
+    ArrowUp: () => { y += STEP; draw(true); },
+    ArrowDown: () => { y -= STEP; draw(true); },
+    // 뒤의 글이 굴러가지 않게
+    PageUp: () => {},
+    PageDown: () => {},
+    Home: () => {},
+    End: () => {},
+  };
+  viewer.addEventListener('keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey || !Object.hasOwn(KEYS, e.key)) return;
+    e.preventDefault();
+    if (!closing) KEYS[e.key]();
+  });
+
+  zoomButton.addEventListener('click', () => { if (!closing) toggle(); });
+  pick('close').addEventListener('click', close);
+  // Esc 와 안드로이드의 뒤로 가기
+  viewer.addEventListener('cancel', e => {
+    e.preventDefault();
+    close();
+  });
+  viewer.addEventListener('close', () => {
+    fingers.clear();
+    source = null;
+  });
+  window.addEventListener('resize', () => {
+    if (!viewer.open || closing) return;
+    scale = clamp(scale, fit(), most());
+    draw();
+  });
+</script>

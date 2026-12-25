@@ -1,0 +1,67 @@
+---
+// 홈 서류철의 '포트폴리오' 칸에 꽂힌 종이. A4 폭으로 그려 두면 Papers.module.css 의 .fh-doc-scale 이 칸 폭에 맞춰 줄인다
+import { CLAIM, WORKS } from './stories.js';
+---
+
+<div class="preview">
+  <p class="claim">{CLAIM}</p>
+  <div class="works">
+    {WORKS.map(work => (
+      <div>
+        <span class="shot" style={`background:${work.tone}`}><img src={work.image.src} alt="" width={work.image.width} height="608" loading="lazy" /></span>
+        <b>{work.name}</b>
+        <span class="kind">{work.kind}</span>
+      </div>
+    ))}
+  </div>
+</div>
+
+<style>
+  .preview {
+    width: 210mm;
+    min-height: 297mm;
+    padding: 44px 48px;
+    background: #fff;
+    color: #161616;
+    font: 400 20px/1.5 Pretendard, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  .claim {
+    margin: 0 0 30px;
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+
+  .works {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+
+  .shot {
+    display: block;
+    height: 190px;
+    margin-bottom: 14px;
+    padding: 20px 20px 0;
+    overflow: hidden;
+    border-radius: 10px;
+  }
+
+  .shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px 6px 0 0;
+  }
+
+  b {
+    display: block;
+    font-size: 24px;
+  }
+
+  .kind {
+    color: #4b4b49;
+  }
+</style>

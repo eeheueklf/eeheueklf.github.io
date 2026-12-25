@@ -19,12 +19,12 @@ export function filesOf(posts, now) {
   }));
 }
 
-// 칸: apps → 글 카테고리들 → 이력서. 빈 카테고리는 뺀다
+// 칸: apps → 글 카테고리들 → 포트폴리오. 빈 카테고리는 뺀다
 export function catsOf(files, apps) {
   return [
     { c: 'apps', ps: apps },
     ...CATEGORIES.map(({ name }) => ({ c: name, ps: files.filter(file => file.category === name) })),
-    { c: '이력서', doc: true, ps: [] },
+    { c: '포트폴리오', doc: true, ps: [] },
   ].filter(cat => cat.doc || cat.ps.length > 0);
 }
 

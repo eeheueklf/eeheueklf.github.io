@@ -1,7 +1,7 @@
 ---
 import Base from '@/src/layouts/Base.astro';
 import FileDrawer from '@/src/components/home/FileDrawer.jsx';
-import { ResumePreview } from '@/src/components/about/Resume.jsx';
+import Preview from '@/src/components/portfolio/Preview.astro';
 import { APPS } from '@/src/lib/apps.js';
 import { getPosts, permalink, categoryOf, preview } from '@/src/lib/posts';
 
@@ -48,7 +48,7 @@ const posts = (await getPosts()).map(post => ({
     })();
   </script>
   <FileDrawer client:load posts={posts} apps={APPS}>
-    <ResumePreview />
+    <Preview />
   </FileDrawer>
   <div id="home-end"></div>
 </Base>

@@ -38,7 +38,7 @@ button.fh-nx{cursor:pointer}
 .fh-sheet{transform-origin:50% 100%}
 @media (hover:hover){.fh-sheet:hover{transform:translateY(-7px) rotate(calc(var(--tilt,0)*-1.2deg))}}
 
-/* 이력서 종이 */
+/* 포트폴리오 종이 */
 .fh-doc{display:block;white-space:normal;height:230px;padding:0;overflow:hidden}
 .fh-doc-scale{width:210mm;transform:scale(var(--scale,.45));transform-origin:0 0;pointer-events:none}
 .fh-doc-link{position:absolute;inset:0;z-index:1}
@@ -55,7 +55,7 @@ button.fh-nx{cursor:pointer}
 .fh-preview i::before{content:'↑ 더 당기면 열려요'}
 .fh-sheet[data-pulled='open'] .fh-preview i{background:var(--fh-lime);color:var(--fh-ink)}
 .fh-sheet[data-pulled='open'] .fh-preview i::before{content:'놓으면 열려요'}
-/* 이력서 종이: 같은 식으로 길어지며 이력서가 더 드러난다 */
+/* 포트폴리오 종이: 같은 식으로 길어지며 미리보기가 더 드러난다 */
 .fh-sheet.fh-doc[data-pulled]{height:calc(230px + var(--fh-more));margin-bottom:calc(-30px - var(--fh-more));transform:translateY(calc(var(--pull,0px)*-1)) rotate(var(--lean,0deg));transform-origin:50% 60px;transition:none;cursor:grabbing}
 .fh-sheet.fh-doc[data-pulled='back']{transition:transform .36s cubic-bezier(.3,.9,.3,1)}
 .fh-doc[data-pulled] .fh-preview{top:200px;z-index:2}
@@ -88,7 +88,7 @@ button.fh-nx{cursor:pointer}
 :global(html[data-theme='dark']) .fh-sheet:is(:hover,:focus-visible,[data-pulled]){background:#3b3b3b;color:#fff}
 :global(html[data-theme='dark']) .fh-sheet[data-pulled] .fh-preview{color:#e6e6e6}
 :global(html[data-theme='dark']) .fh-preview i{background:rgba(255,255,255,.1)}
-/* 이력서는 흰 종이 그대로, 어두운 방에 놓인 만큼만 어둡게 */
+/* 포트폴리오 미리보기는 흰 종이 그대로, 어두운 방에 놓인 만큼만 어둡게 */
 :global(html[data-theme='dark']) .fh-doc-scale{filter:brightness(.8)}
 :global(html[data-theme='dark']) .fh-doc[data-pulled] .fh-preview i{background:#4a4a4a}
 /* 형광 연두는 불을 꺼도 그대로라 그 위 글자는 늘 검정 */

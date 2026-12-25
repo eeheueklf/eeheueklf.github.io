@@ -5,7 +5,7 @@ import styles from './Pocket.module.css';
 const PEEK_PAPERS = {
   개발기록: 'linear-gradient(#f3dc8a 0 6px, #fff 6px)',
   공부노트: 'linear-gradient(90deg, transparent 30px, #f3bfc0 30px 31px, transparent 31px), repeating-linear-gradient(#fff 0 9px, #bcd3ea 9px 10px)',
-  이력서: 'linear-gradient(#2a2b2b 0 6px, #fff 6px)',
+  포트폴리오: 'linear-gradient(#2a2b2b 0 6px, #fff 6px)',
 };
 
 // 칸의 옆면·비치는 종이·필름 (빈 칸도 같은 모양)
@@ -45,7 +45,7 @@ export function Pocket({ index, id, name, count, open, miss, openRef, onToggle, 
         aria-controls={id}
         onClick={onToggle}
       >
-        <span><b>{name}<em>{count}</em></b></span>
+        <span><b>{name}{count && <em>{count}</em>}</b></span>
       </button>
       <div ref={openRef} className={styles['fh-open']} data-pull-pocket data-pull-open={open ? '' : undefined} id={id}>
         <div className={styles['fh-clip']}>

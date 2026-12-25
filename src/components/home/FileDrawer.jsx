@@ -4,7 +4,7 @@ import styles from './FileDrawer.module.css'; // 다른 모듈이 덮어쓰는 �
 import { pad } from '@/src/lib/format';
 import AppsFolder, { DECOR } from './AppsFolder';
 import Cover from './Cover';
-import { Papers, ResumeSheet } from './Papers';
+import { Papers, PortfolioSheet } from './Papers';
 import { BlankPocket, Pocket } from './Pocket';
 import StickerBoard from './StickerBoard';
 import Toolbar from './Toolbar';
@@ -18,7 +18,7 @@ const MORPH_MS = 480;
 
 // 필름 서류철: 칸마다 반투명 필름 너머로 최근 글이 비치고, 탭을 누르면 그 칸이 펼쳐져 글 종이가 겹쳐 보인다.
 // posts: 최신순 [{ title, permalink, date, category, preview }] — index.astro 가 글 모음에서 만들어 넘긴다. 홈의 유일한 섬(client:load).
-// apps: src/lib/apps.js 가 이력서 내용에서 만든 앱 종이. children: 이력서 미리보기 — 둘 다 빌드 때 만들어 이력서 내용이 브라우저 JS 에 안 실리게 한다.
+// apps: src/lib/apps.js 가 이력서 내용에서 만든 앱 종이. children: 포트폴리오 미리보기 — 둘 다 빌드 때 만들어 그 내용이 브라우저 JS 에 안 실리게 한다.
 // 여기에는 열린 칸·쪽·검색·보기 방식 상태만 두고, 그리는 일과 움직임은 옆 파일들이 맡는다.
 export default function FileDrawer({ posts, apps, children }) {
   // 빌드 때와 보는 때의 날짜가 달라 NEW 는 붙은 뒤에만 정한다 (서버 HTML 과 첫 화면을 같게)
@@ -27,7 +27,7 @@ export default function FileDrawer({ posts, apps, children }) {
   const files = filesOf(posts, now);
   const cats = catsOf(files, apps);
   const stickers = [...apps, ...DECOR];
-  // apps 뒤와 이력서 앞에 안 눌리는 빈 칸을 하나씩 끼운다 (칸 번호 k 는 cats 기준 그대로)
+  // apps 뒤와 포트폴리오 앞에 안 눌리는 빈 칸을 하나씩 끼운다 (칸 번호 k 는 cats 기준 그대로)
   const slots = cats.map((cat, k) => ({ cat, k }));
   slots.splice(cats.length - 1, 0, { blank: 'blank-end' });
   slots.splice(1, 0, { blank: 'blank-start' });
@@ -146,13 +146,13 @@ export default function FileDrawer({ posts, apps, children }) {
                 index={i}
                 id={`fh-p${k}`}
                 name={cat.c}
-                count={cat.doc ? 'A4' : pad(query ? hitCount(cat) : cat.ps.length)}
+                count={cat.doc ? '' : pad(query ? hitCount(cat) : cat.ps.length)}
                 open={sel === k}
                 miss={query && !cat.doc && hitCount(cat) === 0}
                 openRef={el => { openRefs.current[k] = el; }}
                 onToggle={() => toggle(k)}
               >
-                {cat.doc ? <ResumeSheet docRef={docRef}>{children}</ResumeSheet> : (
+                {cat.doc ? <PortfolioSheet docRef={docRef}>{children}</PortfolioSheet> : (
                   <Papers
                     files={cat.ps}
                     page={sel === k ? page : 0}
@@ -169,7 +169,7 @@ export default function FileDrawer({ posts, apps, children }) {
             {!opened ? (
               <><b>개발자</b><br />{files.length} files, {Math.min(...years)} — {Math.max(...years)}</>
             ) : opened.doc ? (
-              <><b>{opened.c}</b> / A4<br />개발자</>
+              <><b>{opened.c}</b><br />개발자</>
             ) : (
               <><b>{opened.c}</b> / {pad(opened.ps.length, 3)}{mode === 'drawer' && ` · ${page + 1}쪽`}<br />{periodOf(opened.ps)}</>
             )}

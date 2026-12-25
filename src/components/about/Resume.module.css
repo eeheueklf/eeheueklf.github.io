@@ -1,4 +1,4 @@
-/* /about — 종이 모양 화면이자 인쇄(PDF)용. 길이는 mm·pt 로 적어 화면과 종이가 같은 배치가 되게 한다. */
+/* /resume — 종이 모양 화면이자 인쇄(PDF)용. 길이는 mm·pt 로 적어 화면과 종이가 같은 배치가 되게 한다. */
 
 .desk {
   --tx: #1a1a1a;
@@ -101,15 +101,6 @@
   padding: 18mm;
   background: #fff;
   border: 1px solid #141414;
-}
-
-/* 홈 서류철 미리보기: 책상 여백·배경 없이 종이만 */
-.preview {
-  padding: 0;
-  background: none;
-}
-.preview .paper {
-  border: 0;
 }
 
 /* 머리말 */
@@ -381,7 +372,7 @@
   color: var(--mu);
 }
 
-/* 좁은 화면에서 종이를 화면 폭에 맞춘다 — /about 에만(.fluid). 홈의 미리보기는 A4 그대로 (인쇄에는 영향 없음) */
+/* 좁은 화면에서 종이를 화면 폭에 맞춘다 (.fluid, 인쇄에는 영향 없음) */
 @media screen and (max-width: 840px) {
   .fluid .paper {
     width: auto;

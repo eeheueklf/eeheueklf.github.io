@@ -3,6 +3,7 @@ import preact from '@astrojs/preact';
 import { unified } from '@astrojs/markdown-remark';
 import { transformerMetaHighlight } from '@shikijs/transformers';
 import remarkDirective from 'remark-directive';
+import drafts from './src/dev/drafts/index.mjs';
 import subsetFonts from './src/lib/subset-fonts.mjs';
 import preloadIslands from './src/lib/preload-islands.mjs';
 import remarkAdmonitions from './src/lib/remark-admonitions.mjs';
@@ -27,7 +28,7 @@ export default defineConfig({
   trailingSlash: 'never',
   outDir: 'build',
   build: { format: 'file' },
-  integrations: [preact(), subsetFonts(), preloadIslands(), editor()],
+  integrations: [preact(), subsetFonts(), preloadIslands(), editor(), drafts()],
   redirects: {
     ...Object.fromEntries(toHome.map(from => [from, '/'])),
   },

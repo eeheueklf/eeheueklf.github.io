@@ -1,30 +1,15 @@
 ---
-// 프로젝트 하나: 색을 깐 화면, 아이콘 스티커, 만든 이유, 수치와 과정
+// 프로젝트 하나: 색을 깐 화면, 아이콘 스티커, 만든 이유, 큰 수치, 한 일 목록
 import { ExtLink } from '@/src/components/about/links.jsx';
 import RequestChart from './RequestChart.astro';
 
-type Case = {
-  metric: string;
-  before?: string;
-  after: string;
-  title: string;
-  background: string;
-  steps: string[][];
-  results: string[];
-  chart?: boolean;
-  post?: string;
-};
-
-type Item = {
-  title: string;
-  items: string[];
-  image?: { src: string; width: number; height: number; alt: string };
-  post?: string;
-};
+type Metric = { name: string; before?: string; after: string };
 
 const { work } = Astro.props;
 const demo = work.links.find((link: { label: string }) => link.label.startsWith('Demo'));
 const label = (text: string) => text.replace(' ↗', '').replace('Demo', '사이트 열기');
+// '앞 [글자](글 주소) 뒤' → [앞, 글자, 글 주소, 뒤]
+const parts = (text: string) => text.split(/\[(.+?)\]\((.+?)\)/);
 ---
 
 <article class="sheet" id={work.id} style={`--tone:${work.tone}`} data-work>
@@ -44,39 +29,26 @@ const label = (text: string) => text.replace(' ↗', '').replace('Demo', '사이
         {work.facts.map(([name, value]: string[]) => <div><dt>{name}</dt><dd>{value}</dd></div>)}
       </dl>
     )}
-    <div class="cases">
-      {work.cases.map((item: Case) => (
-        <section>
-          <p class="metric">{item.metric}{item.before && <span>{item.before}에서</span>}</p>
+    <div class="metrics">
+      {work.metrics.map((item: Metric) => (
+        <div>
+          <p class="metric">{item.name}{item.before && <span>{item.before}에서</span>}</p>
           <p class="after"><span>{item.after}</span></p>
-          <h3>{item.title}</h3>
-          <h4>배경</h4>
-          <p>{item.background}</p>
-          <h4>푼 과정</h4>
-          <ul>
-            {item.steps.map(([name, text]: string[]) => <li><b>{name}</b> {text}</li>)}
-          </ul>
-          <h4>결과</h4>
-          <ul>
-            {item.results.map((text: string) => <li>{text}</li>)}
-          </ul>
-          {item.chart && <RequestChart />}
-          {item.post && <a class="post" href={item.post} aria-label={`${item.title} 과정 읽기`}>과정 읽기</a>}
-        </section>
+        </div>
       ))}
     </div>
-    <ul class="more">
-      {work.more.map((item: Item) => (
-        <li>
-          <h3>{item.title}</h3>
-          <ul>
-            {item.items.map((text: string) => <li>{text}</li>)}
-          </ul>
-          {item.image && <div class="shot"><img {...item.image} loading="lazy" /></div>}
-          {item.post && <a class="post" href={item.post} aria-label={`${item.title} 과정 읽기`}>과정 읽기</a>}
-        </li>
-      ))}
+    <ul class="items">
+      {work.items.map((text: string) => {
+        const [before, linked, slug, after] = parts(text);
+        return <li>{before}{slug && <a href={`/blog/dev/${slug}`}>{linked}</a>}{after}</li>;
+      })}
     </ul>
+    {work.shot && (
+      <div class="media">
+        {work.chart && <RequestChart />}
+        <div class="shot"><img {...work.shot} loading="lazy" /></div>
+      </div>
+    )}
   </div>
 </article>
 
@@ -181,11 +153,14 @@ const label = (text: string) => text.replace(' ↗', '').replace('Demo', '사이
     line-height: 1.4;
   }
 
-  .cases,
-  .more {
+  .metrics,
+  .media {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 40px;
+  }
+
+  .metrics {
     margin-top: 28px;
     padding-top: 28px;
     border-top: 1px solid var(--pf-line);
@@ -201,7 +176,7 @@ const label = (text: string) => text.replace(' ↗', '').replace('Demo', '사이
   }
 
   .after {
-    margin: 2px 0 14px;
+    margin: 2px 0 0;
     font-size: 48px;
     font-weight: 700;
     line-height: 1.2;
@@ -213,39 +188,29 @@ const label = (text: string) => text.replace(' ↗', '').replace('Demo', '사이
     background: linear-gradient(transparent 66%, var(--pf-mark) 66% 94%, transparent 94%);
   }
 
-  h3 {
-    margin-bottom: 6px;
-    font-size: 18px;
-  }
-
-  .cases h4 {
-    margin: 12px 0 2px;
-    font-size: 15px;
-    font-weight: 400;
-    line-height: 1.75;
-    color: var(--pf-muted);
-  }
-
-  .cases ul,
-  .more ul {
+  .items {
+    margin-top: 22px;
     padding-left: 18px;
     list-style: disc;
   }
 
-  .cases li + li,
-  .more li li + li {
-    margin-top: 6px;
+  .items li + li {
+    margin-top: 8px;
   }
 
-  .more {
-    row-gap: 28px;
-    margin-top: 36px;
+  .items a {
+    text-decoration: underline 1px;
+    text-underline-offset: 4px;
+  }
+
+  .media {
+    align-items: end;
+    margin-top: 28px;
   }
 
   /* 휴대폰 화면: 위쪽만 보이게 자른다 */
   .shot {
     height: 280px;
-    margin-top: 14px;
     padding-top: 24px;
     overflow: hidden;
     border-radius: 10px;
@@ -258,15 +223,6 @@ const label = (text: string) => text.replace(' ↗', '').replace('Demo', '사이
     height: auto;
     margin: 0 auto;
     border-radius: 14px;
-  }
-
-  .more h3 {
-    font-size: 16px;
-  }
-
-  .post {
-    display: inline-block;
-    margin-top: 10px;
   }
 
   @media (max-width: 900px) {
@@ -306,20 +262,28 @@ const label = (text: string) => text.replace(' ↗', '').replace('Demo', '사이
       gap: 12px 20px;
     }
 
-    .cases,
-    .more {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 36px;
+    .metrics {
+      gap: 16px;
       margin-top: 24px;
       padding-top: 22px;
     }
 
-    .more {
+    .media {
+      grid-template-columns: minmax(0, 1fr);
       gap: 24px;
     }
 
+    .metric span {
+      display: block;
+      margin: 0;
+    }
+
+    .metrics {
+      align-items: end;
+    }
+
     .after {
-      font-size: 40px;
+      font-size: 36px;
     }
   }
 

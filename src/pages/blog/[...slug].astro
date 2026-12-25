@@ -9,6 +9,7 @@ import info from '@/src/components/post/Info.module.css';
 import Series from '@/src/components/post/Series.astro';
 import Toc from '@/src/components/post/Toc.astro';
 import Highlighter from '@/src/components/post/Highlighter.astro';
+import Lightbox from '@/src/components/post/Lightbox.astro';
 import nav from '@/src/components/post/PostNav.module.css';
 
 export async function getStaticPaths() {
@@ -79,6 +80,7 @@ const number = fileNumber(index, total);
           <Content />
         </div>
         <Highlighter />
+        <Lightbox />
       </article>
       {(older || newer) && (
         <nav class={nav.nav} aria-label="이전·다음 글">

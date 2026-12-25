@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HIRI.LOG 폴더 화면, 이식용 기준 화면</title>
+<!-- 글꼴: 홈에서 이미 쓰는 것을 그대로 쓰세요 -->
+<style>
+@font-face{font-family:"Pretendard Variable";src:url(https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/woff2/PretendardVariable.woff2) format("woff2");font-weight:45 920;font-display:swap}
+@font-face{font-family:"Galmuri";src:url(https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/Galmuri14.woff2) format("woff2");font-weight:400;font-display:swap}
+</style>
+<style>
+/* ===== 1. 토큰 ===== */
+.fv{
+  --fv-ink:#161616; --fv-soft:#4c4c49; --fv-lime:#a3f244;
+  --fv-w:clamp(264px,29vw,384px);      /* 가운데 폴더 너비 */
+  --fv-step:clamp(250px,33vw,430px);   /* 옆 폴더까지의 거리 */
+  --fv-top:200px;                      /* 글이 올라올 자리 */
+  --fv-gutter:clamp(16px,2.8vw,36px);
+  --fv-ease:cubic-bezier(.2,.8,.25,1);
+  display:flex; flex-direction:column; box-sizing:border-box; min-height:max(740px,100vh); padding:18px var(--fv-gutter) 32px; overflow-x:clip;
+  background:linear-gradient(165deg,#f0efed 0%,#e4e3e0 55%,#d6d4d0 100%); color:var(--fv-ink);
+  font:400 15px/22px "Galmuri","Pretendard Variable",Pretendard,monospace; letter-spacing:0;
+}
+.fv *{box-sizing:border-box}
+.fv a{color:inherit;text-decoration:none}
+.fv button,.fv input{font:inherit;color:inherit;letter-spacing:0;border:0;background:none;padding:0}
+.fv button{cursor:pointer}
+.fv :focus-visible{outline:2px solid var(--fv-ink);outline-offset:3px}
+
+/* ===== 2. 위쪽 막대 (홈과 같은 모양) ===== */
+.fv-bar{display:flex;align-items:center;justify-content:flex-end;gap:12px 32px;color:var(--fv-soft)}
+.fv-view{display:flex;gap:16px}
+.fv-view button{height:44px;padding:0 2px}
+.fv-view [aria-pressed=true]{color:var(--fv-ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.fv .fv-search{flex:0 1 240px;min-width:0;height:44px;padding:0 2px;border-bottom:1px solid var(--fv-ink);border-radius:0;color:var(--fv-ink)}
+.fv-search::placeholder{color:var(--fv-soft);opacity:1}
+
+/* ===== 3. 넘기는 자리 ===== */
+.fv-stage{position:relative;flex:1 0 560px;margin:0 calc(-1*var(--fv-gutter));overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.fv-stage.is-held{cursor:grabbing}
+/* --x 위치, --s 크기, --o 진하기, --n 이름 진하기, --r 내용물이 올라온 정도(0~1): 스크립트가 넣음 */
+.fv-folder{position:absolute;left:50%;top:var(--fv-top);width:var(--fv-w);margin-left:calc(var(--fv-w)/-2);transform-origin:50% 60%;transform:translateX(calc(var(--x)*var(--fv-step))) scale(var(--s));opacity:var(--o);transition:transform .46s var(--fv-ease),opacity .3s}
+.fv-body{position:relative;aspect-ratio:430/290;filter:drop-shadow(0 18px 18px rgba(30,28,24,.24))}
+.fv-back{position:absolute;inset:0 5% 2%;border-radius:24px;background:#1d1d1c;box-shadow:inset 0 1px 0 #4b4b49}
+.fv-front{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.fv-name{margin:20px 0 0;text-align:center;white-space:nowrap;transform-origin:50% 0;transform:scale(calc(1/var(--s)));opacity:var(--n);transition:transform .46s var(--fv-ease),opacity .3s}
+.fv-name span{color:#55554f}
+.fv .fv-pick{position:absolute;inset:0}
+.fv-folder.is-on .fv-pick{display:none}
+
+/* ===== 4. 올라오는 내용물: --i 순서, --m 개수 ===== */
+.fv-sheet,.fv-app{visibility:hidden;transition:transform .5s var(--fv-ease),visibility 0s .3s}
+.is-on .fv-sheet,.is-on .fv-app,.is-near .fv-sheet,.is-near .fv-app{visibility:visible}
+.is-on .fv-sheet,.is-on .fv-app{transition:transform .5s var(--fv-ease) calc(.08s + var(--i)*.04s),visibility 0s}
+.fv-sheet{position:absolute;top:14px;left:calc(9% + (var(--m) - 1 - var(--i))*1.6%);right:calc(9% + (var(--m) - 1 - var(--i))*1.6%);height:150px;padding:11px 14px;border-radius:5px 5px 0 0;background:linear-gradient(180deg,#fdfdfc,#eef0f0);box-shadow:0 -1px 0 rgba(60,60,56,.16),0 -3px 8px rgba(30,30,28,.1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transform:translateY(calc(var(--r)*(var(--m) - var(--i))*-42px))}
+.fv-sheet span{margin-right:12px;color:#55554f}
+.fv-app{position:absolute;top:20px;left:calc(2% + var(--i)*25%);display:grid;place-items:center;width:21%;aspect-ratio:1;transform:translateY(calc(var(--r)*var(--up)*-1%)) rotate(calc(var(--r)*var(--tilt)*1deg))}
+.fv-app i{display:grid;place-items:center;width:100%;height:100%;border-radius:24%;background:#fdfdfc;font-style:normal;box-shadow:0 8px 14px rgba(30,28,24,.2)} /* 예시 타일: 실제 앱 아이콘으로 교체 */
+
+/* 손으로 끄는 동안에는 손을 바로 따라감 */
+.is-held .fv-folder,.is-held .fv-name,.is-held .fv-sheet,.is-held .fv-app{transition:none}
+
+/* ===== 5. 화살표, 이어지는 링크, 이름 줄 ===== */
+.fv-arrows{position:absolute;left:50%;top:calc(var(--fv-top) + var(--fv-w)*.6744 + 9px);z-index:20;display:flex;justify-content:space-between;width:252px;margin-left:-126px;pointer-events:none;transition:opacity .15s}
+.fv-arrows button{width:44px;height:44px;pointer-events:auto}
+.fv-arrows button:disabled{opacity:.25;cursor:default}
+.is-held .fv-arrows{opacity:0}
+.fv-more{position:absolute;left:50%;top:calc(var(--fv-top) + var(--fv-w)*.6744 + 54px);z-index:20;display:flex;align-items:center;height:44px;padding:0 8px;transform:translateX(-50%);white-space:nowrap}
+.fv .fv-more{color:var(--fv-soft)}
+.fv-more:hover{text-decoration:underline;text-underline-offset:6px}
+.fv-index{display:flex;flex-wrap:wrap;justify-content:center;gap:0 10px;padding-top:14px}
+.fv-index button{height:44px;padding:0 4px;color:var(--fv-soft)}
+.fv-index span{padding:1px 6px;border-radius:2px}
+.fv-index [aria-pressed=true] span{background:var(--fv-lime);color:var(--fv-ink)}
+.fv-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ===== 6. 화면 크기 ===== */
+@media (min-width:1200px){.fv-folder{transform-origin:50% 78%}}
+@media (max-width:700px){.fv-keys{display:none}.fv-bar{justify-content:flex-start}.fv .fv-search{flex:1 1 0}}
+@media (prefers-reduced-motion:reduce){.fv *{transition:none!important}}
+</style>
+</head>
+<body style="margin:0">
+<div class="fv" id="app"></div>
+<script>
+{
+// ----- 예시 데이터: 실제 블로그의 데이터로 교체 -----
+const none=[['No.–','[글 제목]'],['No.–','[글 제목]'],['No.–','[글 제목]']];
+const DIV=[
+ {name:'apps',count:'04',apps:['앱 1','앱 2','앱 3','앱 4'],more:'서류철에서 보기 →'},
+ {name:'개발기',count:'015',posts:[['No.072','AI에게 부탁만 하던 규칙이 장치가 되기까지'],['No.070','거의 맞던 게임 계산기가 최적을 찾기까지'],['No.069','Claude Code로 일한 시간을 채워 주는 달력']],more:'서류철에서 15편 모두 보기 →'},
+ {name:'회고',count:'003',posts:none,more:'서류철에서 3편 모두 보기 →'},
+ {name:'공부 노트',count:'036',posts:[['No.071','인증 신청 보안 수정 면접 대비'],['No.063','Rendering'],['No.051','useEffect']],more:'서류철에서 36편 모두 보기 →'},
+ {name:'알고리즘',count:'015',posts:none,more:'서류철에서 15편 모두 보기 →'},
+ {name:'이력서',count:'A4',posts:[['A4','[이력서 내용]']],more:'이력서 펼치기 →'}];
+const N=DIV.length,UP=[132,168,168,132],TILT=[-8,-3,4,9];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const inside=f=>f.apps?f.apps.map((a,i)=>`<a class="fv-app" href="#app-${i}" draggable="false" style="--i:${i};--up:${UP[i%4]};--tilt:${TILT[i%4]}"><i>${esc(a)}</i></a>`).join('')
+ :f.posts.map(([no,t],i,l)=>`<a class="fv-sheet" href="#post-${i}" draggable="false" style="--i:${i};--m:${l.length}"><span>${no}</span>${esc(t)}</a>`).join('');
+const app=document.getElementById('app');
+app.innerHTML=`<header class="fv-bar"><span class="fv-keys">←→ 폴더 이동</span>
+ <div class="fv-view" role="group" aria-label="보기 방식"><button type="button" aria-pressed="false">서류철</button><button type="button" aria-pressed="true">폴더</button></div>
+ <input class="fv-search" type="search" aria-label="글 찾기" placeholder="글 찾기"></header>
+<main class="fv-stage">${DIV.map((f,i)=>`<section class="fv-folder" aria-label="${esc(f.name)}">
+ <div class="fv-body"><div class="fv-back"></div>${inside(f)}
+  <svg class="fv-front" viewBox="0 0 430 290" aria-hidden="true"><defs><linearGradient id="fv-g${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d7d7b" stop-opacity=".86"/><stop offset=".5" stop-color="#434342" stop-opacity=".95"/><stop offset="1" stop-color="#161616"/></linearGradient></defs>
+  <path d="M16 66 H146 C166 66 168 92 188 92 H398 C416 92 426 104 425 122 L416 256 C415 278 402 288 382 288 H48 C28 288 15 278 14 256 L2 84 C1 72 6 66 16 66 Z" fill="url(#fv-g${i})" stroke="#a9a9a6" stroke-opacity=".7" stroke-width="1.2"/></svg></div>
+ <p class="fv-name">${esc(f.name)} <span>/ ${f.count}</span></p>
+ <button type="button" class="fv-pick" tabindex="-1" aria-label="${esc(f.name)} 폴더 보기"></button></section>`).join('')}
+ <div class="fv-arrows"><button type="button" aria-label="이전 폴더">←</button><button type="button" aria-label="다음 폴더">→</button></div>
+ <a class="fv-more" href="#files"></a></main>
+<nav class="fv-index" aria-label="폴더 고르기">${DIV.map(f=>`<button type="button"><span>${esc(f.name)}</span></button>`).join('')}</nav>
+<p class="fv-status" role="status"></p>`;
+const $=s=>app.querySelector(s),$$=s=>[...app.querySelectorAll(s)];
+const stage=$('.fv-stage'),folders=$$('.fv-folder'),names=$$('.fv-index button'),[prev,next]=$$('.fv-arrows button'),wide=matchMedia('(min-width:1200px)');
+
+// ----- 옮길 핵심 1: 가운데에서 떨어진 거리로 모양을 정함 -----
+let cur=3,drag=0; // cur: 지금 폴더, drag: 끌린 정도(폴더 한 칸이 1)
+const place=()=>folders.forEach((el,i)=>{
+ const d=i-cur+drag,a=Math.abs(d),near=Math.min(a,1),far=Math.max(0,Math.min(a-1,1)),calm=wide.matches;
+ const set=(k,v)=>el.style.setProperty(k,v.toFixed(3));
+ set('--x',Math.sign(d)*(near*(calm?.94:1)+Math.max(0,a-1)*(calm?.56:.66)));
+ set('--s',calm?1-near*.5-far*.14:1-near*.34);        // 넓은 화면 100→50→36%, 그 밖 100→66%
+ set('--o',calm?1-near*.3-far*.34:1-near*.28);
+ set('--n',calm?1-far:1);                              // 넓은 화면에서 먼 이름은 숨김
+ set('--r',Math.max(0,1-a*1.7));
+ el.style.zIndex=10-Math.round(a);
+ el.classList.toggle('is-on',i===cur);el.classList.toggle('is-near',a<.58);
+});
+const go=i=>{cur=Math.max(0,Math.min(N-1,i));drag=0;stage.classList.remove('is-held');place();
+ names.forEach((b,j)=>b.setAttribute('aria-pressed',j===cur));prev.disabled=cur===0;next.disabled=cur===N-1;
+ $('.fv-more').textContent=DIV[cur].more;$('.fv-status').textContent=`${DIV[cur].name} 폴더, ${N}개 중 ${cur+1}번째`};
+prev.onclick=()=>go(cur-1);next.onclick=()=>go(cur+1);
+names.forEach((b,i)=>b.onclick=()=>go(i));folders.forEach((el,i)=>el.querySelector('.fv-pick').onclick=()=>go(i));
+wide.addEventListener('change',place);
+
+// ----- 옮길 핵심 2: 끌기, 튕기기, 트랙패드, 방향키 -----
+const step=()=>Math.max(250,Math.min(430,innerWidth*.33)); // --fv-step과 같은 값
+let id=null,x0=0,y0=0,t0=0,moved=false,sum=0,lock=0;
+stage.addEventListener('pointerdown',e=>{if(e.button)return;id=e.pointerId;x0=e.clientX;y0=e.clientY;t0=e.timeStamp;moved=false});
+stage.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;const dx=e.clientX-x0;
+ if(!moved){if(Math.abs(dx)<7||Math.abs(dx)<Math.abs(e.clientY-y0))return;moved=true;stage.setPointerCapture(id);stage.classList.add('is-held')}
+ drag=dx/step();if((cur===0&&drag>0)||(cur===N-1&&drag<0))drag*=.22; // 끝에서는 조금만 따라옴
+ drag=Math.max(-1.4,Math.min(1.4,drag));place()});
+const end=e=>{if(e.pointerId!==id)return;id=null;if(!moved)return;const dx=e.clientX-x0;
+ const flick=e.timeStamp-t0<260&&Math.abs(dx)>28,far=Math.abs(dx)>step()*.28;
+ go(cur-(e.type==='pointerup'&&(flick||far)?Math.sign(dx):0));if(e.type!=='pointerup')moved=false};
+stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',end);
+stage.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true); // 끌고 난 뒤 링크가 열리지 않게
+stage.addEventListener('wheel',e=>{if(e.ctrlKey||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault(); // 세로 스크롤은 그대로
+ if(e.timeStamp<lock)return;sum+=e.deltaX;if(Math.abs(sum)>50){go(cur+Math.sign(sum));sum=0;lock=e.timeStamp+480}},{passive:false});
+addEventListener('keydown',e=>{if(e.target.matches('input,textarea')||e.altKey||e.metaKey||e.ctrlKey)return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+go(3);
+}
+</script>
+</body>
+</html>

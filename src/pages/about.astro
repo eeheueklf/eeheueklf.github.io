@@ -32,12 +32,13 @@ import { CLAIM, INTRO, OTHERS, WORKS } from '@/src/components/portfolio/stories.
         <section class="sheet others" id="others" data-work>
           <h2>그 밖에 만든 것</h2>
           <ul>
-            {OTHERS.map(({ icon, name, line, period, links }) => (
+            {OTHERS.map(({ icon, name, line, period, links, image }) => (
               <li>
                 {icon ? <img src={icon} alt="" width="32" height="32" /> : <i></i>}
                 <h3>{name}</h3>
                 <span class="period">{period}</span>
                 <p>{line}</p>
+                {image && <img class="shot" {...image} loading="lazy" />}
                 <p class="links">{links.filter((link: { href: string }) => link.href !== Astro.site?.href).map((link: { label: string; href: string }) => <ExtLink href={link.href}>{link.label.replace(' ↗', '').replace('Blog', '과정 읽기').replace('Releases', '설치 파일')}</ExtLink>)}</p>
               </li>
             ))}
@@ -259,7 +260,7 @@ import { CLAIM, INTRO, OTHERS, WORKS } from '@/src/components/portfolio/stories.
     font-size: 18px;
   }
 
-  .others li > img {
+  .others li > img:first-child {
     width: 32px;
     height: 32px;
     object-fit: contain;
@@ -267,6 +268,15 @@ import { CLAIM, INTRO, OTHERS, WORKS } from '@/src/components/portfolio/stories.
 
   .others li > p {
     grid-column: 2 / -1;
+  }
+
+  .others .shot {
+    grid-column: 2 / -1;
+    max-width: 100%;
+    height: auto;
+    margin: 8px 0 4px;
+    border: 1px solid var(--pf-line);
+    border-radius: 10px;
   }
 
   .others .links {
@@ -323,6 +333,10 @@ import { CLAIM, INTRO, OTHERS, WORKS } from '@/src/components/portfolio/stories.
 
     .others li > :nth-child(n + 3) {
       grid-column: 2;
+    }
+
+    .others li > .shot {
+      grid-column: 1 / -1;
     }
 
     .period:empty {

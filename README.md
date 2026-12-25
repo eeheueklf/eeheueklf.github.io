@@ -28,6 +28,10 @@ $ yarn preview   # 빌드 결과를 로컬에서 보기
 $ yarn typecheck # 타입 검사 (PR 마다 CI 에서도 돈다)
 ```
 
+### 시리즈
+
+글머리에 `series: 띵타운` 처럼 이름만 적으면 같은 이름의 글끼리 목록이 생기고, 이전·다음 글도 그 안에서 이어진다. 순서는 날짜순이고, 같은 날이면 `date: 2026-04-05T12:00:00Z` 처럼 시각을 적어 정한다.
+
 ### 배포
 
 main 에 올라가면(직접 push 든 PR 이든) GitHub Actions 가 빌드해서 Pages 에 바로 배포한다 (Pages 설정의 Source 는 GitHub Actions). 글 저장소가 바뀌어도(`posts-updated`) 다시 배포한다.

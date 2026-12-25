@@ -2,7 +2,8 @@
 // 개발 서버에서만 붙는다. 빌드에는 표식도 스크립트도 들어가지 않는다.
 //   marks.mjs  본문 덩어리(문단·목록·코드…)마다 원본의 어디인지 적어 둔다
 //   api.mjs    원본을 읽고 쓰고, 붙여넣은 사진을 webp 로 저장한다
-//   client.ts  화면
+//   frontmatter.mjs  글머리의 series 한 줄을 바꾼다
+//   client.ts  화면. 시리즈 칸은 series.ts
 import { fileURLToPath } from 'node:url';
 import remarkMarks from './marks.mjs';
 import editorApi from './api.mjs';

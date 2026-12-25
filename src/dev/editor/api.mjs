@@ -3,6 +3,7 @@ import { basename, dirname, join, resolve, sep } from 'node:path';
 import { parseFrontmatter } from '@astrojs/markdown-remark';
 import sharp from 'sharp';
 import { fingerprint } from './marks.mjs';
+import { setSeries } from './frontmatter.mjs';
 
 const MAX_BYTES = 40 * 1024 * 1024;
 const MAX_WIDTH = 2400;
@@ -117,6 +118,35 @@ export default function editorApi(blog) {
     return {};
   }
 
+  /** 이 글의 시리즈와, 다른 글들이 쓰는 시리즈 이름·편수 (초안도 센다) */
+  function listSeries(post) {
+    const own = postFile(post);
+    const seriesOf = file => {
+      try {
+        return parseFrontmatter(readFileSync(file, 'utf8')).frontmatter.series;
+      } catch {
+        return undefined; // 글머리를 읽을 수 없는 글은 건너뛴다
+      }
+    };
+    const others = new Map();
+    for (const entry of readdirSync(blog, { recursive: true })) {
+      const file = resolve(blog, entry);
+      if (!file.endsWith('.md') || file === own) continue;
+      const name = seriesOf(file);
+      if (name) others.set(String(name), (others.get(String(name)) ?? 0) + 1);
+    }
+    const names = [...others].map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'ko'));
+    return { current: String(seriesOf(own) ?? ''), names };
+  }
+
+  function saveSeries({ post, name }) {
+    const file = postFile(post);
+    const result = typeof name === 'string' && setSeries(readFileSync(file, 'utf8'), name.replace(/\s+/g, ' ').trim());
+    if (!result) throw new Refusal(422, '글머리 모양이 특이해서 고치지 못했어요. 원본 파일에서 고쳐 주세요');
+    writeFileSync(file, result);
+    return {};
+  }
+
   async function answer(req) {
     guard(req);
     const url = new URL(req.url, 'http://localhost');
@@ -126,6 +156,10 @@ export default function editorApi(blog) {
         return { text: toLf(locate(postFile(query.post), query).text) };
       case 'POST /block':
         return save(JSON.parse((await readBody(req)).toString('utf8')));
+      case 'GET /series':
+        return listSeries(query.post);
+      case 'POST /series':
+        return saveSeries(JSON.parse((await readBody(req)).toString('utf8')));
       case 'POST /image':
         return addImage(query.post, await readBody(req));
       case 'DELETE /image':

@@ -1,6 +1,7 @@
 // 글을 보다가 문단을 누르면 그 자리가 원본 마크다운 입력 칸으로 바뀐다. 캡처를 붙여넣으면 설명을 물어보고 사진을 넣는다.
 // 화면 조각은 전부 shadow DOM 에 둔다: 본문 스타일이 섞이지 않고, 형광펜이 세는 본문 글자 수도 그대로다
-import css from './client.css?inline';
+import { ApiError, api, messageOf, shadowed } from './shared';
+import seriesBar from './series';
 
 type Mark = { start: number; end: number; hash: string };
 /** 덩어리 하나: 표식과, 그 표식에서 다음 표식 앞까지의 요소들 */
@@ -8,41 +9,16 @@ type Block = { mark: Mark; elements: HTMLElement[] };
 /** mark 가 없으면 글 끝에 이어 쓰는 중 */
 type Draft = { mark?: Mark; original: string; text: string; images: string[] };
 
+/** 열려 있는 칸. close 는 고친 것이 있으면 닫지 않고 false */
+export type Editing = { close: () => boolean; focus: () => void };
+
 const body = document.querySelector<HTMLElement>('[data-highlight]');
 const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
 if (body && local) start(body, body.dataset.highlight!);
 
-class ApiError extends Error {
-  constructor(message: string, readonly status = 0) {
-    super(message);
-  }
-}
-
-async function api<T>(method: string, path: string, query: Record<string, string | number>, data?: Blob | string): Promise<T> {
-  const params = new URLSearchParams(Object.entries(query).map(([key, value]) => [key, String(value)]));
-  let response: Response;
-  try {
-    response = await fetch(`/__editor/${path}?${params}`, { method, headers: { 'X-Editor': '1' }, body: data });
-  } catch {
-    throw new ApiError('개발 서버에 닿지 않아요. yarn dev 가 켜져 있는지 봐 주세요');
-  }
-  const result = await response.json().catch(() => ({}));
-  if (!response.ok) throw new ApiError(result.message ?? '알 수 없는 오류예요', response.status);
-  return result;
-}
-
-const messageOf = (error: unknown) => (error instanceof Error ? error.message : String(error));
-
-function shadowed(html: string) {
-  const host = document.createElement('div');
-  const root = host.attachShadow({ mode: 'open' });
-  root.innerHTML = `<style>${css}</style>${html}`;
-  return { host, pick: <T extends HTMLElement>(name: string) => root.querySelector<T>(`[data-${name}]`)! };
-}
-
 function start(body: HTMLElement, post: string) {
   const KEY = `editor:${post}`;
-  let editing: { close: () => boolean; focus: () => void } | null = null;
+  let editing: Editing | null = null;
 
   // ── 덩어리 찾기 ──
   const parseMark = (node: Node): Mark | null => {
@@ -397,6 +373,19 @@ function start(body: HTMLElement, post: string) {
   document.addEventListener('paste', e => {
     if (!e.defaultPrevented && !editing && pastedImage(e)) notify('사진을 넣을 문단을 먼저 눌러 주세요');
   });
+
+  body.before(seriesBar(post, {
+    enter(opened) {
+      if (editing && !editing.close()) {
+        editing.focus();
+        return false;
+      }
+      editing = opened;
+      tools.host.hidden = true;
+      return true;
+    },
+    leave() { editing = null; },
+  }));
 
   // ── 새로고침 전에 고치던 것 이어서 ──
   const draft = kept();

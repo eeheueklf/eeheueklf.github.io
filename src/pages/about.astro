@@ -1,8 +1,8 @@
 ---
-// /about — 포트폴리오. 왼쪽에 하려는 말과 목차, 오른쪽에 프로젝트. 전체 이력과 PDF 는 /resume
+// /about — 포트폴리오. 왼쪽에 하려는 말과 목차, 오른쪽에 프로젝트.
 import Base from '@/src/layouts/Base.astro';
 import Work from '@/src/components/portfolio/Work.astro';
-import { ExtLink } from '@/src/components/about/links.jsx';
+import { ExtLink } from '@/src/components/ExtLink.jsx';
 import { CLAIM, INTRO, OTHERS, WORKS } from '@/src/components/portfolio/stories.js';
 ---
 
@@ -11,7 +11,6 @@ import { CLAIM, INTRO, OTHERS, WORKS } from '@/src/components/portfolio/stories.
     <header class="bar">
       <p><b>HIRI.LOG</b> · 포트폴리오</p>
       <a href="/">← 서류철</a>
-      <a href="/resume">이력서 PDF</a>
       <ExtLink href="https://github.com/eeheueklf">GitHub</ExtLink>
       <ExtLink href="mailto:eeheueklf@gmail.com">메일</ExtLink>
     </header>

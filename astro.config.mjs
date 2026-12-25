@@ -31,6 +31,8 @@ export default defineConfig({
   integrations: [preact(), subsetFonts(), preloadIslands(), editor(), drafts()],
   redirects: {
     ...Object.fromEntries(toHome.map(from => [from, '/'])),
+    // 이력서 화면은 없애고 이미 나간 주소만 포트폴리오로
+    '/resume': '/about',
   },
   markdown: {
     shikiConfig: { theme: codeTheme, langAlias: { TypeScript: 'typescript' }, transformers: [transformerMetaHighlight()] },

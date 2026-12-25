@@ -1,6 +1,5 @@
-// /about(포트폴리오)에서 들려주는 이야기. 이름·링크·기간·스택은 이력서와 같은 about/content.jsx 에서 가져오고, 여기에는 이야기만 둔다.
-// 수치를 고칠 때는 이력서의 같은 수치도 함께 고친다.
-import { AI_AUTOMATION, PROJECTS } from '@/src/components/about/content.jsx';
+// /about(포트폴리오)에서 들려주는 이야기. 이름·링크·기간·스택은 projects.js 에서 가져오고, 여기에는 이야기만 둔다.
+import { PROJECTS } from './projects.js';
 
 export const CLAIM = '문제가 생기면 원인부터 확인합니다.';
 export const INTRO = '사이트가 멈추거나 화면이 느려졌을 때, 원인은 처음 예상한 곳과 달랐습니다. 띵타운을 운영하며 지표와 요청을 확인해 원인을 찾고, 수정 후 같은 기준으로 개선 여부를 확인해 왔습니다. 띵타운은 혼자 기획하고 개발해 운영하는 게임 유틸리티 사이트로, 5개월 동안 3.8만\u00a0명이 방문했습니다.';
@@ -77,13 +76,12 @@ const MORE = [
   { id: 'donggae', line: '동국대 개발자 팀 모집 커뮤니티입니다. 5인 팀에서 프론트엔드를 맡아 API 18개의 명세를 백엔드 팀원과 맞췄습니다.' },
 ];
 
-const byId = new Map([...PROJECTS, ...AI_AUTOMATION].map(project => [project.id, project]));
+const byId = new Map(PROJECTS.map(project => [project.id, project]));
 
-// sub 는 "설명 · 역할 · 기간". 기간 뒤 괄호(개선 시기)는 이력서에만 둔다
 function withProject(story) {
   const project = byId.get(story.id);
   const [kind, ...rest] = project.sub.split(' · ');
-  const period = rest.length ? rest.pop().replace(/\s*\(.*\)$/, '') : '';
+  const period = rest.length ? rest.pop() : '';
   return { ...project, kind, role: rest.join(' · '), period, ...story };
 }
 

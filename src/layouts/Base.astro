@@ -14,11 +14,9 @@ interface Props {
   article?: { date: Date; tags: string[] };
   /** 검색 결과에 안 나오게 (about 은 개인정보라) */
   noindex?: boolean;
-  /** 전등 줄(어두운 화면). 이력서는 종이라 늘 밝게 둔다 */
-  lamp?: boolean;
 }
 
-const { title, description, bodyClass, image = '/og/home.png', article, noindex = false, lamp = true } = Astro.props;
+const { title, description, bodyClass, image = '/og/home.png', article, noindex = false } = Astro.props;
 const siteName = '히리로그';
 const fullTitle = title ? `${title} | ${siteName}` : siteName;
 // build.format 'file' 이라 빌드 때 경로가 /blog/x.html 로 들어온다. 실제 주소(/blog/x)로
@@ -86,14 +84,14 @@ const structured = article
       </>
     )}
     {/* 불을 꺼 둔 사람에게 밝은 화면이 번쩍이지 않게 첫 화면 전에 붙인다 */}
-    {lamp && <script is:inline>try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>}
+    <script is:inline>try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
     {/* 쪽 사이 전환을 켠다. 외부 CSS 가 늦으면 전환이 취소돼서 head 에 바로 둔다 */}
     <style is:inline>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
     <slot name="head" />
   </head>
   <body class={bodyClass}>
     <slot />
-    {lamp && <Lamp />}
+    <Lamp />
     <PageEffects />
   </body>
 </html>

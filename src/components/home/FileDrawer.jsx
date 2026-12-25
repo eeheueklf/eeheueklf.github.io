@@ -18,7 +18,7 @@ const MORPH_MS = 480;
 
 // 필름 서류철: 칸마다 반투명 필름 너머로 최근 글이 비치고, 탭을 누르면 그 칸이 펼쳐져 글 종이가 겹쳐 보인다.
 // posts: 최신순 [{ title, permalink, date, category, preview }] — index.astro 가 글 모음에서 만들어 넘긴다. 홈의 유일한 섬(client:load).
-// apps: src/lib/apps.js 가 이력서 내용에서 만든 앱 종이. children: 포트폴리오 미리보기 — 둘 다 빌드 때 만들어 그 내용이 브라우저 JS 에 안 실리게 한다.
+// apps: src/lib/apps.js 가 프로젝트 목록에서 만든 앱 종이. children: 포트폴리오 미리보기 — 둘 다 빌드 때 만들어 그 내용이 브라우저 JS 에 안 실리게 한다.
 // 여기에는 열린 칸·쪽·검색·보기 방식 상태만 두고, 그리는 일과 움직임은 옆 파일들이 맡는다.
 export default function FileDrawer({ posts, apps, children }) {
   // 빌드 때와 보는 때의 날짜가 달라 NEW 는 붙은 뒤에만 정한다 (서버 HTML 과 첫 화면을 같게)
